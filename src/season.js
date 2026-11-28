@@ -354,7 +354,7 @@ function postMatch(f, pre) {
     if (!win) for (const t of [f.h, f.a]) if (!T(t).lite) prize(t, per / 3);
   }
   // board reacts to user results
-  if (f.h === G.user || f.a === G.user) { boardReact(f); const played = new Set((f.rt ? f.rt[f.h === G.user ? 0 : 1] : []).map(x => x[0])); for (const p of squad(G.user)) if (!played.has(p.id) && (p.inj > 0 || pre.includes(p.id))) p.mi = (p.mi || 0) + 1; }
+  if ((f.h === G.user || f.a === G.user) && f.comp !== 'PSF') { boardReact(f); const played = new Set((f.rt ? f.rt[f.h === G.user ? 0 : 1] : []).map(x => x[0])); for (const p of squad(G.user)) if (!played.has(p.id) && (p.inj > 0 || pre.includes(p.id))) p.mi = (p.mi || 0) + 1; }
 }
 function prize(tid, m) { const t = T(tid); if (!t || t.lite) return; t.bal += m; t.fin.in.prize += m; }
 function honour(tid, name) { (G.honours[tid] = G.honours[tid] || []).push(seasonLabel(G.year) + ' ' + name); }

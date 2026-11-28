@@ -24,6 +24,9 @@ async def run(p, vw, tag):
     await pg.evaluate(SIM, '2026-08-12')
     r = await pg.evaluate("()=>{const L=lgRow(G.user);const all=squad(G.user).flatMap(p=>{const x=hapReasons(p);return x.pos.concat(x.neg)});return {lg:L.r.p,friendlies:teamGames(),bad:all.filter(t=>/league|sitting|place in the/.test(t)).slice(0,3),board:boardScore('budget',{}).reasons.map(x=>x[1]).filter(t=>/The team is/.test(t))}}")
     check(tag, r['lg'] == 0 and not r['bad'] and not r['board'], 'no talk of the league position before the season ' + str(r))
+    # friendlies played, but nobody complains about game time (they do not count)
+    r = await pg.evaluate("()=>{const fr=Object.values(G.fx).filter(f=>f.r&&f.comp==='PSF'&&(f.h===G.user||f.a===G.user)).length;return {fr,games:teamGames(),moan:squad(G.user).filter(p=>concerns(p).includes('wants more first-team football')||hapReasons(p).neg.some(t=>/first-team football|starting ahead/.test(t))).length}}")
+    check(tag, r['games'] == 0 and r['moan'] == 0, 'friendlies do not count towards game time ' + str(r))
     # the squad-status setting in his player view
     pid = await pg.evaluate("()=>squad(G.user).filter(p=>['backup','rotation'].includes(natStatus(p))&&p.age>21&&!p.loan).sort((a,b)=>a.ca-b.ca)[0].id")
     await pg.evaluate(f"()=>playerModal('{pid}')"); await pg.wait_for_timeout(150)

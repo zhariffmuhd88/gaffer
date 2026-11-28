@@ -6,7 +6,7 @@ function setHap(p, d) { p.hap = clamp(hap(p) + d, 0, 100); }
 const STATUS_LABEL = { key: 'Key player', first: 'First team', rotation: 'Rotation', backup: 'Squad player', youth: 'Prospect' };
 const STATUS_EXP = { key: .8, first: .6, rotation: .35, backup: .15, youth: .05 };
 function squadStatus(p) { if (p.age <= 19 && p.ca < 78) return 'youth'; return importance(p); }
-function teamGames() { return Object.values(G.fx).filter(f => f.r && (f.h === G.user || f.a === G.user)).length; }
+function teamGames() { return Object.values(G.fx).filter(f => f.r && (f.h === G.user || f.a === G.user) && f.comp !== 'PSF').length; }  // friendlies do not count
 function startRatio(p) { const n = teamGames() - (p.mi || 0); return n > 0 ? p.st.s / n : null; }
 function hapLabel(h) { return h >= 80 ? 'Delighted' : h >= 65 ? 'Content' : h >= 50 ? 'Settled' : h >= 35 ? 'Frustrated' : h >= 20 ? 'Unhappy' : 'Wants out'; }
 function hapCls(h) { return h >= 65 ? 'grn' : h >= 50 ? '' : h >= 35 ? 'amb' : 'red'; }
