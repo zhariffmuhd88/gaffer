@@ -22743,7 +22743,7 @@ onContinue = function () {
 // the window cannot be dismissed by tapping outside it or pressing Escape
 const _coOff = ACT.closeov;
 ACT.closeov = function (v, el, ev) { if (UI.modal && UI.modal.includes('class="offdue"') && offersDue().length) return; return _coOff(v, el, ev); };
-window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && UI.modal && UI.modal.includes('class="offdue"') && G && offersDue().length) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
+if (typeof window.addEventListener === 'function') window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && UI.modal && UI.modal.includes('class="offdue"') && G && offersDue().length) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
 // opening another view from inside it (a player link) brings it back when that view closes
 const _closeOff = ACT.close;
 if (_closeOff) ACT.close = function () { const r = _closeOff.apply(this, arguments); try { if (!UI.modal && G && offersDue().length && UI._offWas) { UI._offWas = false; offerDueModal(); render(); } } catch (e) { } return r; };
