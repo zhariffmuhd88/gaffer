@@ -107,7 +107,6 @@ function holEnd(why) {
   </div></div>`;
   UI.holWhy = why; autosave(); render();
 }
-function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 Object.assign(ACT, {
   holiday: () => holModal(),
   holset: (v) => { const p = holPresets().find(x => x[0] === v); if (p) { UI.hol.until = p[2]; UI.hol.sel = v; } holModal(); },

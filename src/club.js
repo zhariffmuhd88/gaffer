@@ -166,7 +166,8 @@ function boardScore(k, opt) {
   const conf = G.board; sc += (conf - 50) * 0.55;
   reasons.push(conf >= 65 ? [1, `Board confidence in you is high (${Math.round(conf)}%).`] : conf >= 45 ? [0, `Board confidence is steady (${Math.round(conf)}%).`] : [-1, `Board confidence is low (${Math.round(conf)}%).`]);
   const games = typeof teamGames === 'function' ? teamGames() : 0;
-  if (games >= 6) {
+  let lgP = 0; try { const L = lgRow(G.user); lgP = L ? L.r.p : 0; } catch (e) { }
+  if (lgP >= 6) {
     const pos = userTable().findIndex(r => r.t === G.user) + 1, tgt = boardTarget().pos, d = tgt - pos;
     sc += clamp(d, -8, 8) * 2.2;
     reasons.push(d >= 0 ? [1, `The team is ${ordinal(pos)}, on course for the target.`] : [-1, `The team is ${ordinal(pos)}, behind the target of top ${tgt}.`]);

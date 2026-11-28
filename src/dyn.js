@@ -26,13 +26,14 @@ function concerns(p) {
 function weeklyDynamics() {
   const n = teamGames();
   const tb = userTable(); const pos = tb.findIndex(r => r.t === G.user) + 1; const tgt = boardTarget().pos;
+  let lgP = 0; try { const L = lgRow(G.user); lgP = L ? L.r.p : 0; } catch (e) { }
   for (const p of squad(G.user)) {
     if (p.hap == null) p.hap = 65;
     let d = (65 - p.hap) * 0.04; // drift
     const st = squadStatus(p); const r = startRatio(p);
     if (n - (p.mi || 0) >= 4 && r != null && p.inj <= 0) { const gap = r - STATUS_EXP[st]; d += clamp(gap * 9, -3, 2); }
     d += (p.mor - 65) / 30;
-    if (n >= 6) d += pos <= tgt ? .6 : pos > tgt + 4 ? -.8 : 0;
+    if (lgP >= 6) d += pos <= tgt ? .6 : pos > tgt + 4 ? -.8 : 0;
     if (p.con <= G.year + 1 && p.ca >= 74 && p.age < 31 && G.date >= sd('2026-11-01')) d -= 1;
     // promises
     if (p.prom && n - p.prom.mb >= p.prom.of) {
@@ -60,7 +61,7 @@ function randomStory() {
   const unhappy = sq.filter(p => hap(p) < 35); if (unhappy.length) { const p = R.pick(unhappy); opts.push(() => mediaStory(`Sources close to ${p.n} say he is frustrated with his situation at ${userTeam().short}.`, -1)); }
   const star = sq.filter(p => p.ca >= 82 && +formAvg(p) >= 7.2); if (star.length) { const p = R.pick(star); opts.push(() => mediaStory(`${p.n} is attracting attention from abroad after a strong run of form.`, 0)); }
   const tb = userTable(); const pos = tb.findIndex(r => r.t === G.user) + 1;
-  if (teamGames() >= 5) { if (pos <= boardTarget().pos) opts.push(() => mediaStory(`Pundits praise ${G.mgr}'s work at ${userTeam().short}, who sit ${ordinal(pos)}.`, 3)); else opts.push(() => mediaStory(`Questions are being asked about ${G.mgr}'s future with ${userTeam().short} ${ordinal(pos)} in the table.`, -2)); }
+  if ((() => { try { const L = lgRow(G.user); return L ? L.r.p : 0; } catch (e) { return 0; } })() >= 5) { if (pos <= boardTarget().pos) opts.push(() => mediaStory(`Pundits praise ${G.mgr}'s work at ${userTeam().short}, who sit ${ordinal(pos)}.`, 3)); else opts.push(() => mediaStory(`Questions are being asked about ${G.mgr}'s future with ${userTeam().short} ${ordinal(pos)} in the table.`, -2)); }
   if (opts.length) R.pick(opts)();
 }
 

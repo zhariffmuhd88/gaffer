@@ -150,7 +150,8 @@ function hapReasons(p) {
   // club position
   try {
     const tb = userTable(); const ps = tb.findIndex(r => r.t === G.user) + 1; const tgt = boardTarget().pos;
-    if (n >= 4 && ps) { if (ps === 1) pos.push(`Loves being top of the ${COMP_NAME[userDiv()]}`); else if (ps <= tgt) pos.push(`Proud of the club's ${ordinal(ps)} place in the league`); else if (ps > tgt + 3) neg.push(`Unhappy with the club sitting ${ordinal(ps)} in the league`); }
+    const lgP = (() => { try { const L = lgRow(G.user); return L ? L.r.p : 0; } catch (e) { return 0; } })();
+    if (lgP >= 5 && ps) { if (ps === 1) pos.push(`Loves being top of the ${COMP_NAME[userDiv()]}`); else if (ps <= tgt) pos.push(`Proud of the club's ${ordinal(ps)} place in the league`); else if (ps > tgt + 3) neg.push(`Unhappy with the club sitting ${ordinal(ps)} in the league`); }
   } catch (e) { }
   if (G.euro && G.euro.UCL && G.euro.UCL.teams.includes(G.user)) pos.push('Excited to be playing Champions League football');
   // captaincy
