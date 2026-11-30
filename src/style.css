@@ -602,3 +602,4 @@ img.bcB { border: none; border-radius: 0; }
 .hol .grid3 .pad{padding:8px}
 .hol select.f{width:100%;max-width:100%}
 @media (max-width:600px){.hol .holrnd{display:none}.hol .t td{padding:4px 5px}}
+@media (max-width:600px){.intro .cine-txt .c-mid{bottom:26%}}

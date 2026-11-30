@@ -15,14 +15,15 @@ async def main():
                 await pg.route('**/three.min.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=tj))
                 await pg.goto('file://' + str(w.resolve())); await pg.wait_for_timeout(200)
                 await pg.evaluate(SAMPLE); await pg.reload(); t0 = await pg.evaluate("()=>performance.now()")
-                for at, name in [(2.6, 'fly'), (7.2, 'walk'), (9.9, 'title'), (12.8, 'dribble'), (16.7, 'goal'), (18.8, 'celebrate'), (22.9, 'lift'), (25.6, 'photo'), (29.0, 'final')]:
+                for at, name in [(3.2, 'river'), (9.5, 'street'), (15.0, 'viaduct'), (18.6, 'flyin'), (21.5, 'stands'), (25.5, 'photo'), (30.5, 'final')]:
                     # hold the film at this moment (slow software rendering cannot keep up with real time)
                     await pg.evaluate("(t)=>{UI.cineAt=t;}", at); await pg.wait_for_timeout(700)
                     await pg.screenshot(path=str(out / f'cine_{name}_{vw}.png'))
-                await pg.evaluate("()=>{UI.cineAt=30.95;}"); await pg.wait_for_timeout(500); await pg.evaluate("()=>{UI.cineAt=null;}")
+                await pg.evaluate("()=>{UI.cineAt=33.95;}"); await pg.wait_for_timeout(500)
                 print(vw, 'cine card on', await pg.evaluate("()=>!!document.querySelector('.intro .ic-cine.on')"), '| after end:', end='')
+                await pg.evaluate("()=>{UI.cineAt=CINE_LEN+.5;}")
                 await pg.wait_for_timeout(3500)
-                print(' ayep shown', await pg.evaluate("()=>!!document.querySelector('.intro .ic-ayep.on')"))
+                print(' cine finished', await pg.evaluate("()=>!document.querySelector('.intro .ic-cine.on')"))
                 await pg.close()
         # Skip during the cinematic, and fallback without three.js
         pg = await b.new_page(viewport={'width': 1280, 'height': 800}); pg.on('pageerror', lambda e: errs.append(str(e)))
