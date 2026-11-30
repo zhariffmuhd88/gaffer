@@ -15,7 +15,7 @@ async def main():
                 await pg.route('**/three.min.js', lambda r: r.fulfill(status=200, content_type='application/javascript', body=tj))
                 await pg.goto('file://' + str(w.resolve())); await pg.wait_for_timeout(200)
                 await pg.evaluate(SAMPLE); await pg.reload(); t0 = await pg.evaluate("()=>performance.now()")
-                for at, name in [(3.2, 'river'), (9.5, 'street'), (15.0, 'viaduct'), (18.6, 'flyin'), (21.5, 'stands'), (25.5, 'photo'), (30.5, 'final')]:
+                for at, name in [(3.2, 'river'), (9.5, 'street'), (15.5, 'walk'), (18.6, 'walk2'), (20.9, 'clock'), (22.6, 'tunnel'), (23.9, 'out'), (25.8, 'photo'), (30.5, 'final')]:
                     # hold the film at this moment (slow software rendering cannot keep up with real time)
                     await pg.evaluate("(t)=>{UI.cineAt=t;}", at); await pg.wait_for_timeout(700)
                     await pg.screenshot(path=str(out / f'cine_{name}_{vw}.png'))

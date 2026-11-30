@@ -603,3 +603,10 @@ img.bcB { border: none; border-radius: 0; }
 .hol select.f{width:100%;max-width:100%}
 @media (max-width:600px){.hol .holrnd{display:none}.hol .t td{padding:4px 5px}}
 @media (max-width:600px){.intro .cine-txt .c-mid{bottom:26%}}
+/* intro film grade: warm, slightly faded night look, vignette and grain */
+.intro .cine-host canvas.graded { filter: contrast(1.07) saturate(.8) sepia(.12) brightness(.94); }
+.intro .cine-grade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,.6) 100%); overflow: hidden; }
+.intro .cine-grade i { position: absolute; inset: -20%; opacity: .09; mix-blend-mode: overlay; animation: cGrain .6s steps(5) infinite; }
+.intro .cine-grade.lo i { display: none; }
+@keyframes cGrain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(1%, 3%); } }
+@media (prefers-reduced-motion: reduce) { .intro .cine-grade i { animation: none; } }
