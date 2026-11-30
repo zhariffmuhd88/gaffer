@@ -92,6 +92,20 @@ Squad status: in each of your players' views you can set his status. The options
 
 Minutes off the bench: when a player tells you he wants more starts, or asks for first-team football in the inbox, you can reason with him. Explain that he is competing with a better-rated player in his position, who is named, and promise him minutes off the bench: 3 appearances, starts or as a sub, in the next 5 games. Young players, and players well behind their rival, accept readily. The best player in his position refuses, and an indispensable player barely behind his rival may refuse too. Once he accepts, sub appearances count for much more when he judges his game time. Keep the promise and he is happy to keep competing; break it and he is let down and trusts you less. Even without a deal, sub appearances now count a little towards game time.
 
+Team chemistry: every club has a chemistry rating from 10 to 95, where 55 is normal, and it nudges every match by up to about 5% either way. It is built from:
+- regulars who are still settling in after joining;
+- a long-serving core;
+- players who share a language, against a mix of many nationalities;
+- the manager's time in the job (a new job means the players have to get used to you);
+- results and dressing-room mood;
+- unhappy players;
+- the club's situation.
+The Dynamics screen shows your chemistry and what is driving it. You can organise a team dinner, a team-building trip or a warm-weather camp, which cost money, raise chemistry for a while and lift morale. Other clubs' views show their chemistry.
+
+Stadium condition: every ground has a condition from 0 to 100 that falls slowly. A run-down ground earns up to 18% less on matchdays. You can ask the board for a renovation (+35, about ten months) from the Club > Board screen.
+
+Manchester United (game estimates): fans are protesting against the owners and the club blames the ownership for its problems, so their chemistry starts poor. Their training ground is rated 11/20 and Old Trafford's condition is 38/100. Their reputation is 84, their bank balance £55m and their transfer budget £45m. Their first-team players start 2 points lower than in the data. If you manage them, the owners keep a tight grip on spending, which makes board requests harder. In six simulated seasons they finished between 9th and 15th, against 1st to 3rd before.
+
 Cinematic intro, refreshed after Phases 3–16: the 31-second film now uses the human models (block figures on phones), with your club's kit pattern and varied looks. A mascot walks out holding the captain's hand, and broadcast lower-thirds appear (line-ups, a LIVE score bug, the goal). A new trophy-lift scene follows the celebration: a podium, the captain lifting the cup on the beat, the team jumping behind him, and fireworks and confetti. The memories shot shows the squad photo with the trophy when no personal photo is set. Every cut after the title falls on a bar line of the 128 bpm soundtrack, and the goal lands on the second impact. tests/cine_real.py now uses tests/vendor/three.min.js by default and holds the film at each moment for its screenshots (UI.cineAt).
 
 Pre-match line-ups: a broadcast-style graphic for each team before kick-off (team name and formation, the XI on a pitch with shirts in club colours and pattern, numbers and surnames, substitutes and manager, a strip with the competition and its logo if you uploaded one). Tap to move on; it moves on by itself after a few seconds, can be opened again from the Line-ups button, and can be switched off in Game.
