@@ -3,7 +3,7 @@
 <meta name="description" content="Retro football management game with real Premier League 2026/27 squads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=VT323&display=swap">
 <style>
 /* Layout: sticky top bar + left nav rail + dense data panel, teletext broadcast palette (single committed dark look) */
 :root {
@@ -594,6 +594,302 @@ img.bcB { border: none; border-radius: 0; }
 .relacts .btn{font-size:12px;padding:4px 8px}
 .rellog{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.6}
 @media (max-width:600px){.relbar{width:80px}.relt thead{display:none}.relt tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid rgba(255,255,255,.08)}.relt td{border:0}.relt td:last-child{grid-column:1/-1;min-width:0!important;padding-top:0}.relacts .btn{white-space:normal}}
+/* offers that need an answer */
+.offdue-it{border:1px solid var(--line,#2a3a4a);border-radius:8px;padding:8px 10px;margin:8px 0;background:rgba(255,255,255,.03)}
+.offdue-it .row{flex-wrap:wrap;gap:6px}
+/* holiday */
+.holbtn{margin-left:auto;background:transparent;color:var(--yel);border:2px solid var(--yel);font-family:var(--f-disp);font-size:16px;padding:3px 10px;letter-spacing:1px;cursor:pointer}
+.holbtn+.go{margin-left:0}
+.holbtn:hover{background:rgba(255,255,255,.06)}
+.hol-ps{flex-wrap:wrap;gap:6px}
+.holbar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:10px;overflow:hidden}
+.holbar i{display:block;height:100%;background:var(--yel);transition:width .2s}
+.hol .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hol .grid3 .big{font-size:26px}
+.hol .grid3 .pad{padding:8px}
+.hol select.f{width:100%;max-width:100%}
+@media (max-width:600px){.hol .holrnd{display:none}.hol .t td{padding:4px 5px}}
+@media (max-width:600px){.intro .cine-txt .c-mid{bottom:26%}}
+/* intro film grade: warm, slightly faded night look, vignette and grain */
+.intro .cine-host canvas.graded { filter: contrast(1.07) saturate(.8) sepia(.12) brightness(.94); }
+.intro .cine-grade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,.6) 100%); overflow: hidden; }
+.intro .cine-grade i { position: absolute; inset: -20%; opacity: .09; mix-blend-mode: overlay; animation: cGrain .6s steps(5) infinite; }
+.intro .cine-grade.lo i { display: none; }
+@keyframes cGrain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(1%, 3%); } }
+@media (prefers-reduced-motion: reduce) { .intro .cine-grade i { animation: none; } }
+
+/* ================= Modern theme (Game > Options > Look) =================
+   Dark slate, the club's colour as the accent (--acc / --acc2 set by theme.js), Inter type, rounded cards, a left menu
+   with icons, a slim top bar and a big pill Continue button. Classic stays untouched when html lacks .th-modern. */
+html.th-modern {
+  --ink: #0e1117; --panel: #161a22; --panel2: #1c212b; --row: #1a1f28; --rowalt: #171b23; --line: #272e3a;
+  --band: #1d2330; --band2: #12151c; --text: #e7eaf0; --dim: #8b94a6;
+  --yel: #f2c94c; --cyan: #5cbcff; --grn: #47cf86; --red: #ff5b66; --mag: #c98cff; --amb: #ffa94a;
+  --bandtx: #e7eaf0; --acctx: #0e1116;
+  --acc: #d0101b; --acc2: #ef4b55; --acc-rgb: 239,75,85; --acc-tx: #ffffff; --acc-d: #72090f;
+  --f-disp: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 10px;
+}
+html.th-modern body { font-size: 13.5px; line-height: 1.45; letter-spacing: .05px; -webkit-font-smoothing: antialiased; }
+html.th-modern body::before { background: var(--band2); }
+html.th-modern :focus-visible { outline-color: var(--acc2); }
+html.th-modern .mono, html.th-modern .num { font-variant-numeric: tabular-nums; }
+html.th-modern ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.th-modern ::-webkit-scrollbar-thumb { background: #2b3240; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+html.th-modern ::-webkit-scrollbar-track { background: transparent; }
+
+/* top bar */
+html.th-modern .top { background: linear-gradient(90deg, var(--acc-d) 0%, #141821 34%, #141821 100%); border-bottom: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.35); padding-block: 8px; gap: 14px; }
+html.th-modern .logo { font-weight: 800; font-size: 17px; letter-spacing: 1.5px; color: #fff; }
+html.th-modern .logo span { color: var(--dim); font-weight: 600; margin-left: 4px; }
+html.th-modern .club-chip { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 3px 12px 3px 4px; }
+html.th-modern .club-chip b { font-size: 14px; font-weight: 700; }
+html.th-modern .badge { border-radius: 3px; }
+html.th-modern .top .date { font-weight: 700; font-size: 14px; color: var(--text); }
+html.th-modern .top .next { font-size: 12.5px; }
+html.th-modern .go { background: var(--acc2); color: var(--acc-tx); border-radius: 8px; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 10px 22px; box-shadow: 0 6px 18px rgba(var(--acc-rgb), .35); text-transform: uppercase; }
+html.th-modern .go:active { transform: translateY(1px); box-shadow: 0 3px 10px rgba(var(--acc-rgb), .3); }
+html.th-modern .holbtn { border-radius: 8px; border-width: 1px; font-family: var(--f-body); font-weight: 700; font-size: 13px; letter-spacing: .5px; color: var(--text); border-color: #384050; padding: 8px 14px; }
+
+/* left menu */
+html.th-modern .frame { grid-template-columns: 224px minmax(0, 1fr); }
+html.th-modern .nav { background: #12151c; border-right: 1px solid var(--line); padding: 12px 10px; }
+html.th-modern .nav button { border-left: 0; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: #aab2c2; gap: 10px; justify-content: flex-start; align-items: center; }
+html.th-modern .nav button .cnt { margin-left: auto; }
+html.th-modern .nav button:hover { background: #1b202a; color: var(--text); }
+html.th-modern .nav button.on { background: rgba(var(--acc-rgb), .16); color: #fff; box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .nav button.on .nico { stroke: var(--acc2); }
+html.th-modern .nav .cnt { background: var(--acc2); color: var(--acc-tx); border-radius: 999px; font-weight: 700; font-size: 10.5px; padding: 1px 7px; }
+html.th-modern .nico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+html.th-modern .gnav .ngh { font-family: var(--f-body); font-size: 10.5px !important; font-weight: 700; letter-spacing: 1.1px !important; padding: 12px 10px 4px !important; box-shadow: none !important; background: none !important; }
+html.th-modern .gnav .ngrp { margin-bottom: 2px; }
+html.th-modern .main { padding-block: 18px 48px; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 760px) {
+  html.th-modern .frame { grid-template-columns: minmax(0, 1fr); }
+  html.th-modern .nav { padding: 0; top: calc(env(safe-area-inset-top, 0px) + 52px); background: rgba(18,21,28,.98); }
+  html.th-modern .nav button { border-radius: 0; padding: 10px 12px; }
+  html.th-modern .nav button.on { box-shadow: inset 0 -2px 0 var(--acc2); background: transparent; }
+  html.th-modern .gnav .ngt { font-family: var(--f-body); font-weight: 700; font-size: 10.5px !important; }
+  html.th-modern .gnav .ngt.on { color: #fff !important; border-bottom-color: var(--acc2) !important; }
+  html.th-modern .main { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  html.th-modern .go { padding: 9px 14px; font-size: 13px; }
+  html.th-modern .top { gap: 8px; }
+  html.th-modern .logo { font-size: 15px; letter-spacing: 1px; }
+}
+
+/* headings */
+html.th-modern .band { background: transparent; color: var(--text); font-weight: 800; font-size: 22px; letter-spacing: -.2px; padding: 2px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+html.th-modern .band small { font-weight: 500; font-size: 13px; color: var(--dim); opacity: 1; }
+html.th-modern .band.yel { background: var(--acc2); color: var(--acc-tx); border-radius: var(--r) var(--r) 0 0; padding: 10px 14px; border: 0; font-size: 17px; }
+html.th-modern .band.yel small { color: var(--acc-tx); }
+html.th-modern .modal .band { padding: 12px 16px; font-size: 17px; background: var(--panel2); border-radius: var(--r) var(--r) 0 0; }
+html.th-modern h2.sect { font-weight: 700; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 1.1px; margin: 22px 0 8px; }
+html.th-modern .h3, html.th-modern h3 { font-weight: 700; }
+
+/* cards and grids */
+html.th-modern .box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+html.th-modern .pad { padding: 14px 16px; }
+html.th-modern .grid2 { gap: 16px; } html.th-modern .grid3 { gap: 14px; }
+html.th-modern .big { font-weight: 800; letter-spacing: -.5px; }
+html.th-modern label.lb { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; }
+
+/* tables */
+html.th-modern .tw { border-radius: var(--r); border-color: var(--line); background: var(--panel); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+html.th-modern table.t { font-size: 13px; }
+html.th-modern .t th { background: #1a1f28; color: var(--dim); font-weight: 700; font-size: 10.5px; letter-spacing: .9px; padding: 9px 9px; border-bottom: 1px solid var(--line); }
+html.th-modern .t th.s:hover { color: var(--text); }
+html.th-modern .t td { padding: 7px 9px; border-top: 1px solid #20262f; }
+html.th-modern .t tr:nth-child(even) td { background: rgba(255,255,255,.012); }
+html.th-modern .t tr.click:hover td { background: rgba(var(--acc-rgb), .09); }
+html.th-modern .t tr.me td { background: rgba(var(--acc-rgb), .15) !important; color: #fff; }
+html.th-modern .tag { border-radius: 4px; padding: 0 6px; font-size: 10.5px; line-height: 17px; }
+html.th-modern .form span { border-radius: 3px; width: 18px; line-height: 17px; font-weight: 700; }
+html.th-modern .form .D { background: #9aa3b5; }
+html.th-modern .bar { border: 0; border-radius: 999px; background: #252b36; height: 7px; overflow: hidden; }
+html.th-modern .bar i { border-radius: 999px; background: var(--acc2); }
+
+/* controls */
+html.th-modern .btn { background: #212734; border: 1px solid #2f3746; border-radius: 7px; padding: 6px 13px; font-weight: 600; }
+html.th-modern .btn:hover { border-color: #46506a; color: #fff; background: #272e3d; }
+html.th-modern .btn.pri { background: var(--acc2); color: var(--acc-tx); border-color: transparent; }
+html.th-modern .btn.pri:hover { filter: brightness(1.08); color: var(--acc-tx); }
+html.th-modern .btn.warn { background: transparent; border-color: rgba(255,91,102,.55); color: var(--red); }
+html.th-modern .btn.on { background: var(--acc2); color: var(--acc-tx); border-color: transparent; }
+html.th-modern .seg { border-radius: 8px; overflow: hidden; border-color: #2f3746; background: #1b2029; }
+html.th-modern .seg button { background: transparent; border-right-color: #2f3746; padding: 6px 12px; }
+html.th-modern .seg button.on { background: var(--acc2); color: var(--acc-tx); }
+html.th-modern input.f, html.th-modern select.f { background: #10131a; border: 1px solid #2f3746; border-radius: 7px; padding: 7px 10px; }
+html.th-modern input.f:focus, html.th-modern select.f:focus { border-color: var(--acc2); box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .18); }
+html.th-modern .tabs { border-bottom: 1px solid var(--line); gap: 4px; }
+html.th-modern .tabs button { padding: 9px 14px; font-weight: 600; border-radius: 0; }
+html.th-modern .tabs button:hover { color: var(--text); }
+html.th-modern .tabs button.on { background: transparent; color: #fff; box-shadow: inset 0 -2px 0 var(--acc2); }
+
+/* inbox */
+html.th-modern .inbox { gap: 16px; }
+html.th-modern .mitem { padding: 10px 14px; border-bottom-color: #20262f; }
+html.th-modern .mitem.on { background: rgba(var(--acc-rgb), .12); box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .mitem.unread b { color: #fff; }
+html.th-modern .mitem.unread b::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--acc2); margin-right: 7px; vertical-align: 1px; }
+html.th-modern .mbody { font-size: 14px; line-height: 1.6; }
+
+/* modals */
+html.th-modern .ov { background: rgba(6,8,12,.72); backdrop-filter: blur(4px); }
+html.th-modern .modal { border: 1px solid #2c3442; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.55); overflow: hidden; }
+html.th-modern .modal .mc { padding: 16px 18px; }
+
+/* ---- Modern, Phase 2: inbox, squad, player profile, tactics ---- */
+html.th-modern .mitem { grid-template-columns: auto minmax(0,1fr) auto; column-gap: 10px; align-items: center; }
+html.th-modern .mitem .mav { grid-row: 1 / span 2; }
+html.th-modern .mitem .x { grid-column: 2 / -1; }
+html.th-modern .mav { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #232a36; flex: none; }
+html.th-modern .mav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.th-modern .mav.m-imp { color: var(--yel); background: rgba(242,201,76,.12); }
+html.th-modern .mav.m-tr { color: var(--grn); background: rgba(71,207,134,.12); }
+html.th-modern .mav.m-staff { color: var(--cyan); background: rgba(92,188,255,.12); }
+html.th-modern .mav.m-media { color: var(--mag); background: rgba(201,140,255,.12); }
+html.th-modern .mbody { border-top: 3px solid var(--acc2); }
+html.th-modern .mbody h3 { font-size: 20px; font-weight: 800; letter-spacing: -.2px; margin: 2px 0 4px; color: #fff; font-family: var(--f-body); }
+
+html.th-modern .sqcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+html.th-modern .sqc { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+html.th-modern .sqc label { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .sqc b { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+html.th-modern .sqc span { font-size: 12px; color: var(--dim); }
+html.th-modern .pchip { display: inline-block; min-width: 34px; text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; padding: 2px 6px; border-radius: 5px; margin-right: 3px; }
+html.th-modern .pchip.g-g { background: rgba(255,169,74,.16); color: #ffbf73; }
+html.th-modern .pchip.g-d { background: rgba(92,188,255,.15); color: #86ceff; }
+html.th-modern .pchip.g-m { background: rgba(71,207,134,.15); color: #6fe0a3; }
+html.th-modern .pchip.g-a { background: rgba(255,91,102,.15); color: #ff8a92; }
+html.th-modern .ovr { display: inline-block; min-width: 30px; text-align: center; font-weight: 800; font-size: 12.5px; padding: 2px 6px; border-radius: 6px; color: #0e1116; }
+html.th-modern .ovr.t-e { background: #47cf86; } html.th-modern .ovr.t-a { background: #9ad65a; } html.th-modern .ovr.t-b { background: #e7d04e; }
+html.th-modern .ovr.t-c { background: #f0a24a; } html.th-modern .ovr.t-d { background: #e9606a; color: #fff; }
+
+/* player profile */
+html.th-modern .phero { display: flex; gap: 18px; align-items: center; padding: 16px; border-radius: var(--r); background: linear-gradient(120deg, color-mix(in srgb, var(--pc1) 55%, #12151c) 0%, #171b23 70%); border: 1px solid var(--line); position: relative; overflow: hidden; }
+html.th-modern .phero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--pc2) 30%, transparent) 0%, transparent 70%); }
+html.th-modern .pring { position: relative; width: 84px; height: 84px; flex: none; }
+html.th-modern .pring svg { width: 100%; height: 100%; }
+html.th-modern .pring .rb { fill: rgba(0,0,0,.25); stroke: rgba(255,255,255,.1); stroke-width: 6; }
+html.th-modern .pring .rf { fill: none; stroke: var(--acc2); stroke-width: 6; stroke-linecap: round; }
+html.th-modern .pring > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+html.th-modern .pring b { font-size: 26px; font-weight: 800; line-height: 1; }
+html.th-modern .pring span { font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--dim); }
+html.th-modern .pinfo { min-width: 0; position: relative; z-index: 1; }
+html.th-modern .pname { font-size: 24px; font-weight: 800; letter-spacing: -.4px; color: #fff; line-height: 1.1; }
+html.th-modern .prow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 6px 0 4px; }
+html.th-modern .prow .stars { color: var(--yel); margin-left: 6px; font-size: 13px; }
+html.th-modern .pmeta { color: #c9cfdb; font-size: 13px; }
+html.th-modern .ptiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+html.th-modern .ptile { background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+html.th-modern .ptile label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .ptile b { font-size: 17px; font-weight: 800; }
+html.th-modern .ptile span { font-size: 11.5px; color: var(--dim); }
+html.th-modern .pattr { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; align-items: start; }
+html.th-modern .pacols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+html.th-modern .pagrp h4 { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .parow { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid #20262f; font-size: 13px; }
+html.th-modern .av { min-width: 26px; text-align: center; border-radius: 5px; font-weight: 800; font-size: 12px; padding: 1px 4px; }
+html.th-modern .av.v5 { background: rgba(71,207,134,.22); color: #7fe7ad; } html.th-modern .av.v4 { background: rgba(154,214,90,.2); color: #bfe78f; }
+html.th-modern .av.v3 { background: rgba(231,208,78,.18); color: #f0dc7a; } html.th-modern .av.v2 { background: rgba(240,162,74,.18); color: #f6b874; } html.th-modern .av.v1 { background: rgba(233,96,106,.2); color: #f38d95; }
+html.th-modern .radar { width: 100%; max-width: 240px; justify-self: center; }
+html.th-modern .radar .rg { fill: none; stroke: #2b3240; stroke-width: 1; }
+html.th-modern .radar .rv { fill: rgba(var(--acc-rgb), .28); stroke: var(--acc2); stroke-width: 2; stroke-linejoin: round; }
+html.th-modern .radar text { fill: var(--dim); font-size: 8.5px; font-weight: 600; font-family: var(--f-body); }
+html.th-modern .pjump { position: sticky; top: 0; z-index: 3; display: flex; gap: 4px; overflow-x: auto; margin: -16px -18px 14px; padding: 8px 14px; background: rgba(22,26,34,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+html.th-modern .pjump::-webkit-scrollbar { display: none; }
+html.th-modern .pjump button { background: none; border: 0; color: var(--dim); font-weight: 600; font-size: 12.5px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+html.th-modern .pjump button:hover { background: #222834; color: #fff; }
+html.th-modern .modal { overflow: clip; }
+html.th-modern .modal h2.sect { scroll-margin-top: 52px; }
+@media (max-width: 600px) { html.th-modern .pattr { grid-template-columns: minmax(0, 1fr); } html.th-modern .phero { padding: 12px; gap: 12px; } html.th-modern .pname { font-size: 19px; } html.th-modern .pring { width: 68px; height: 68px; } html.th-modern .pring b { font-size: 21px; } }
+
+/* tactics */
+html.th-modern .pitch { border: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05)), repeating-linear-gradient(0deg, #1f5a35 0 8%, #22633a 8% 16%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.35); overflow: hidden; }
+html.th-modern .pitch::before, html.th-modern .pitch::after, html.th-modern .pitch .half, html.th-modern .pitch .circ { border-color: rgba(255,255,255,.35); border-width: 1.5px; }
+html.th-modern .slot .sh { border-radius: 50%; width: 34px; height: 34px; border-width: 2px; box-shadow: 0 4px 10px rgba(0,0,0,.45); font-family: var(--f-body); font-weight: 800; }
+html.th-modern .slot .nm { margin-top: 3px; font-size: 11px; background: rgba(10,12,16,.72); border-radius: 4px; padding: 1px 4px; display: inline-block; max-width: 100%; text-shadow: none; }
+html.th-modern .slot .rl { font-family: var(--f-body); font-weight: 700; font-size: 9.5px; letter-spacing: .4px; }
+html.th-modern .slot.sel .sh { outline: 3px solid var(--acc2); outline-offset: 3px; }
+html.th-modern .slot.empty .sh { background: rgba(0,0,0,.35) !important; border-style: dashed; }
+html.th-modern .tact { gap: 18px; }
+html.th-modern .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } html.th-modern .seg button { white-space: nowrap; flex: none; } @media (max-width: 600px) { html.th-modern .seg button { padding: 6px 9px; } }
+
+/* ---- Modern, Phase 3: phone menu, competitions, pop-ups, toasts ---- */
+html.th-modern .tpos { display: inline-block; min-width: 24px; text-align: center; font-weight: 800; font-size: 12px; padding: 2px 5px; border-radius: 6px; background: #232a36; color: var(--text); }
+html.th-modern .zone-ucl .tpos { background: rgba(92,188,255,.22); color: #9cd7ff; }
+html.th-modern .zone-uel .tpos { background: rgba(255,169,74,.22); color: #ffc685; }
+html.th-modern .zone-uecl .tpos { background: rgba(71,207,134,.22); color: #86e8b2; }
+html.th-modern .zone-rel .tpos { background: rgba(255,91,102,.22); color: #ff9aa1; }
+html.th-modern .zone-ucl, html.th-modern .zone-uel, html.th-modern .zone-uecl, html.th-modern .zone-rel { box-shadow: none; }
+html.th-modern .t td b { font-weight: 800; }
+html.th-modern .toast { background: #1f2531; color: var(--text); border: 1px solid #323a49; border-left: 4px solid var(--acc2); border-radius: 10px; box-shadow: 0 14px 36px rgba(0,0,0,.5); padding: 11px 16px; font-weight: 600; }
+html.th-modern .tipsbox { border-color: var(--line) !important; border-left: 4px solid var(--acc2) !important; }
+html.th-modern .modal .x, html.th-modern button.x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.07); color: var(--text); display: inline-grid; place-items: center; font-size: 16px; line-height: 1; }
+html.th-modern .modal .x:hover, html.th-modern button.x:hover { background: rgba(255,255,255,.14); }
+html.th-modern input[type=range] { accent-color: var(--acc2); }
+html.th-modern input[type=checkbox], html.th-modern input[type=radio] { accent-color: var(--acc2); }
+html.th-modern dl.kv dt { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; font-weight: 600; }
+html.th-modern .stars { color: var(--yel); }
+@media (max-width: 760px) {
+  html.th-modern .gnav .nghs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; background: rgba(16,19,26,.97); backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 0; padding: 4px max(4px, env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-right, 0px)); }
+  html.th-modern .gnav .ngt { flex-direction: column; gap: 3px; align-items: center !important; padding: 6px 2px 5px !important; border: 0 !important; border-radius: 8px; font-size: 9.5px !important; letter-spacing: .2px !important; text-transform: none !important; color: #8f98aa !important; }
+  html.th-modern .gnav .ngt .nico { width: 21px; height: 21px; }
+  html.th-modern .gnav .ngt.cur, html.th-modern .gnav .ngt.on { color: #fff !important; }
+  html.th-modern .gnav .ngt.cur .nico { stroke: var(--acc2); }
+  html.th-modern .gnav .ngt .cnt { position: absolute; transform: translate(12px, -4px); font-size: 9px; padding: 0 5px; }
+  html.th-modern .gnav .ngt { position: relative; }
+  html.th-modern .gnav .ngall .nico { display: none; }
+  html.th-modern .main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  html.th-modern .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- Modern, Phase 4: match screen ---- */
+html.th-modern .start.mstage { max-width: 1240px; }
+html.th-modern .mstage > .band { background: transparent; color: var(--text); border: 0; padding: 0 0 10px; font-size: 15px; font-weight: 700; }
+html.th-modern .mstage > .band small { font-size: 12px; }
+html.th-modern .score { background: linear-gradient(90deg, color-mix(in srgb, var(--k0, #444) 32%, #151920) 0%, #151920 38%, #151920 62%, color-mix(in srgb, var(--k1, #444) 32%, #151920) 100%); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 12px; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+html.th-modern .score .tm { font-size: 21px; font-weight: 800; letter-spacing: -.3px; }
+html.th-modern .score .tm .badge { width: 22px; height: 28px; border-radius: 4px; }
+html.th-modern .score .sc { font-family: var(--f-body); font-weight: 800; font-size: 50px; letter-spacing: -1px; color: #fff; font-variant-numeric: tabular-nums; }
+html.th-modern .score .mn { display: inline-block; margin-top: 6px; font-family: var(--f-body); font-weight: 800; font-size: 13px; letter-spacing: .5px; color: var(--acc-tx); background: var(--acc2); padding: 2px 10px; border-radius: 999px; }
+html.th-modern .score > div:nth-child(2) { text-align: center; }
+html.th-modern .score .sub { font-size: 12px; margin-top: 6px; }
+html.th-modern .mom { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; background: #12151c; width: calc(100% - 28px); margin: 0 auto; }
+html.th-modern .ticker { background: #1b202a; color: var(--text); border: 1px solid var(--line); border-left: 4px solid var(--acc2); border-radius: 10px; margin-top: 10px; font-size: 14.5px; padding: 10px 14px; }
+html.th-modern .ticker .mono { color: var(--acc2); font-weight: 800; margin-right: 6px; }
+html.th-modern .ctrl { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; gap: 8px; }
+html.th-modern .ctrl .go { padding: 9px 20px; }
+html.th-modern .shouts, html.th-modern .rps { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+html.th-modern .shouts .btn, html.th-modern .rps .btn { border-radius: 999px; }
+html.th-modern .shouts > .dim, html.th-modern .rps > .dim { font-size: 10.5px !important; font-weight: 800; letter-spacing: 1px; margin-right: 4px; }
+html.th-modern .alert { background: rgba(255,91,102,.14); color: #ff9aa1; border: 1px solid rgba(255,91,102,.4); border-radius: 8px; }
+html.th-modern .mgrid { gap: 16px; margin-top: 14px; }
+html.th-modern #p2dwrap { border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: 0; }
+html.th-modern .log { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; }
+html.th-modern #p2dwrap + .log { border-radius: 0 0 12px 12px; }
+html.th-modern .log div { padding: 7px 12px; border-bottom: 1px solid #20262f; grid-template-columns: 42px 1fr; align-items: baseline; }
+html.th-modern .log .m { font-family: var(--f-body); font-weight: 800; font-size: 12px; color: var(--dim); text-align: left; }
+html.th-modern .log .goal { background: rgba(var(--acc-rgb), .12); color: #fff; box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .log .goal span:last-child::before { content: "⚽ "; }
+html.th-modern .log .ht, html.th-modern .log .ft, html.th-modern .log .ko { background: #1d2330; color: var(--text); text-transform: uppercase; letter-spacing: .5px; font-size: 12px; }
+html.th-modern .log .sub span:last-child::before { content: "⇄ "; font-weight: 800; }
+html.th-modern .stat .lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .stat .v { font-weight: 800; }
+html.th-modern .sbar { height: 6px; border-radius: 999px; overflow: hidden; background: #252b36; border: 0; }
+html.th-modern .mstage .sbar i:nth-child(1) { background: var(--k0, var(--cyan)) !important; }
+html.th-modern .mstage .sbar i:nth-child(2) { background: var(--k1, var(--amb)) !important; }
+html.th-modern .mdcard { border-radius: 12px; }
+html.th-modern .lusvg { border-radius: 10px; }
+@media (max-width: 760px) {
+  html.th-modern .score { padding: 12px 12px 10px; }
+  html.th-modern .score .tm { font-size: 15px; gap: 6px; }
+  html.th-modern .score .sc { font-size: 38px; }
+  html.th-modern .ctrl, html.th-modern .shouts, html.th-modern .rps { padding: 8px; }
+}
+#p2dwrap { position: relative; }  /* keeps the broadcast ticker on the pitch in 2D (it spread across the page before) */
 
 </style>
 <div id="app"><div style="padding:40px;font-family:monospace;color:#ffd23f">Loading GAFFER 26/27...</div></div>
@@ -8941,7 +9237,7 @@ function postMatch(f, pre) {
     if (!win) for (const t of [f.h, f.a]) if (!T(t).lite) prize(t, per / 3);
   }
   // board reacts to user results
-  if (f.h === G.user || f.a === G.user) { boardReact(f); const played = new Set((f.rt ? f.rt[f.h === G.user ? 0 : 1] : []).map(x => x[0])); for (const p of squad(G.user)) if (!played.has(p.id) && (p.inj > 0 || pre.includes(p.id))) p.mi = (p.mi || 0) + 1; }
+  if ((f.h === G.user || f.a === G.user) && f.comp !== 'PSF') { boardReact(f); const played = new Set((f.rt ? f.rt[f.h === G.user ? 0 : 1] : []).map(x => x[0])); for (const p of squad(G.user)) if (!played.has(p.id) && (p.inj > 0 || pre.includes(p.id))) p.mi = (p.mi || 0) + 1; }
 }
 function prize(tid, m) { const t = T(tid); if (!t || t.lite) return; t.bal += m; t.fin.in.prize += m; }
 function honour(tid, name) { (G.honours[tid] = G.honours[tid] || []).push(seasonLabel(G.year) + ' ' + name); }
@@ -10689,7 +10985,7 @@ function setHap(p, d) { p.hap = clamp(hap(p) + d, 0, 100); }
 const STATUS_LABEL = { key: 'Key player', first: 'First team', rotation: 'Rotation', backup: 'Squad player', youth: 'Prospect' };
 const STATUS_EXP = { key: .8, first: .6, rotation: .35, backup: .15, youth: .05 };
 function squadStatus(p) { if (p.age <= 19 && p.ca < 78) return 'youth'; return importance(p); }
-function teamGames() { return Object.values(G.fx).filter(f => f.r && (f.h === G.user || f.a === G.user)).length; }
+function teamGames() { return Object.values(G.fx).filter(f => f.r && (f.h === G.user || f.a === G.user) && f.comp !== 'PSF').length; }  // friendlies do not count
 function startRatio(p) { const n = teamGames() - (p.mi || 0); return n > 0 ? p.st.s / n : null; }
 function hapLabel(h) { return h >= 80 ? 'Delighted' : h >= 65 ? 'Content' : h >= 50 ? 'Settled' : h >= 35 ? 'Frustrated' : h >= 20 ? 'Unhappy' : 'Wants out'; }
 function hapCls(h) { return h >= 65 ? 'grn' : h >= 50 ? '' : h >= 35 ? 'amb' : 'red'; }
@@ -10709,13 +11005,14 @@ function concerns(p) {
 function weeklyDynamics() {
   const n = teamGames();
   const tb = userTable(); const pos = tb.findIndex(r => r.t === G.user) + 1; const tgt = boardTarget().pos;
+  let lgP = 0; try { const L = lgRow(G.user); lgP = L ? L.r.p : 0; } catch (e) { }
   for (const p of squad(G.user)) {
     if (p.hap == null) p.hap = 65;
     let d = (65 - p.hap) * 0.04; // drift
     const st = squadStatus(p); const r = startRatio(p);
     if (n - (p.mi || 0) >= 4 && r != null && p.inj <= 0) { const gap = r - STATUS_EXP[st]; d += clamp(gap * 9, -3, 2); }
     d += (p.mor - 65) / 30;
-    if (n >= 6) d += pos <= tgt ? .6 : pos > tgt + 4 ? -.8 : 0;
+    if (lgP >= 6) d += pos <= tgt ? .6 : pos > tgt + 4 ? -.8 : 0;
     if (p.con <= G.year + 1 && p.ca >= 74 && p.age < 31 && G.date >= sd('2026-11-01')) d -= 1;
     // promises
     if (p.prom && n - p.prom.mb >= p.prom.of) {
@@ -10743,7 +11040,7 @@ function randomStory() {
   const unhappy = sq.filter(p => hap(p) < 35); if (unhappy.length) { const p = R.pick(unhappy); opts.push(() => mediaStory(`Sources close to ${p.n} say he is frustrated with his situation at ${userTeam().short}.`, -1)); }
   const star = sq.filter(p => p.ca >= 82 && +formAvg(p) >= 7.2); if (star.length) { const p = R.pick(star); opts.push(() => mediaStory(`${p.n} is attracting attention from abroad after a strong run of form.`, 0)); }
   const tb = userTable(); const pos = tb.findIndex(r => r.t === G.user) + 1;
-  if (teamGames() >= 5) { if (pos <= boardTarget().pos) opts.push(() => mediaStory(`Pundits praise ${G.mgr}'s work at ${userTeam().short}, who sit ${ordinal(pos)}.`, 3)); else opts.push(() => mediaStory(`Questions are being asked about ${G.mgr}'s future with ${userTeam().short} ${ordinal(pos)} in the table.`, -2)); }
+  if ((() => { try { const L = lgRow(G.user); return L ? L.r.p : 0; } catch (e) { return 0; } })() >= 5) { if (pos <= boardTarget().pos) opts.push(() => mediaStory(`Pundits praise ${G.mgr}'s work at ${userTeam().short}, who sit ${ordinal(pos)}.`, 3)); else opts.push(() => mediaStory(`Questions are being asked about ${G.mgr}'s future with ${userTeam().short} ${ordinal(pos)} in the table.`, -2)); }
   if (opts.length) R.pick(opts)();
 }
 
@@ -13461,7 +13758,8 @@ function boardScore(k, opt) {
   const conf = G.board; sc += (conf - 50) * 0.55;
   reasons.push(conf >= 65 ? [1, `Board confidence in you is high (${Math.round(conf)}%).`] : conf >= 45 ? [0, `Board confidence is steady (${Math.round(conf)}%).`] : [-1, `Board confidence is low (${Math.round(conf)}%).`]);
   const games = typeof teamGames === 'function' ? teamGames() : 0;
-  if (games >= 6) {
+  let lgP = 0; try { const L = lgRow(G.user); lgP = L ? L.r.p : 0; } catch (e) { }
+  if (lgP >= 6) {
     const pos = userTable().findIndex(r => r.t === G.user) + 1, tgt = boardTarget().pos, d = tgt - pos;
     sc += clamp(d, -8, 8) * 2.2;
     reasons.push(d >= 0 ? [1, `The team is ${ordinal(pos)}, on course for the target.`] : [-1, `The team is ${ordinal(pos)}, behind the target of top ${tgt}.`]);
@@ -18380,7 +18678,8 @@ function hapReasons(p) {
   // club position
   try {
     const tb = userTable(); const ps = tb.findIndex(r => r.t === G.user) + 1; const tgt = boardTarget().pos;
-    if (n >= 4 && ps) { if (ps === 1) pos.push(`Loves being top of the ${COMP_NAME[userDiv()]}`); else if (ps <= tgt) pos.push(`Proud of the club's ${ordinal(ps)} place in the league`); else if (ps > tgt + 3) neg.push(`Unhappy with the club sitting ${ordinal(ps)} in the league`); }
+    const lgP = (() => { try { const L = lgRow(G.user); return L ? L.r.p : 0; } catch (e) { return 0; } })();
+    if (lgP >= 5 && ps) { if (ps === 1) pos.push(`Loves being top of the ${COMP_NAME[userDiv()]}`); else if (ps <= tgt) pos.push(`Proud of the club's ${ordinal(ps)} place in the league`); else if (ps > tgt + 3) neg.push(`Unhappy with the club sitting ${ordinal(ps)} in the league`); }
   } catch (e) { }
   if (G.euro && G.euro.UCL && G.euro.UCL.teams.includes(G.user)) pos.push('Excited to be playing Champions League football');
   // captaincy
@@ -22663,6 +22962,656 @@ Object.assign(ACT, {
   relf: (v) => { UI.relF = v; render(); }
 });
 
+// offerdue.js: offers for your players can no longer expire unanswered. Each offer has a reply-by date (six days
+// after it arrives, or the day before the window closes, whichever is first). The game stops on that day and the
+// Continue button opens the offer until you accept, counter or reject it. Loaded after rel.js.
+
+function offerReplyBy(o) {
+  let d = addDays(o.d, 6);
+  try { const wc = (G.tasks || []).filter(t => t.t === 'winClose' && t.d > o.d).map(t => t.d).sort()[0]; if (wc) { const last = addDays(wc, -1); if (last < d) d = last; } } catch (e) { }
+  return d < o.d ? o.d : d;
+}
+function offersDue() {
+  if (!G || !G.offers || !G.user) return [];
+  return G.offers.filter(o => o.st === 'incoming' && P(o.pid) && P(o.pid).c === G.user && G.date >= offerReplyBy(o));
+}
+function offerWhy(o) { const by = offerReplyBy(o); return by === addDays(o.d, 6) ? 'The offer runs out tomorrow.' : 'The transfer window closes tomorrow.'; }
+function offerCounterFee(o) { return Math.round(o.fee * 1.25 * 10) / 10; }
+function offerDueModal(list) {
+  list = list || offersDue();
+  if (!list.length) { if (UI.modal && UI.modal.includes('class="offdue"')) UI.modal = null; return false; }
+  const row = (o) => { const p = P(o.pid); const who = o.abroad ? esc(o.buyer) : tLink(o.to); return `<div class="offdue-it"><div><b class="lnk" data-a="player" data-v="${p.id}">${esc(p.n)}</b> <span class="mono dim">${POS_LABEL[p.pos] || ''} · ${p.age}</span></div><div>${who} offer <b class="yel">${money(o.fee)}</b> <span class="dim">· value ${money(calcValue(p))}</span></div><div class="amb" style="font-size:12.5px">${esc(offerWhy(o))}</div><div class="row" style="margin-top:6px"><button class="btn pri" data-a="offdA" data-v="${o.id}">Accept ${money(o.fee)}</button><button class="btn" data-a="offdC" data-v="${o.id}">Ask for ${money(offerCounterFee(o))}</button><button class="btn warn" data-a="offdR" data-v="${o.id}">Reject</button></div></div>`; };
+  UI.modal = `<div class="offdue"><div class="band yel"><span>Reply needed: transfer offer${list.length > 1 ? 's' : ''}</span></div><div class="mc"><p style="margin-top:0">You must answer before the game moves on.</p>${list.map(row).join('')}<div id="offdres">${UI.offRes ? `<p class="${UI.offRes.cls}" style="margin-bottom:0">${esc(UI.offRes.txt)}</p>` : ''}</div></div></div>`;
+  return true;
+}
+function offerDueAct(oid, kind) {
+  const o = G.offers.find(x => x.id === oid); if (!o) return;
+  const r = kind === 'A' ? respondOffer(oid, true) : kind === 'C' ? respondOffer(oid, false, offerCounterFee(o)) : respondOffer(oid, false);
+  UI.offRes = { txt: r.msg, cls: r.ok ? 'grn' : 'amb' }; autosave();
+  if (!offerDueModal()) { UI.modal = null; UI.offRes = null; toast(r.msg + ' You can carry on.'); }
+  render();
+}
+Object.assign(ACT, { offdA: (v) => offerDueAct(v, 'A'), offdC: (v) => offerDueAct(v, 'C'), offdR: (v) => offerDueAct(v, 'R') });
+
+// stop the day loop on the reply-by day of any offer
+const _dtOff = dailyTick;
+dailyTick = function () { const r = _dtOff.apply(this, arguments); if (r) return r; try { if (offersDue().length) return { type: 'offer' }; } catch (e) { console.error(e); } return r; };
+const _advOff = advance;
+advance = function () { const r = _advOff.apply(this, arguments); if (r && r.type === 'offer' && UI._offCont) UI._offStop = true; return r; };
+// Continue opens the offers that need an answer instead of moving on
+const _ocOff = onContinue;
+onContinue = function () {
+  try { if (G && !G.sacked && offersDue().length) { UI.offRes = null; offerDueModal(); render(); return; } } catch (e) { console.error(e); }
+  UI._offCont = true; const r = _ocOff.apply(this, arguments);
+  setTimeout(() => { UI._offCont = false; if (UI._offStop) { UI._offStop = false; try { UI.offRes = null; if (offerDueModal()) render(); } catch (e) { console.error(e); } } }, 60);
+  return r;
+};
+// the window cannot be dismissed by tapping outside it or pressing Escape
+const _coOff = ACT.closeov;
+ACT.closeov = function (v, el, ev) { if (UI.modal && UI.modal.includes('class="offdue"') && offersDue().length) return; return _coOff(v, el, ev); };
+if (typeof window.addEventListener === 'function') window.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && UI.modal && UI.modal.includes('class="offdue"') && G && offersDue().length) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
+// opening another view from inside it (a player link) brings it back when that view closes
+const _closeOff = ACT.close;
+if (_closeOff) ACT.close = function () { const r = _closeOff.apply(this, arguments); try { if (!UI.modal && G && offersDue().length && UI._offWas) { UI._offWas = false; offerDueModal(); render(); } } catch (e) { } return r; };
+const _plOff = ACT.player;
+if (_plOff) ACT.player = function () { if (UI.modal && UI.modal.includes('class="offdue"')) UI._offWas = true; return _plOff.apply(this, arguments); };
+
+// reply-by date in the inbox message
+const _maOff = msgActions;
+msgActions = function (m) {
+  const s = _maOff(m);
+  try { if (m.act && m.act.k === 'incoming') { const o = G.offers.find(x => x.id === m.act.o); if (o && o.st === 'incoming') return s + `<div class="amb" style="font-size:13px;margin-top:8px">Reply by ${esc(dNice(offerReplyBy(o)))}. The game will not move on past that day until you answer.</div>`; } } catch (e) { }
+  return s;
+};
+
+// aisquad.js: AI clubs manage their squads like the user does. Loaded after offerdue.js.
+//  - Each AI club reviews its squad about once a month (and when a window opens): surplus, ageing or out-of-favour
+//    players go on the transfer list, and players who are too good for the bench or have outgrown the club hand in
+//    transfer requests (so the search filters "Transfer listed" and "Wants to leave" find real players).
+//  - Listed players and players who want out are cheaper, keener to move and get sold between AI clubs during windows.
+//  - Flags clear when the player moves, and are reviewed again at the next review.
+
+function aiRoll(s) { return (hash(String(s) + '|' + G.date) % 1000) / 1000; }
+function aiTeams() { return fullTeams().filter(t => t !== G.user && T(t) && !T(t).lite && G.sq[t]); }
+function aiAvgXI(tid) { const s = squad(tid).filter(p => p.c === tid).map(p => p.ca).sort((a, b) => b - a).slice(0, 11); return s.length ? s.reduce((a, b) => a + b, 0) / s.length : 60; }
+function aiClear(p) { if (p.aiL) { p.listed = false; p.aiL = false; } if (p.aiR) { p.req = false; p.aiR = false; if (hap(p) < 50) p.hap = 62; } p.aiClub = null; }
+function aiReview(tid, quiet) {
+  const t = T(tid); if (!t || t.lite || tid === G.user) return;
+  const sq = squad(tid).filter(p => p.c === tid && !p.loan);
+  for (const p of sq) aiClear(p);
+  const avg = aiAvgXI(tid), yr = G.year, out = [];
+  // transfer list: surplus to requirements
+  const cand = [];
+  const gks = sq.filter(p => p.pos === 'GK').sort((a, b) => b.ca - a.ca);
+  for (const p of sq) {
+    const imp = importance(p), left = (p.con || yr) - yr; let s = 0;
+    if (imp === 'backup' && p.age >= 22 && p.ca < avg - 6) s += 2 + (avg - 6 - p.ca) / 4;
+    if (p.age >= 31 && imp !== 'key' && left <= 1) s += 2;
+    if (imp === 'rotation' && p.age >= 29 && p.ca < avg - 4 && left <= 1) s += 1;
+    if (p.age <= 19 || imp === 'key' || imp === 'first') s = 0;
+    if (p.pos === 'GK' && gks.indexOf(p) < 3 && !(p.age >= 33 && left <= 1)) s = 0;   // clubs keep three keepers
+    if (s > 0) cand.push([p, s + aiRoll(p.id + 'L') * 1.5]);
+  }
+  const cap = clamp(sq.length - 21, 1, 5);
+  cand.sort((a, b) => b[1] - a[1]);
+  for (const [p, s] of cand.slice(0, cap)) if (s >= 1.6) { p.listed = true; p.aiL = true; p.aiClub = tid; out.push(['L', p]); }
+  // transfer requests: outgrown the club, or good enough to start elsewhere
+  const req = [];
+  for (const p of sq) {
+    if (p.listed || p.age < 20 || p.age > 31) continue; const imp = importance(p); const r = aiRoll(p.id + 'R'); let w = 0;
+    if (p.ca >= avg + 5 && t.rep <= p.ca - 6 && t.rep < 86 && p.age <= 30) w = .3;   // outgrown this club
+    else if ((imp === 'rotation' || imp === 'backup') && p.ca >= avg - 3 && p.age >= 21) w = .16;  // not playing enough
+    if (w && r < w) req.push(p);
+  }
+  for (const p of req.sort((a, b) => b.ca - a.ca).slice(0, 2)) { p.req = true; p.aiR = true; p.aiClub = tid; p.hap = Math.min(hap(p), 12 + Math.round(aiRoll(p.id + 'H') * 14)); out.push(['R', p]); }
+  t.aiRev = G.date;
+  if (!quiet) for (const [k, p] of out.filter(x => x[1].ca >= (divOf(tid) === divOf(G.user) ? 74 : 82)).sort((a, b) => b[1].ca - a[1].ca).slice(0, 1)) {
+    try { news('Transfer', k === 'R' ? `${p.n} has handed in a transfer request at ${tName(tid)}.` : `${tName(tid)} have placed ${p.n} on the transfer list.`, tid); } catch (e) { }
+  }
+  return out;
+}
+function aiReviewDue() {
+  const ts = aiTeams();
+  if (!G.aiRevD) { for (const t of ts) { aiReview(t, true); T(t).aiRev = addDays(G.date, -(hash(t) % 28)); } G.aiRevD = G.date; return; }
+  for (const t of ts) { const tt = T(t); if (!tt.aiRev || dDiff(tt.aiRev, G.date) >= 30) aiReview(t); }
+}
+// listed and unsettled players move between AI clubs during a window
+function aiSellOff() {
+  if (!G.window) return;
+  const pool = Object.values(G.players).filter(p => (p.aiL || p.aiR) && p.c && p.c !== G.user && p.c === p.aiClub && !p.loan && T(p.c) && !T(p.c).lite && squad(p.c).length > 20);
+  let n = 0;
+  for (const p of pool.sort((a, b) => aiRoll(a.id + 'S') - aiRoll(b.id + 'S'))) {
+    if (n >= 3) break; if (aiRoll(p.id + 'S2') > .22) continue;
+    const fee = askingPrice(p);
+    const buyers = aiTeams().filter(b => b !== p.c && T(b).tb >= fee && T(b).rep >= p.ca - 14 && T(b).rep <= p.ca + 6 && squad(b).length < 30 && playerInterest(p, b) === 'yes');
+    if (!buyers.length) continue; const b = buyers[hash(p.id + G.date) % buyers.length];
+    T(b).tb -= fee; completeTransfer(p, b, fee, wageFor(p, b), 2 + (hash(p.id) % 3)); n++;
+  }
+}
+function aiWeekly() { aiReviewDue(); aiSellOff(); for (const p of Object.values(G.players)) if ((p.aiL || p.aiR) && p.c !== p.aiClub) aiClear(p); }
+
+const _wdAi = weeklyDynamics;
+weeklyDynamics = function () { const r = _wdAi.apply(this, arguments); try { aiWeekly(); } catch (e) { console.error(e); } return r; };
+// a new window: every club takes a fresh look at its squad
+const _dtAi = dailyTick;
+dailyTick = function () { const w0 = G.window; const r = _dtAi.apply(this, arguments); try { if (!w0 && G.window) for (const t of aiTeams()) aiReview(t, true); } catch (e) { console.error(e); } return r; };
+// flags clear as soon as he moves (including to you)
+const _ctAi = completeTransfer;
+completeTransfer = function (p) { const r = _ctAi.apply(this, arguments); try { if (p && (p.aiL || p.aiR)) aiClear(p); if (p && p.req && p.c === G.user && !p.aiR) { p.req = false; } } catch (e) { } return r; };
+// a club wants to cash in on a player who has asked to leave; and he wants to go
+const _askAi = askingPrice;
+askingPrice = function (p) { const v = _askAi(p); try { if (p && p.aiR && p.c !== G.user) return Math.max(0.1, Math.round(v * .85 * 10) / 10); } catch (e) { } return v; };
+const _piAi = playerInterest;
+playerInterest = function (p, toTid) { const i = _piAi(p, toTid); try { if (p && p.aiR && i === 'maybe') return 'yes'; } catch (e) { } return i; };
+// older saves and a new game: review straight away so lists are never empty
+const _scrAi = screen;
+screen = function (s) { try { if (G && G.user && !G.aiRevD) aiReviewDue(); } catch (e) { console.error(e); } return _scrAi(s); };
+// status line in the player view for players at other clubs
+const _pmAi = playerModal;
+playerModal = function (pid) {
+  _pmAi.apply(this, arguments);
+  try {
+    const p = P(pid); if (!p || !p.c || p.c === G.user || !UI.modal || UI.modal.includes('class="aistat"') || !(p.listed || p.req)) return;
+    const t = [p.listed ? `<span class="tag" style="background:var(--amb);color:#111">Transfer listed by ${esc(tName(p.c))}</span>` : '', p.req ? '<span class="tag" style="background:var(--red);color:#fff">Wants to leave</span>' : ''].join(' ');
+    const why = p.req ? (importance(p) === 'rotation' || importance(p) === 'backup' ? 'He is unhappy with his playing time.' : 'He feels he has outgrown the club.') : 'The club see him as surplus to requirements.';
+    UI.modal = UI.modal.replace('<div class="mc">', `<div class="mc"><div class="aistat" style="margin-bottom:8px">${t} <span class="dim" style="font-size:12.5px">${why} His club will accept less, and he is keener to move.</span></div>`); render();
+  } catch (e) { console.error(e); }
+};
+
+// holiday.js: go on holiday for a set period. Your assistant picks the team and plays every match, answers offers
+// for your players by the rule you set, and the game runs day by day until you are back (or something needs you).
+// Loaded after aisquad.js.
+
+function holMax() { const end = (G.tasks || []).filter(t => t.t === 'seasonEnd').map(t => t.d).sort()[0]; return end || addDays(G.date, 120); }
+function holWindowOpen() { const d = (G.tasks || []).filter(t => t.t === 'winOpen' && t.d > G.date).map(t => t.d).sort()[0]; return d || null; }
+function holNextMatchAfter(days) { const fs = Object.values(G.fx || {}).filter(f => !f.r && (f.h === G.user || f.a === G.user) && f.d > G.date).sort((a, b) => a.d < b.d ? -1 : 1); return fs; }
+function holPresets() {
+  const out = [['7', '1 week', addDays(G.date, 7)], ['14', '2 weeks', addDays(G.date, 14)], ['30', '1 month', addDays(G.date, 30)]];
+  const w = holWindowOpen(); if (w) out.push(['win', 'Until the window opens', w]);
+  out.push(['end', 'Until the end of the season', holMax()]);
+  return out.filter(x => x[2] > G.date && x[2] <= holMax());
+}
+function holModal() {
+  if (G.sacked) return toast('You need a job before you can take a holiday.');
+  const H = UI.hol = UI.hol || { until: addDays(G.date, 14), offers: 'reject', finals: true, sel: '14' };
+  if (H.until <= G.date) H.until = addDays(G.date, 7);
+  const ps = holPresets(); const fs = holNextMatchAfter().filter(f => f.d <= H.until);
+  UI.modal = `<div class="hol"><div class="band"><span>Go on holiday</span><button class="x" data-a="close">✕</button></div><div class="mc">
+    <p style="margin-top:0">Your assistant takes charge: he picks the team for every match, plays them, and runs the club day to day until you are back.</p>
+    <label class="lb">How long?</label>
+    <div class="row hol-ps">${ps.map(([k, l, d]) => `<button class="btn sm ${H.sel === k ? 'pri' : ''}" data-a="holset" data-v="${k}">${l}<span class="dim"> · ${esc(dShort(d))}</span></button>`).join('')}</div>
+    <div class="row" style="margin-top:8px;align-items:center;gap:8px"><label class="lb" for="holdate" style="margin:0">Or back on</label><input class="f" type="date" id="holdate" data-hol="date" value="${H.until}" min="${addDays(G.date, 1)}" max="${holMax()}" style="max-width:180px"></div>
+    <div class="dim" style="font-size:13px;margin-top:6px">Back on <b>${esc(dNice(H.until))}</b> · ${dDiff(G.date, H.until)} day(s) · ${fs.length} match${fs.length === 1 ? '' : 'es'} while you are away${fs.length ? `: ${fs.slice(0, 6).map(f => `${COMP_SHORT[f.comp] || f.comp} ${f.h === G.user ? 'v ' + esc(tName(f.a)) : 'at ' + esc(tName(f.h))}`).join(', ')}${fs.length > 6 ? '…' : ''}` : ''}.</div>
+    <label class="lb" for="holoff" style="margin-top:12px">Offers for your players</label>
+    <select class="f" id="holoff" data-hol="offers"><option value="reject" ${H.offers === 'reject' ? 'selected' : ''}>Reject them all</option><option value="value" ${H.offers === 'value' ? 'selected' : ''}>Accept offers at or above his value, reject the rest</option><option value="listed" ${H.offers === 'listed' ? 'selected' : ''}>Accept offers for transfer-listed players only</option><option value="stop" ${H.offers === 'stop' ? 'selected' : ''}>Come back to answer them myself</option></select>
+    <label class="row" style="margin-top:10px;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-hol="finals" ${H.finals ? 'checked' : ''}> Come back for cup semi-finals and finals</label>
+    <div class="dim" style="font-size:12.5px;margin-top:6px">You also come back early if the season ends, you lose your job, or a club offers you a job.</div>
+    <div class="row" style="margin-top:14px"><button class="btn pri" data-a="holgo">Go on holiday</button><button class="btn" data-a="close">Cancel</button></div>
+  </div></div>`;
+  render();
+}
+function holBig(f) { return f && (f.rnd === 'Final' || String(f.rnd || '').includes('Semi')); }
+function holOffer(o) {
+  const H = G.holiday, p = P(o.pid); const val = calcValue(p);
+  const acc = H.offers === 'value' ? o.fee >= val : H.offers === 'listed' ? !!p.listed : false;
+  const r = respondOffer(o.id, acc); H.log.push({ k: 'offer', t: `${acc ? 'Accepted' : 'Rejected'} ${money(o.fee)} from ${o.abroad ? o.buyer : tName(o.to)} for ${p.n}${r && r.ok === false && acc ? ' (fell through)' : ''}` });
+}
+function holPlay(fid) {
+  const f = G.fx[fid]; const H = G.holiday;
+  try { autoPick(G.user, true); } catch (e) { }
+  const pre = preMatch(f); const M = createMatch(fid, false); simulateFull(M); finalizeMatch(M); postMatch(f, pre);
+  const ui = uSide(M), gf = M.score[ui], ga = M.score[1 - ui];
+  const won = gf > ga || (M.pens && M.pens[ui] > M.pens[1 - ui]), lost = !won && (gf < ga || !!M.pens);
+  G.fans = clamp((G.fans ?? 60) + (won ? 1.5 : lost ? -2 : 0), 0, 100);
+  H.res.push({ d: f.d, comp: f.comp, rnd: f.rnd || '', opp: f.h === G.user ? f.a : f.h, home: f.h === G.user, gf, ga, pens: M.pens ? [M.pens[ui], M.pens[1 - ui]] : null, w: won ? 'W' : lost ? 'L' : 'D' });
+  finishDay();
+}
+// one day (or one match) at a time; returns a reason to stop or null
+function holStep() {
+  const H = G.holiday;
+  if (G.sacked) return 'sacked';
+  if (G.date >= H.until && !userFixtureOn(G.date)) return 'done';
+  const uf = userFixtureOn(G.date);
+  if (uf) { if (H.finals && holBig(uf)) return 'big'; holPlay(uf.id); return null; }
+  const due = typeof offersDue === 'function' ? offersDue() : [];
+  if (due.length) { if (H.offers === 'stop') return 'offer'; due.forEach(holOffer); }
+  const jobs0 = (G.joff || []).length;
+  const r = advance();
+  if (r.type === 'season') return 'season';
+  if (r.type === 'sacked' || G.sacked) return 'sacked';
+  if (r.type === 'offer') { const d2 = offersDue(); if (H.offers === 'stop' && d2.length) return 'offer'; d2.forEach(holOffer); }
+  if ((G.joff || []).length > jobs0) return 'job';
+  if (r.type === 'match') { const f = G.fx[r.fid]; if (H.finals && holBig(f)) return 'big'; holPlay(r.fid); }
+  return null;
+}
+function holGo() {
+  const H0 = UI.hol; if (!H0 || H0.until <= G.date) return;
+  const t = userTeam();
+  G.holiday = { from: G.date, until: H0.until, offers: H0.offers, finals: H0.finals, res: [], log: [], pos0: holPos(), bal0: t.bal, sq0: squad(G.user).map(p => p.id), tac0: t.tac ? JSON.parse(JSON.stringify(t.tac)) : null, news0: (G.news || []).length };
+  UI.modal = `<div class="hol"><div class="band"><span>On holiday</span></div><div class="mc"><p id="holprog" style="margin:0">Leaving the club in your assistant's hands…</p><div class="holbar"><i id="holbarI" style="width:0%"></i></div><div class="row" style="margin-top:10px"><button class="btn" data-a="holstop">Come back now</button></div></div></div>`;
+  render(); UI.holRun = true; setTimeout(holLoop, 30);
+}
+function holLoop() {
+  const H = G.holiday; if (!H) return; let why = null, n = 0; const t0 = performance.now();
+  try { while (!why && UI.holRun && performance.now() - t0 < 120 && n++ < 40) why = holStep(); } catch (e) { console.error(e); why = 'error'; }
+  if (!UI.holRun && !why) why = 'early';
+  if (why) return holEnd(why);
+  const tot = Math.max(1, dDiff(H.from, H.until)), done = clamp(dDiff(H.from, G.date), 0, tot);
+  const el = document.getElementById('holprog'); if (el) el.innerHTML = `${esc(dNice(G.date))} · ${H.res.length} match${H.res.length === 1 ? '' : 'es'} played${H.res.length ? ` · last: ${holResTxt(H.res[H.res.length - 1])}` : ''}`;
+  const b = document.getElementById('holbarI'); if (b) b.style.width = Math.round(done / tot * 100) + '%';
+  setTimeout(holLoop, 16);
+}
+function holPos() { try { const tb = tableOf(userDiv()); const i = tb.findIndex(r => r.t === G.user); return i >= 0 ? i + 1 : null; } catch (e) { return null; } }
+function holResTxt(r) { return `${r.w} ${r.gf}-${r.ga}${r.pens ? ` (${r.pens[0]}-${r.pens[1]} pens)` : ''} ${r.home ? 'v' : 'at'} ${tName(r.opp)}`; }
+function holEnd(why) {
+  const H = G.holiday; UI.holRun = false; G.holiday = null; if (!H) return;
+  const t = userTeam();
+  // put your own team selection back for the players still available
+  try { if (H.tac0 && t.tac && H.tac0.xi) { const ok = (id) => id && P(id) && P(id).c === G.user && available(P(id)); if (H.tac0.xi.every(ok)) { t.tac.xi = H.tac0.xi.slice(); if (H.tac0.bench) t.tac.bench = H.tac0.bench.filter(ok); } } } catch (e) { }
+  const w = H.res.filter(r => r.w === 'W').length, d = H.res.filter(r => r.w === 'D').length, l = H.res.filter(r => r.w === 'L').length;
+  const pos1 = holPos(), now = squad(G.user).map(p => p.id);
+  const outP = H.sq0.filter(id => !now.includes(id)).map(P).filter(Boolean), inP = now.filter(id => !H.sq0.includes(id)).map(P).filter(Boolean);
+  const reason = { done: 'Your holiday is over.', early: 'You cut your holiday short.', big: 'You came back for a big match.', offer: 'You came back to answer an offer for one of your players.', season: 'The season is over.', sacked: 'You came back to bad news.', job: 'A club has offered you a job.', error: 'You were called back.' }[why] || '';
+  const res = H.res.map(r => `<tr><td class="mono dim">${esc(dShort(r.d))}</td><td>${esc(COMP_SHORT[r.comp] || r.comp)}${r.rnd && r.comp !== 'PL' && r.comp !== 'CH' ? ` <span class="dim holrnd">${esc(r.rnd)}</span>` : ''}</td><td>${r.home ? 'v' : 'at'} ${tLink(r.opp)}</td><td class="mono"><b class="${r.w === 'W' ? 'grn' : r.w === 'L' ? 'red' : ''}">${r.w} ${r.gf}-${r.ga}</b>${r.pens ? ` <span class="dim">(${r.pens[0]}-${r.pens[1]} p)</span>` : ''}</td></tr>`).join('');
+  G.holLast = { from: H.from, to: G.date, w, d, l, why };
+  msg('Back from holiday', `You were away from ${dNice(H.from)} to ${dNice(G.date)}. ${H.res.length ? `Your assistant's record: won ${w}, drew ${d}, lost ${l}.` : 'There were no matches.'}${pos1 ? ` You are ${ordinal(pos1)} in the league${H.pos0 && H.pos0 !== pos1 ? ` (were ${ordinal(H.pos0)})` : ''}.` : ''}${H.log.length ? ' Offers: ' + H.log.map(x => x.t).join('; ') + '.' : ''}`);
+  UI.scr = 'inbox'; UI.msg = null;
+  UI.modal = `<div class="hol"><div class="band"><span>Back from holiday</span><button class="x" data-a="close">✕</button></div><div class="mc">
+    <p style="margin-top:0"><b>${esc(reason)}</b> ${esc(dNice(H.from))} to ${esc(dNice(G.date))}.</p>
+    <div class="grid3"><div class="box pad"><label class="lb">Record</label><div class="big">${w}-${d}-${l}</div><div class="dim">W-D-L</div></div><div class="box pad"><label class="lb">League</label><div class="big">${pos1 ? ordinal(pos1) : '–'}</div><div class="dim">${H.pos0 && pos1 ? (H.pos0 === pos1 ? 'no change' : pos1 < H.pos0 ? `up from ${ordinal(H.pos0)}` : `down from ${ordinal(H.pos0)}`) : ''}</div></div><div class="box pad"><label class="lb">Balance</label><div class="big">${money(t.bal)}</div><div class="dim">${t.bal - H.bal0 >= 0 ? '+' : ''}${money(t.bal - H.bal0)}</div></div></div>
+    ${res ? `<h2 class="sect">Results</h2><div class="tw"><table class="t"><tbody>${res}</tbody></table></div>` : ''}
+    ${H.log.length ? `<h2 class="sect">Offers</h2><ul class="rellog">${H.log.map(x => `<li>${esc(x.t)}</li>`).join('')}</ul>` : ''}
+    ${outP.length || inP.length ? `<h2 class="sect">Squad changes</h2><p style="margin:0">${outP.length ? 'Left: ' + outP.map(p => esc(p.n)).join(', ') + '. ' : ''}${inP.length ? 'Joined: ' + inP.map(p => esc(p.n)).join(', ') + '.' : ''}</p>` : ''}
+    <p class="dim" style="font-size:13px">${(G.news || []).length - H.news0} new message(s) are waiting in your inbox.</p>
+    <div class="row"><button class="btn pri" data-a="holdone">${why === 'season' ? 'See the season review' : why === 'sacked' || why === 'job' ? 'Look at jobs' : why === 'big' ? 'Go to the match' : why === 'offer' ? 'Answer the offer' : 'Back to work'}</button></div>
+  </div></div>`;
+  UI.holWhy = why; autosave(); render();
+}
+Object.assign(ACT, {
+  holiday: () => holModal(),
+  holset: (v) => { const p = holPresets().find(x => x[0] === v); if (p) { UI.hol.until = p[2]; UI.hol.sel = v; } holModal(); },
+  holgo: () => holGo(),
+  holstop: () => { UI.holRun = false; },
+  holdone: () => { const why = UI.holWhy; UI.holWhy = null; UI.modal = null; if (why === 'season') return seasonModal(); if (why === 'sacked' || (why === 'job' && G.sacked)) return jobsModal(); if (why === 'big') { UI.scr = 'prematch'; } if (why === 'offer' && typeof offerDueModal === 'function' && offerDueModal()) return render(); if (why === 'job') UI.scr = 'jobs'; render(); }
+});
+document.addEventListener('change', (ev) => {
+  const el = ev.target, k = el && el.dataset && el.dataset.hol; if (!k || !UI.hol) return;
+  if (k === 'date') { const d = el.value; if (d && d > G.date && d <= holMax()) { UI.hol.until = d; UI.hol.sel = null; } holModal(); }
+  else if (k === 'finals') UI.hol.finals = el.checked;
+  else UI.hol[k] = el.value;
+});
+// a Holiday button next to Continue
+const _rdHol = render;
+render = function () {
+  const r = _rdHol.apply(this, arguments);
+  try { if (G && G.holiday && !UI.holRun && !UI.holRec) { UI.holRec = true; setTimeout(() => { UI.holRec = false; if (G.holiday && !UI.holRun) holEnd('early'); }, 0); } } catch (e) { }
+  try { const go = document.getElementById('go'); if (go && G && G.user && !G.sacked && !document.getElementById('holbtn') && !UI.match) go.insertAdjacentHTML('beforebegin', '<button class="holbtn" id="holbtn" data-a="holiday" title="Go on holiday" aria-label="Go on holiday">Holiday</button>'); } catch (e) { }
+  return r;
+};
+// stop the day loop on the day you are back
+const _dtHol = dailyTick;
+dailyTick = function () { const r = _dtHol.apply(this, arguments); if (r) return r; try { if (G.holiday && G.date >= G.holiday.until) return { type: 'day' }; } catch (e) { } return r; };
+
+// sstatus.js: set a squad status for each of your players (Indispensable, Important, Rotation, Squad player,
+// Hot prospect, Not needed). A player who accepts his status judges his game time against it, so a squad player who
+// rarely plays stays content. Give him less than he thinks he deserves and he may refuse it (then he still judges
+// himself by his own view of his place) until he comes round. Loaded after holiday.js.
+
+Object.assign(STATUS_LABEL, { key: 'Indispensable', first: 'Important', rotation: 'Rotation', backup: 'Squad player', youth: 'Hot prospect', surplus: 'Not needed' });
+STATUS_EXP.surplus = 0;
+const SST_ORDER = ['key', 'first', 'rotation', 'backup', 'youth', 'surplus'];
+const SST_RANK = { key: 5, first: 4, rotation: 3, backup: 2, youth: 2, surplus: 0 };
+const SST_PLAY = { key: 'nearly every game', first: 'most games', rotation: 'about a third of games', backup: 'the odd game', youth: 'a few chances to learn', surplus: 'nothing: he is free to find a new club' };
+const SST_PH = { key: 'indispensable', first: 'an important player', rotation: 'a rotation player', backup: 'a squad player', youth: 'a hot prospect', surplus: 'not needed' };
+const _ssBase = squadStatus;
+function natStatus(p) { return _ssBase(p); }
+squadStatus = function (p) { if (p && p.c === G.user && p.sst && p.sstOk !== false) return p.sst; return _ssBase(p); };
+function sstAvail(p) { return SST_ORDER.filter(k => k !== 'youth' || p.age <= 21); }
+function setSquadStatus(p, k) {
+  if (!p || p.c !== G.user || !STATUS_LABEL[k]) return null; if (p.sst === k && p.sstOk !== false) return { txt: `That is already his status.`, cls: 'dim' };
+  const nat = natStatus(p); const gap = SST_RANK[nat] - SST_RANK[k]; const L = STATUS_LABEL[k]; const h0 = hap(p);
+  let txt, cls = 'grn', ok = true, dh = 0;
+  if (k === 'surplus') { dh = -12; p.mor = clamp(p.mor - 6, 5, 100); txt = `${p.n} has been told he is not needed. He will start looking for a new club.`; cls = 'amb'; }
+  else if (gap < 0) { dh = 6; txt = `${p.n} is delighted to be told he is ${SST_PH[k]}. He will expect ${SST_PLAY[k]}.`; }
+  else if (gap === 0) { dh = 2; txt = `${p.n} accepts his status: ${L}.`; }
+  else if (gap === 1 || (k === 'youth' && p.age <= 21)) {
+    ok = p.age >= 30 || hap(p) >= 62 || hash(p.id + k + G.date) % 3 > 0; dh = ok ? -2 : -5;
+    txt = ok ? `${p.n} accepts being ${SST_PH[k]}, though he would like more.` : `${p.n} does not accept being ${SST_PH[k]}. He believes he deserves more. Give him time, or talk to him.`; cls = ok ? '' : 'amb';
+  } else {
+    ok = p.age >= 32 && hash(p.id + k) % 2 === 0; dh = ok ? -4 : -9;
+    txt = ok ? `${p.n} reluctantly accepts being ${SST_PH[k]} at this stage of his career.` : `${p.n} is angry at being made ${SST_PH[k]}. He thinks he is ${SST_PH[nat]}.`; cls = ok ? 'amb' : 'red';
+  }
+  p.sst = k; p.sstOk = ok; p.sstD = G.date; setHap(p, dh); autosave();
+  return { txt, cls, dh: Math.round(hap(p) - h0) };
+}
+// weekly: refusals soften, players who outgrow their status ask for more, "not needed" players drift away
+function sstWeek() {
+  for (const p of squad(G.user)) {
+    if (!p.sst) continue;
+    if (p.sstOk === false) { if (hap(p) >= 66 || hash(p.id + G.date) % 7 === 0) { p.sstOk = true; msg('Squad status', `${p.n} has come round to being ${SST_PH[p.sst]}.`); } continue; }
+    if (p.sst === 'surplus') { setHap(p, -1.2); continue; }
+    const gap = SST_RANK[natStatus(p)] - SST_RANK[p.sst];
+    if (gap >= 2 && !p.sstAsk) { p.sstAsk = G.date; p.sstOk = false; setHap(p, -4); msg('Squad status', `${p.n} feels he has outgrown being ${SST_PH[p.sst]} and wants a bigger role. He now sees himself as ${SST_PH[natStatus(p)]}.`); }
+    if (p.sst === 'youth' && p.age > 21) { p.sst = null; p.sstOk = null; }
+  }
+}
+const _wdSst = weeklyDynamics;
+weeklyDynamics = function () { const r = _wdSst.apply(this, arguments); try { sstWeek(); } catch (e) { console.error(e); } return r; };
+const _ctSst = completeTransfer;
+completeTransfer = function (p) { const r = _ctSst.apply(this, arguments); try { if (p && p.c !== G.user) { p.sst = null; p.sstOk = null; p.sstAsk = null; } } catch (e) { } return r; };
+// reasons on his card
+const _hrSst = hapReasons;
+hapReasons = function (p) {
+  const r = _hrSst(p);
+  try {
+    if (p && p.c === G.user && p.sst) {
+      const L = STATUS_LABEL[p.sst].toLowerCase();
+      if (p.sst === 'surplus') r.neg.unshift('Has been told he is not needed at the club');
+      else if (p.sstOk === false) r.neg.unshift(`Does not accept his status as ${L}`);
+      else if (SST_RANK[p.sst] >= SST_RANK[natStatus(p)]) r.pos.unshift(`Happy with his status as ${L}`);
+      else r.pos.unshift(`Accepts his role as ${L}`);
+    }
+  } catch (e) { }
+  return r;
+};
+// the setting, in his player view
+function sstBlock(p) {
+  const cur = squadStatus(p), nat = natStatus(p); const set = p.sst;
+  const state = !set ? `<span class="dim">Not set. He sees himself as <b>${esc(STATUS_LABEL[nat])}</b>.</span>` : p.sstOk === false ? `<b>${esc(STATUS_LABEL[set])}</b> <span class="red">· not accepted</span> <span class="dim">(he sees himself as ${esc(STATUS_LABEL[nat])})</span>` : `<b>${esc(STATUS_LABEL[set])}</b> <span class="grn">· accepted</span>${SST_RANK[nat] !== SST_RANK[set] ? ` <span class="dim">(he sees himself as ${esc(STATUS_LABEL[nat])})</span>` : ''}`;
+  const res = UI.sstRes && UI.sstRes.pid === p.id ? `<div class="${UI.sstRes.cls}" style="font-size:13px;margin-top:6px">${esc(UI.sstRes.txt)}</div>` : '';
+  return `<h2 class="sect">Squad status</h2><div class="relbox"><div>${state}</div><div class="dim" style="font-size:12.5px;margin-top:3px">He expects ${SST_PLAY[cur]}. A player who accepts his status is only unhappy if he plays less than it promises.</div><div class="row relacts">${sstAvail(p).map(k => `<button class="btn sm ${set === k ? 'pri' : ''}" data-a="pstat" data-k="${k}" data-v="${p.id}">${STATUS_LABEL[k]}</button>`).join('')}</div>${res}</div>`;
+}
+const _tbSst = talkBlock;
+talkBlock = function (p) { const s = _tbSst(p); try { if (p && p.c === G.user) return sstBlock(p) + s; } catch (e) { console.error(e); } return s; };
+ACT.pstat = (v, el) => { const p = P(v); const r = setSquadStatus(p, el.dataset.k); if (!r) return; UI.sstRes = Object.assign({ pid: v }, r); UI.talkReply = null; playerModal(v); };
+
+// subprom.js: reason with a player who is unhappy about his starts. Explain he is competing with better-rated players
+// for his place and promise him minutes off the bench (3 appearances in the next 5 games, starts or as a sub).
+// If he accepts, sub appearances count for much more when he judges his game time. Keep the promise or he is
+// let down. Even without a deal, sub appearances now count a little towards game time. Loaded after sstatus.js.
+
+function rivalsAhead(p) {
+  const g = POS_GROUP[p.pos];
+  return squad(G.user).filter(q => q.id !== p.id && !q.loan && POS_GROUP[q.pos] === g && q.ca > p.ca).sort((a, b) => b.ca - a.ca);
+}
+// starts count in full, sub appearances partly (much more once he has accepted he is competing for a place)
+const _srSub = startRatio;
+startRatio = function (p) {
+  const n = teamGames() - (p.mi || 0); if (!(n > 0)) return null;
+  const subs = Math.max(0, (p.st.a || 0) - (p.st.s || 0)); const w = p.subOk ? .6 : .25;
+  return Math.min(1, ((p.st.s || 0) + w * subs) / n);
+};
+const _ttSub = talkTo;
+talkTo = function (pid, k) {
+  if (k !== 'minutes') return _ttSub(pid, k);
+  const p = P(pid); if (!p || p.c !== G.user) return null;
+  if (p.sprom) return { reply: 'You already promised me minutes. Let us see it happen.', cls: 'dim' };
+  if (!canTalk(p)) return { reply: `${surname(p.n)} says you spoke only a few days ago.`, cls: 'dim' };
+  p.lastTalk = G.date;
+  const ahead = rivalsAhead(p), st = natStatus ? natStatus(p) : squadStatus(p), top = ahead[0];
+  let reply, dh, dm = 0, ok = true;
+  if (!ahead.length) { reply = "With respect, nobody in my position is better than me. I should be starting, not coming off the bench."; dh = -4; dm = -2; ok = false; }
+  else if ((p.trust || 0) < -1) { reply = "You've broken promises before. Show me the minutes first."; dh = 1; ok = false; }
+  else if (st === 'key' && top.ca - p.ca <= 2) { reply = `${surname(top.n)} is not that much better than me. Minutes off the bench is not enough for a player like me.`; dh = -3; ok = false; }
+  else if (p.age <= 23 || top.ca - p.ca >= 5) { reply = `I know ${surname(top.n)} is ahead of me right now. If I get real minutes, I'll be patient and keep pushing.`; dh = 9; dm = 5; }
+  else { reply = `Fair enough, ${surname(top.n)} is playing well. Give me proper minutes and I'll be ready when my chance comes.`; dh = 6; dm = 3; }
+  if (ok) { p.sprom = { need: 3, of: 5, ab: p.st.a || 0, mb: teamGames(), d: G.date }; p.subOk = true; }
+  setHap(p, dh); p.mor = clamp(p.mor + dm, 5, 100);
+  return { reply, cls: dh > 0 ? 'grn' : dh < 0 ? 'red' : '' };
+};
+// offer it after he tells you he wants more starts
+const _ptSub = ACT.ptalk;
+ACT.ptalk = function (v, el) {
+  _ptSub(v, el);
+  try {
+    const p = P(v); if (!p || p.sprom || !UI.talkReply || UI.talkReply.pid !== v || !UI.talkReply.html.includes('data-k="promise"') || UI.talkReply.html.includes('data-k="minutes"')) return;
+    const ahead = rivalsAhead(p);
+    const btn = `<button class="btn" data-a="ptalk" data-k="minutes" data-v="${v}">Explain the competition${ahead.length ? ` (${esc(surname(ahead[0].n))} is ahead of him)` : ''} and promise minutes off the bench</button>`;
+    UI.talkReply.html = UI.talkReply.html.replace('<button class="btn" data-a="ptalk" data-k="fight"', btn + '<button class="btn" data-a="ptalk" data-k="fight"');
+    playerModal(v);
+  } catch (e) { console.error(e); }
+};
+// the same answer to his request in the inbox
+REQ_T.play.opts.splice(1, 0, ['minutes', 'Explain the competition, promise minutes off the bench (3 appearances in 5)']);
+const _arSub = answerRequest;
+answerRequest = function (id, k) {
+  if (k !== 'minutes') return _arSub(id, k);
+  const r = reqList().find(x => x.id === id); if (!r || r.st !== 'open') return 'Already answered.';
+  const p = P(r.pid); if (!p || p.c !== G.user) { r.st = 'done'; return 'He is no longer at the club.'; }
+  r.st = 'done'; r.ans = k; p.lastTalk = null; const x = talkTo(p.id, 'minutes'); autosave(); return x ? x.reply : '';
+};
+// keeping (or breaking) the promise
+function subPromWeek() {
+  for (const p of squad(G.user)) {
+    const s = p.sprom; if (!s) continue;
+    if ((p.st.a || 0) < s.ab) { p.sprom = null; continue; }   // new season
+    if (teamGames() - s.mb < s.of) continue;
+    const got = (p.st.a || 0) - s.ab; p.sprom = null;
+    if (got >= s.need) { setHap(p, 10); p.trust = (p.trust || 0) + 1; msg('Promise kept', `${p.n} is pleased: you promised him minutes and he got ${got} appearances in ${s.of} games. He is happy to keep competing for his place.`); }
+    else { setHap(p, -18); p.trust = (p.trust || 0) - 1; p.subOk = false; msg('Promise broken', `${p.n} feels let down. You promised him minutes off the bench and he got ${got} appearance${got === 1 ? '' : 's'} in ${s.of} games.`); }
+  }
+}
+const _wdSub = weeklyDynamics;
+weeklyDynamics = function () { const r = _wdSub.apply(this, arguments); try { subPromWeek(); } catch (e) { console.error(e); } return r; };
+const _cnSub = concerns;
+concerns = function (p) { const out = _cnSub(p); try { if (p && p.sprom) out.push(`was promised minutes off the bench (${p.sprom.need} appearances in ${p.sprom.of} games)`); } catch (e) { } return out; };
+const _hrSub = hapReasons;
+hapReasons = function (p) { const r = _hrSub(p); try { if (p && p.c === G.user && p.subOk && !p.sprom) r.pos.push('Accepts he is competing with better players for his place'); } catch (e) { } return r; };
+const _ctSub = completeTransfer;
+completeTransfer = function (p) { const r = _ctSub.apply(this, arguments); try { if (p && p.c !== G.user) { p.sprom = null; p.subOk = false; } } catch (e) { } return r; };
+
+// chem.js: team chemistry, stadium condition and club situations. Loaded after subprom.js.
+//  - Chemistry (10-95, 55 is normal) for every club: new signings still settling, a long-serving core, shared
+//    languages, the manager's time in the job, results and mood, unhappy players, the club's situation, and
+//    team-bonding events you organise. It nudges every match: about +/-5% at the extremes.
+//  - Stadium condition (0-100): ageing grounds earn less on matchdays. Ask the board for a renovation.
+//  - Club situations (game estimates): Manchester United start with ownership protests, an ageing training ground
+//    and a run-down stadium, a lower reputation and a tighter budget, players rated a little lower than at the start of the game, and poor chemistry.
+
+const CLUB_TRAITS = {
+  MUN: {
+    chem: -12, scond: 38, fac: { tr: 11 }, own: true,
+    txt: 'Fans are protesting against the owners, and the club blames the ownership for its problems. The training ground is ageing and the stadium needs work.'
+  }
+};
+function clubTrait(tid) { return CLUB_TRAITS[tid] || null; }
+// one-off adjustments for a new game and for older saves
+function chemSetup() {
+  if (!G || G.chemV === 1) return; G.chemV = 1; G.chem0 = G.chem0 || G.date;
+  for (const tid of fullTeams()) {
+    const t = T(tid); if (!t || t.lite) continue; ensureStadium(tid);
+    if (t.scond == null) t.scond = clamp(62 + (hash(tid + 'sc') % 30), 40, 95);
+    const tr = clubTrait(tid); if (!tr) continue;
+    if (tr.scond != null) t.scond = tr.scond;
+    if (tr.fac) for (const k in tr.fac) t.fac[k] = Math.min(t.fac[k] || 10, tr.fac[k]);
+  }
+  const m = T('MUN'); if (m && !m.chemAdj) { m.chemAdj = 1; m.rep = Math.min(m.rep, 84); for (const p of squad('MUN')) if (p.c === 'MUN' && p.ca >= 70) p.ca -= 2; m.bal = Math.min(m.bal, 55); m.tb = Math.min(m.tb || 0, 45); }
+}
+// ---------- chemistry ----------
+function chemCore(tid) {
+  const t = T(tid); const sq = squad(tid).filter(p => p.c === tid && !p.loan);
+  if (tid === G.user && t.tac && t.tac.xi) { const xi = t.tac.xi.map(P).filter(Boolean); const rest = sq.filter(p => !xi.includes(p)).sort((a, b) => b.ca - a.ca); return xi.concat(rest).slice(0, 14); }
+  return sq.sort((a, b) => b.ca - a.ca).slice(0, 14);
+}
+function chemParts(tid) {
+  const t = T(tid); if (!t || t.lite) return { v: 55, parts: [] };
+  const core = chemCore(tid), parts = [];
+  const add = (v, txt) => { v = Math.round(v * 10) / 10; if (v) parts.push([v, txt]); };
+  const fresh = core.filter(p => p.jnd && dDiff(p.jnd, G.date) < 300);
+  if (fresh.length) add(-2.5 * fresh.length, `${fresh.length} regular${fresh.length === 1 ? '' : 's'} still settling in (${fresh.slice(0, 3).map(p => surname(p.n)).join(', ')}${fresh.length > 3 ? '…' : ''})`);
+  const long = core.filter(p => !p.jnd || dDiff(p.jnd, G.date) >= 730).length;
+  if (long >= 9) add(Math.min(4, long - 8), `A long-serving core (${long} of the regulars)`);
+  const nat = {}; for (const p of core) nat[p.nat] = (nat[p.nat] || 0) + 1;
+  const big = Math.max(0, ...Object.values(nat)), nN = Object.keys(nat).length;
+  if (big >= 6) add(Math.min(4, big - 5), `Many share a language (${big} from ${Object.keys(nat).find(k => nat[k] === big)})`);
+  if (nN >= 10) add(-(nN - 9), `A mix of ${nN} nationalities among the regulars`);
+  const ms = typeof msOf === 'function' ? msOf(tid) : null; const ten = ms ? dDiff(ms.since, G.date) + (G.chem0 && ms.since <= G.chem0 ? 400 : 0) : 400;
+  if (tid === G.user) { const ut = G.chemUser && G.chemUser.tid === tid ? dDiff(G.chemUser.d, G.date) : 400; if (ut < 120) add(-6, 'The players are still getting used to you'); else if (ut >= 730) add(3, 'The players know exactly what you want'); }
+  else if (ten < 120) add(-6, 'A new manager the players are still getting used to'); else if (ten >= 730) add(3, 'An established manager');
+  let mood = 0;
+  if (tid === G.user && typeof teamSpirit === 'function') mood = clamp((teamSpirit() - 58) / 3, -6, 5);
+  else { try { const L = lgRow(tid); const f = (L && L.r.form || []).slice(-5); mood = clamp(f.filter(x => x === 'W').length - f.filter(x => x === 'L').length, -5, 5); } catch (e) { } }
+  if (Math.abs(mood) >= .5) add(mood, mood > 0 ? 'Good results and a happy dressing room' : 'Poor results and a gloomy dressing room');
+  const unrest = tid === G.user ? core.filter(p => hap(p) < 35).length : core.filter(p => p.aiR).length;
+  if (unrest) add(-2 * unrest, `${unrest} unhappy regular${unrest === 1 ? '' : 's'}`);
+  const tr = clubTrait(tid); if (tr && tr.chem) add(tr.chem, tid === 'MUN' ? 'Turmoil around the club: ownership protests and constant blame' : 'Turmoil around the club');
+  if (t.chemB && t.chemB.until > G.date) add(t.chemB.v, 'Team-bonding event');
+  const v = clamp(Math.round(55 + parts.reduce((a, x) => a + x[0], 0)), 10, 95);
+  parts.sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]));
+  return { v, parts };
+}
+function chemOf(tid) { const t = T(tid); if (!t || t.lite) return 55; if (t.chemD !== G.date || t.chemV == null) { try { t.chemV = chemParts(tid).v; t.chemD = G.date; } catch (e) { return 55; } } return t.chemV; }
+function chemLabel(v) { return v >= 75 ? 'Excellent' : v >= 62 ? 'Good' : v >= 48 ? 'Average' : v >= 35 ? 'Poor' : 'Very poor'; }
+function chemCls(v) { return v >= 62 ? 'grn' : v >= 48 ? '' : v >= 35 ? 'amb' : 'red'; }
+function chemMult(tid) { return 1 + clamp((chemOf(tid) - 55) / 40, -1.1, 1) * 0.05; }
+const _mkChem = mkSide;
+mkSide = function (tid, home) { const S = _mkChem.apply(this, arguments); try { const t = T(tid); if (S && t && !t.lite) { S.chem = chemOf(tid); S.dayF *= chemMult(tid); } } catch (e) { } return S; };
+// signings are dated so they can settle; a new job resets the players' familiarity with you
+const _ctChem = completeTransfer;
+completeTransfer = function (p) { const r = _ctChem.apply(this, arguments); try { if (p) p.jnd = G.date; } catch (e) { } return r; };
+// the club you start with treats you as settled; a new job mid-game means the players have to get used to you
+function chemTrackUser() { if (!G.user) return; if (!G.chemUser) G.chemUser = { tid: G.user, d: addDays(G.date, -400) }; else if (G.chemUser.tid !== G.user) G.chemUser = { tid: G.user, d: G.date }; }
+// team-bonding events
+const BOND = [['dinner', 'Team dinner', 0.15, 3, 30, 21], ['trip', 'Team-building trip', 0.6, 6, 60, 60], ['camp', 'Warm-weather training camp', 1.5, 9, 75, 120]];
+function bondDo(k) {
+  const b = BOND.find(x => x[0] === k); const t = userTeam(); if (!b || !t) return null;
+  const last = G.bondD && dDiff(G.bondD, G.date) < 21; if (last) return { txt: `You organised something ${dDiff(G.bondD, G.date)} day(s) ago. Give it a few weeks.`, cls: 'dim' };
+  if (k !== 'dinner' && G.bondK && G.bondK[k] && dDiff(G.bondK[k], G.date) < b[5]) return { txt: `Too soon for another ${b[1].toLowerCase()}.`, cls: 'dim' };
+  if (t.bal < b[2]) return { txt: 'The club cannot afford it right now.', cls: 'red' };
+  t.bal -= b[2]; t.fin.out.other = (t.fin.out.other || 0) + b[2];
+  t.chemB = { v: Math.max(t.chemB && t.chemB.until > G.date ? t.chemB.v : 0, b[3]), until: addDays(G.date, b[4]) };
+  G.bondD = G.date; G.bondK = G.bondK || {}; G.bondK[k] = G.date; t.chemD = null;
+  for (const p of squad(G.user)) p.mor = clamp(p.mor + (k === 'camp' ? 3 : 2), 5, 100);
+  autosave(); return { txt: `${b[1]} done (${money(b[2])}). Chemistry +${b[3]} for ${b[4]} days, and morale is up.`, cls: 'grn' };
+}
+// ---------- stadium condition ----------
+function scondLabel(v) { return v >= 80 ? 'Excellent' : v >= 65 ? 'Good' : v >= 50 ? 'Tired' : v >= 35 ? 'Poor' : 'Crumbling'; }
+const _pmChem = postMatch;
+postMatch = function (f, pre) {
+  const t = f && T(f.h); const b0 = t ? t.bal : 0; const g0 = t && t.fin ? t.fin.in.gate : 0;
+  const r = _pmChem.apply(this, arguments);
+  try { if (t && !t.lite && t.scond != null && t.fin) { const gate = t.fin.in.gate - g0; if (gate > 0) { const cut = gate * (1 - (0.82 + 0.18 * t.scond / 100)); t.bal -= cut; t.fin.in.gate -= cut; } } } catch (e) { }
+  return r;
+};
+REQ.ren = { n: 'Stadium renovation', cd: 150 };
+function renCost(tid) { return Math.round(T(tid).cap * 0.0006 * 10) / 10; }
+const _rbChem = requestBlocked;
+requestBlocked = function (k) { if (k !== 'ren') return _rbChem(k); const B = brd(); if (B.pend.some(p => p.k === k)) return 'The board is still considering your last request.'; if (B.cd[k] && B.cd[k] > G.date) return `The board will not discuss this again before ${dNice(B.cd[k], false)}.`; if (B.proj.some(p => p.tid === G.user && p.k === 'ren')) return 'The renovation is already under way.'; if ((userTeam().scond || 0) >= 90) return 'The stadium is in excellent condition.'; return null; };
+const _bsChem = boardScore;
+boardScore = function (k, opt) {
+  const r = _bsChem(k, opt); const t = userTeam();
+  try {
+    if (k === 'ren') { const cost = renCost(G.user); const f = (t.bal - cost * 0.5) / Math.max(cost, 1); r.sc += clamp(f * 8, -25, 14); r.reasons.push(t.bal >= cost ? [1, `The club can afford it (${money(t.bal)} in the bank, cost ${money(cost)}).`] : [-1, `The cost of ${money(cost)} would stretch the club's finances.`]); if (t.scond < 50) { r.sc += 8; r.reasons.push([1, `The stadium is in ${scondLabel(t.scond).toLowerCase()} condition and fans are complaining.`]); } }
+    const tr = clubTrait(G.user); if (tr && tr.own && ['tb', 'wb', 'tr', 'yth', 'ren', 'exp', 'new'].includes(k)) { r.sc -= 6; r.reasons.push([-1, 'The owners keep a tight grip on spending.']); }
+  } catch (e) { }
+  return r;
+};
+const _bdChem = boardDecide;
+boardDecide = function (req) {
+  if (req.k !== 'ren') return _bdChem(req);
+  const t = userTeam(), B = brd(); const { sc, reasons } = boardScore('ren', req.opt || {}); const ok = sc >= 0; const cost = renCost(G.user); let head;
+  if (ok) { B.proj.push({ k: 'ren', tid: G.user, cost, paid: 0, start: G.date, end: addMonthsD(G.date, 10), months: 10 }); head = `The board has approved a renovation of ${t.stadium} for ${money(cost)}. The work takes about ten months and the ground stays open.`; G.board = clamp(G.board + 1, 0, 100); }
+  else { B.cd.ren = addDays(G.date, REQ.ren.cd); head = `The board has turned down your request (stadium renovation). They will not discuss it again before ${dNice(B.cd.ren, false)}.`; }
+  B.log.unshift({ d: G.date, k: 'ren', ok, txt: REQ.ren.n }); B.log = B.log.slice(0, 30);
+  msg(`Board ${ok ? 'approves' : 'rejects'}: ${REQ.ren.n}`, `${head}\n\nThe board's reasons:\n${reasons.map(([s, x]) => `${s > 0 ? '+' : s < 0 ? '−' : '·'} ${x}`).join('\n')}`);
+};
+const _ptChem = projectsTick;
+projectsTick = function () {
+  const done = brd().proj.filter(p => p.k === 'ren' && p.end <= G.date);
+  _ptChem.apply(this, arguments);
+  for (const p of done) { const t = T(p.tid); if (!t) continue; t.scond = clamp((t.scond || 50) + 35, 0, 100); if (p.tid === G.user) msg('Renovation finished', `${t.stadium} has been renovated. Its condition is now ${scondLabel(t.scond).toLowerCase()} (${Math.round(t.scond)}/100), and matchday income will rise.`); }
+};
+const _plChem = projLine;
+projLine = function (p) { const s = _plChem(p); return p.k === 'ren' ? s.replace('Youth academy upgrade', 'Stadium renovation') : s; };
+// weekly: grounds age slowly, chemistry is refreshed
+const _wdChem = weeklyDynamics;
+weeklyDynamics = function () { const r = _wdChem.apply(this, arguments); try { chemSetup(); chemTrackUser(); for (const tid of fullTeams()) { const t = T(tid); if (t && t.scond != null) t.scond = Math.max(5, t.scond - 0.06); } } catch (e) { console.error(e); } return r; };
+
+// ---------- views ----------
+function chemPanel(tid) {
+  const { v, parts } = chemParts(tid); const t = T(tid); const tr = clubTrait(tid);
+  return `<div class="box pad"><label class="lb">Team chemistry</label><div class="big ${chemCls(v)}">${v}</div><div class="bar"><i style="width:${v}%;background:${v >= 62 ? 'var(--grn)' : v >= 48 ? 'var(--cyan)' : v >= 35 ? 'var(--amb)' : 'var(--red)'}"></i></div><div class="dim" style="font-size:12.5px;margin-top:4px">${chemLabel(v)} · ${v >= 55 ? '+' : ''}${Math.round((chemMult(tid) - 1) * 1000) / 10}% in matches</div>
+  ${parts.length ? `<ul class="rellog" style="margin-top:6px">${parts.slice(0, 6).map(([x, s]) => `<li><b class="${x > 0 ? 'grn' : 'red'}">${x > 0 ? '+' : ''}${x}</b> ${esc(s)}</li>`).join('')}</ul>` : ''}
+  ${tid === G.user ? `<div class="row relacts" style="margin-top:8px">${BOND.map(([k, l, c, d, days]) => `<button class="btn sm" data-a="bond" data-v="${k}">${l} · ${money(c)} · +${d}</button>`).join('')}</div>${UI.bondRes ? `<div class="${UI.bondRes.cls}" style="font-size:13px;margin-top:6px">${esc(UI.bondRes.txt)}</div>` : ''}` : ''}
+  ${tr ? `<div class="dim" style="font-size:12.5px;margin-top:6px">${esc(tr.txt)} <i>(game estimate)</i></div>` : ''}</div>`;
+}
+const _sdChem = scrDynamics;
+scrDynamics = function () { const s = _sdChem(); try { chemSetup(); chemTrackUser(); return s.replace('<div class="grid3" style="margin-top:10px">', `<div style="margin-top:10px">${chemPanel(G.user)}</div><div class="grid3" style="margin-top:10px">`); } catch (e) { console.error(e); return s; } };
+const _sbChem = scrClubBoard;
+scrClubBoard = function () {
+  const s = _sbChem(); try {
+    chemSetup(); const t = userTeam(); const c = Math.round(t.scond ?? 75); const b = requestBlocked('ren');
+    const box = `<div class="box pad"><h3 class="h3">Stadium condition</h3><div class="row" style="justify-content:space-between"><span>${esc(t.stadium)}</span><b class="mono ${c >= 65 ? 'grn' : c >= 50 ? '' : c >= 35 ? 'amb' : 'red'}">${scondLabel(c)} · ${c}/100</b></div><div class="bar"><i style="width:${c}%;background:var(--amb)"></i></div><p class="dim" style="font-size:13px">A run-down ground earns less on matchdays (up to 18% less). Renovation: +35 for ${money(renCost(G.user))}, about ten months.</p><button class="btn ${b ? '' : 'pri'}" data-a="breq" data-v="ren" ${b ? `title="${esc(b)}" disabled` : ''}>Ask the board</button>${b ? `<div class="dim" style="font-size:12px;margin-top:4px">${esc(b)}</div>` : ''}</div>`;
+    return s.replace('<h2 class="sect">Budgets and facilities</h2>', `<div class="grid2" style="margin-top:10px">${box}</div><h2 class="sect">Budgets and facilities</h2>`);
+  } catch (e) { console.error(e); return s; }
+};
+// the other club's chemistry and ground in its club view
+const _cmChem = clubModal;
+clubModal = function (tid) { _cmChem(tid); try { const t = T(tid); if (!UI.modal || !t || t.lite || tid === G.user || UI.modal.includes('class="chemline"')) return; chemSetup(); const v = chemOf(tid), tr = clubTrait(tid); UI.modal = UI.modal.replace('<div class="mc">', `<div class="mc"><div class="chemline dim" style="font-size:13px;margin-bottom:6px">Team chemistry <b class="${chemCls(v)}">${chemLabel(v)} (${v})</b> · stadium ${scondLabel(t.scond ?? 75).toLowerCase()}${tr ? ` · ${esc(tr.txt)} <i>(game estimate)</i>` : ''}</div>`); render(); } catch (e) { console.error(e); } };
+ACT.bond = (v) => { const r = bondDo(v); if (r) UI.bondRes = r; render(); };
+const _scrChem = screen;
+screen = function (s) { try { if (G && G.user && G.chemV !== 1) chemSetup(); } catch (e) { console.error(e); } return _scrChem(s); };
+
+// takeover.js: the 15-season career reward. A wealthy investor buys the club you manage: a huge one-off injection,
+// a transfer budget four times bigger every season (+300%), more for wages, upgraded facilities and a renovated
+// stadium. The new owners expect to win. Investors are fictional. Loaded after chem.js.
+
+const TKO = [
+  { k: 'fund', name: 'Al-Noor Sports Investment', who: 'a Gulf sovereign wealth fund', cash: 700, wb: 1.6, com: 25, txt: 'Deepest pockets. Big commercial deals follow, and they want a world-famous club.' },
+  { k: 'bil', name: 'Aurum Northern Holdings', who: 'a commodities billionaire', cash: 500, wb: 1.9, com: 10, txt: 'Spends big on wages and stars. Impatient: expects trophies straight away.' },
+  { k: 'pe', name: 'Meridian Sports Partners', who: 'a private-equity consortium', cash: 350, wb: 1.35, com: 45, txt: 'Grows the business: the largest commercial boost every season. A little more patient.' }
+];
+REWARDS.push({ id: 'takeover', need: ['seasons', 15], name: 'Club takeover', desc: 'A wealthy investor buys your club: a huge cash injection, a transfer budget four times bigger every season (+300%), more for wages, upgraded facilities and a renovated stadium. The new owners expect to win.' });
+function tkoOf(tid) { const t = T(tid); return t && t.tko ? Object.assign({}, TKO.find(x => x.k === t.tko.k) || TKO[0], t.tko) : null; }
+function tkoChoose() {
+  UI.modal = `<div class="hol"><div class="band"><span>Club takeover</span><button class="x" data-a="close">✕</button></div><div class="mc">
+  <p style="margin-top:0">Three groups want to buy ${esc(tName(G.user, false))}. Every one of them makes your transfer budget four times bigger every season (+300%), upgrades the training ground and academy, and renovates the stadium. Choose who takes over:</p>
+  ${TKO.map(o => `<div class="relbox"><b>${esc(o.name)}</b> <span class="dim">· ${esc(o.who)} (fictional)</span><div class="dim" style="font-size:13px;margin-top:3px">${esc(o.txt)}</div><div style="font-size:13px;margin-top:4px">${money(o.cash)} now · wages +${Math.round((o.wb - 1) * 100)}% · commercial +${money(o.com)} a season</div><button class="btn pri" style="margin-top:6px" data-a="tkogo" data-v="${o.k}">Accept ${esc(o.name)}</button></div>`).join('')}
+  <p class="dim" style="font-size:12.5px">The investors are fictional. The takeover belongs to the club: if you leave, the club keeps its owners.</p></div></div>`;
+  render();
+}
+function tkoApply(k) {
+  const o = TKO.find(x => x.k === k); const t = T(G.user); if (!o || !t || t.tko) return 'Not available.';
+  t.tko = { k, d: G.date, y: G.year, ref: Math.round(Math.max(100, t.bal) + o.cash * 0.3) };   // ref: the club's own wealth, so budgets do not snowball
+  const tb0 = t.tb; const base = Math.max(tb0, Math.round(t.tko.ref * .45 + (t.rep - 60) * .8)); t.bal += o.cash; t.tb = Math.round(base * 4); t.bal += Math.max(0, t.tb - tb0); t.wb = Math.round(t.wb * o.wb * 10) / 10;
+  try { ensureStadium(G.user); t.fac.tr = clamp((t.fac.tr || 10) + 6, 1, 20); t.fac.yth = clamp((t.fac.yth || 10) + 6, 1, 20); } catch (e) { }
+  t.scond = Math.max(t.scond || 0, 92); t.rep = clamp(t.rep + 4, 40, 96);
+  G.fans = clamp((G.fans ?? 60) + 15, 0, 100); G.board = clamp(Math.max(G.board ?? 60, 80), 0, 100);
+  try { if (typeof chemOf === 'function') t.chemD = null; } catch (e) { }
+  news('Takeover', `${o.name}, backed by ${o.who}, complete their takeover of ${t.name}. ${G.mgr} is given a transfer budget of ${money(t.tb)}.`, G.user);
+  msg('Takeover complete', `${o.name} now own ${t.name}. ${money(o.cash)} has gone into the club, your transfer budget is ${money(t.tb)} (four times what it was) and will be four times bigger every season, and the wage budget is ${wageStr(t.wb)}. The training ground and academy have been upgraded and ${t.stadium} will be renovated. The new owners expect to ${boardTarget(G.user).txt}.`);
+  G.rw = G.rw || {}; G.rw.takeover = G.date; autosave();
+  return `${o.name} take over ${t.short || t.name}.`;
+}
+const _rrTko = rwRedeem;
+rwRedeem = function (id) {
+  if (id !== 'takeover') return _rrTko(id);
+  const c = career(); const r = REWARDS.find(x => x.id === id); if (!rwHave(c, r.need)) return 'Not unlocked yet.'; if (rwUsed(id)) return 'Already redeemed in this save.';
+  const t = T(G.user); if (!t || t.nat) return 'You need a club to redeem this reward.'; if (t.tko) return 'Your club already has rich owners.';
+  setTimeout(tkoChoose, 0); return 'Choose the new owners.';
+};
+// every season: the owners fund a transfer budget four times bigger, plus the commercial boost
+const _seTko = seasonEnd;
+seasonEnd = function () {
+  const r = _seTko.apply(this, arguments);
+  try { for (const tid of fullTeams()) { const t = T(tid), o = tkoOf(tid); if (!o) continue; const base = Math.max(5, Math.round(Math.min(t.bal, o.ref || t.bal) * .45 + (t.rep - 60) * .8)); t.tb = base * 4; t.bal += t.tb - base + o.com; t.wb = Math.round(t.wb * o.wb * 10) / 10; t.fin.in.com = (t.fin.in.com || 0) + o.com; if (tid === G.user) msg('Owners fund the new season', `${o.name} have funded a transfer budget of ${money(t.tb)} (four times the normal amount) and a wage budget of ${wageStr(t.wb)}. Commercial deals add ${money(o.com)}.`); } } catch (e) { console.error(e); }
+  return r;
+};
+// rich owners expect to win
+const _btTko = boardTarget;
+boardTarget = function (tid) {
+  const b = _btTko(tid); const id = tid || G.user; const o = tkoOf(id); if (!o) return b;
+  const d = divOf(id); if (d === 'CH' || d === 'LO' || d === 'SD' || d === 'SB') return { pos: Math.min(b.pos, 2), txt: 'win promotion' };
+  const pos = o.k === 'pe' ? Math.min(b.pos, 4) : o.k === 'bil' ? 1 : Math.min(b.pos, 2);
+  return { pos, txt: pos === 1 ? 'win the league' : `finish in the top ${pos}` };
+};
+// the old owners' troubles are over (e.g. Manchester United's protests)
+if (typeof clubTrait === 'function') { const _ctTko = clubTrait; clubTrait = function (tid) { const t = T(tid); if (t && t.tko) return null; return _ctTko(tid); }; }
+// the owners on the board screen
+const _sbTko = scrClubBoard;
+scrClubBoard = function () { const s = _sbTko(); try { const o = tkoOf(G.user); if (o) return `<div class="box pad" style="margin-top:10px;border-color:var(--yel)"><label class="lb">Owners</label><b>${esc(o.name)}</b> <span class="dim">· ${esc(o.who)} · since ${esc(dShort(o.d))} ${o.d.slice(0, 4)}</span><div class="dim" style="font-size:13px">Transfer budget four times bigger every season · wages +${Math.round((o.wb - 1) * 100)}% · commercial +${money(o.com)} a season. Target: ${esc(boardTarget().txt)}.</div></div>` + s; } catch (e) { } return s; };
+ACT.tkogo = (v) => { const m = tkoApply(v); UI.modal = null; toast(m); render(); };
+
 // lineup.js: a broadcast-style pre-match line-up graphic. Before kick-off it shows each team in turn: team name and
 // formation, the starting XI on a pitch (shirts in club colours and kit pattern, number and surname), the substitutes,
 // and a strip with the competition (its logo if you uploaded one on this device) and the round. Tap to move on.
@@ -22734,11 +23683,12 @@ ACT.lutog = () => { UI.lineupAuto = UI.lineupAuto === false; try { localStorage.
 const _scrGameLU = scrGame;
 scrGame = function () { return _scrGameLU() + `<div class="box pad" style="margin-top:10px"><b>Pre-match line-ups</b> <span class="dim" style="font-size:12.5px">Broadcast-style line-up graphic for both teams before kick-off (tap to move on; it also moves on by itself).</span> <button class="btn" data-a="lutog">${UI.lineupAuto === false ? 'Off' : 'On'}</button></div>`; };
 
-// cine.js: the cinematic intro (about 30 seconds), rendered in-engine with three.js in the bowl stadium at night:
-// a fly-over from outside, the walk-out, title cards, a dribble, a low-angle goal with the net rippling, a celebration
-// with flares in the stands and confetti, an optional personal photo card, and the final title. A synthesised
-// soundtrack (WebAudio) plays once sound is switched on. The photo is chosen in Game > Options and kept only in this
-// browser (IndexedDB), never in the published game. Loaded after md3d.js, before intro.js.
+// cine.js: the cinematic intro (about 34 seconds), rendered in-engine with three.js. London at dusk: the river and
+// skyline, a terraced street in the rain with a red bus, the walk past a railway viaduct towards the floodlights; then a
+// fly-in over the roof and a slow sweep along the singing stands (flags, flares, smoke), an optional personal photo
+// card, and the final title. No players are shown. An original slow folk-anthem soundtrack (WebAudio, 72 bpm) plays
+// once sound is switched on. The photo is chosen in Game > Options and kept only in this browser (IndexedDB), never
+// in the published game. Loaded after md3d.js, before intro.js.
 
 // ---------- the personal photo: stored on this device only ----------
 function idbOpen() { return new Promise((res, rej) => { try { const r = indexedDB.open('gaffer', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); }
@@ -22752,44 +23702,197 @@ function shrinkPhoto(file) {
   });
 }
 
-// ---------- soundtrack: 128 bpm, A minor, kick / clap / hats / bass / stabs, impacts on the cuts ----------
+// ---------- soundtrack: an original slow folk-anthem, 72 bpm in G major ----------
+// Piano arpeggios on their own (river, street), then strings, a simple piano melody and a heartbeat drum (the walk),
+// a drum roll into the tunnel, then a choir pad, a singing crowd and stomp-claps, and a final held chord under the title. Written for GAFFER (no existing song used).
 function cineMusic() {
   const S = { ac: null, out: null, t0: 0, next: 0, iv: null };
-  const BEAT = 60 / 128, STEP = BEAT / 4, ROOTS = [55, 43.65, 65.41, 49]; // A F C G
+  const BEAT = 60 / 72, BAR = BEAT * 4, E8 = BEAT / 2;
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // chords as MIDI notes (bass, then triad): G, D/F#, Em, C, G, D, C, D, G, G
+  const CH = [[43, 55, 59, 62], [42, 50, 54, 57], [40, 52, 55, 59], [36, 48, 52, 55], [43, 55, 59, 62], [38, 50, 54, 57], [36, 48, 52, 55], [38, 50, 54, 57], [43, 55, 59, 62], [43, 55, 59, 62]];
+  // a simple original melody for bars 4-9 (quarter notes, 0 = rest)
+  const MEL = [[71, 74, 76, 74], [69, 74, 78, 76], [72, 71, 69, 67], [69, 0, 71, 74], [74, 76, 79, 78], [79, 0, 0, 0]];
   const noise = (ac, len) => { const b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; };
   const env = (g, t, a, peak, d) => { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
-  function kick(t) { const ac = S.ac, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + .18); env(g, t, .003, .9, .28); o.connect(g); g.connect(S.out); o.start(t); o.stop(t + .32); }
-  function clap(t) { const ac = S.ac, s = ac.createBufferSource(); s.buffer = S.nb; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1600; f.Q.value = .8; const g = ac.createGain(); env(g, t, .002, .5, .16); s.connect(f); f.connect(g); g.connect(S.out); s.start(t); s.stop(t + .2); }
-  function hat(t, v) { const ac = S.ac, s = ac.createBufferSource(); s.buffer = S.nb; const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7500; const g = ac.createGain(); env(g, t, .001, v, .05); s.connect(f); f.connect(g); g.connect(S.out); s.start(t); s.stop(t + .08); }
-  function bass(t, fr) { const ac = S.ac, o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(180, t + .2); const g = ac.createGain(); env(g, t, .005, .35, .2); o.connect(f); f.connect(g); g.connect(S.out); o.start(t); o.stop(t + .26); }
-  function stab(t, root) { const ac = S.ac; for (const m of [4, 4 * 1.2, 4 * 1.5]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = root * m; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; const g = ac.createGain(); env(g, t, .01, .12, .45); o.connect(f); f.connect(g); g.connect(S.out); o.start(t); o.stop(t + .5); } }
-  function boom(t) { const ac = S.ac, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(90, t); o.frequency.exponentialRampToValueAtTime(30, t + .9); env(g, t, .005, 1, 1.1); o.connect(g); g.connect(S.out); o.start(t); o.stop(t + 1.2); const s = ac.createBufferSource(); s.buffer = S.nb; const g2 = ac.createGain(); env(g2, t, .002, .35, .5); s.connect(g2); g2.connect(S.out); s.start(t); s.stop(t + .6); }
-  function riser(t, len) { const ac = S.ac, s = ac.createBufferSource(); s.buffer = S.nb; s.loop = true; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(6000, t + len); const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + len); g.gain.setValueAtTime(.0001, t + len + .01); s.connect(f); f.connect(g); g.connect(S.out); s.start(t); s.stop(t + len + .02); }
-  const IMPACTS = [9, 16.4, 27];
+  function piano(t, m, v, len) { const ac = S.ac; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3200; const g = ac.createGain(); env(g, t, .006, v, len || 1.9); f.connect(g); g.connect(S.out);
+    for (const [type, mul, lv] of [['triangle', 1, 1], ['sine', 2, .35], ['sine', 3, .12]]) { const o = ac.createOscillator(); o.type = type; o.frequency.value = hz(m) * mul; const og = ac.createGain(); og.gain.value = lv; o.connect(og); og.connect(f); o.start(t); o.stop(t + (len || 1.9) + .1); } }
+  function pad(t, notes, len, v, choir) { const ac = S.ac; const f = ac.createBiquadFilter(); f.type = choir ? 'bandpass' : 'lowpass'; f.frequency.value = choir ? 900 : 1400; f.Q.value = choir ? 1.2 : .5; const g = ac.createGain();
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + len * .35); g.gain.setValueAtTime(v, t + len * .8); g.gain.exponentialRampToValueAtTime(.0001, t + len + .4); f.connect(g); g.connect(S.out);
+    for (const m of notes) for (const det of [-6, 6]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = hz(m + (choir ? 12 : 0)); o.detune.value = det; if (choir) { const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 5; lg.gain.value = 9; lfo.connect(lg); lg.connect(o.detune); lfo.start(t); lfo.stop(t + len + .5); } o.connect(f); o.start(t); o.stop(t + len + .5); } }
+  function bass(t, m, len) { const ac = S.ac, o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = hz(m - 12); const g = ac.createGain(); env(g, t, .02, .45, len); o.connect(g); g.connect(S.out); o.start(t); o.stop(t + len + .1); }
+  function drum(t, v) { const ac = S.ac, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(40, t + .25); env(g, t, .004, v, .4); o.connect(g); g.connect(S.out); o.start(t); o.stop(t + .5); }
+  function clap(t) { const ac = S.ac, s = ac.createBufferSource(); s.buffer = S.nb; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1400; f.Q.value = .7; const g = ac.createGain(); env(g, t, .002, .35, .18); s.connect(f); f.connect(g); g.connect(S.out); s.start(t); s.stop(t + .22); }
+  function crowd(t, len, v) { const ac = S.ac, s = ac.createBufferSource(); s.buffer = S.nb; s.loop = true; const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 520; f.Q.value = .6; const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + len * .6); g.gain.exponentialRampToValueAtTime(.0001, t + len); s.connect(f); f.connect(g); g.connect(S.out); s.start(t); s.stop(t + len + .1); }
+  function boom(t) { const ac = S.ac, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(80, t); o.frequency.exponentialRampToValueAtTime(30, t + 1.2); env(g, t, .005, .9, 1.6); o.connect(g); g.connect(S.out); o.start(t); o.stop(t + 1.8); }
+  function roll(t, len) { for (let k = 0; k < 16; k++) drum(t + k * len / 16, .08 + .4 * k / 16); }
   function plan(from, to) {
-    // timeline seconds -> events
-    let n = Math.ceil(from / STEP); for (; n * STEP < to; n++) {
-      const tl = n * STEP, at = S.t0 + tl; if (at < S.ac.currentTime) continue; const st = n % 16, bar = Math.floor(n / 16);
-      const drop = tl >= 9 && tl < 30.5, intro = tl < 9;
-      if (st % 4 === 0 && (drop || (tl >= 5 && tl < 8.4))) kick(at);
-      if (drop && (st === 4 || st === 12)) clap(at);
-      if (drop && st % 2 === 1) hat(at, .18); else if (tl >= 5 && st % 4 === 2) hat(at, .08);
-      if ((drop || tl >= 5) && st % 2 === 0 && tl < 30.5) bass(at, ROOTS[bar % 4] * (st % 4 === 2 ? 2 : 1));
-      if (drop && st === 0) stab(at, ROOTS[bar % 4]);
-      if (intro && st === 0 && tl < 5) stab(at, ROOTS[bar % 4] / 2);
+    // bars 0-3: piano alone (river, street); 4-5: strings, bass, melody, heartbeat (the walk); 6: building, a drum roll
+    // into the tunnel; 7: the crowd sings, choir, stomp-claps (out of the tunnel); 8-9: the held chord under the title
+    let n = Math.ceil(from / E8); for (; n * E8 < to; n++) {
+      const tl = n * E8, at = S.t0 + tl; if (at < S.ac.currentTime - .02) continue; const bar = Math.floor(tl / BAR + 1e-6), e = n % 8; if (bar > 9) continue; const ch = CH[bar];
+      if (bar < 8) { const arp = [ch[1], ch[2], ch[3], ch[1] + 12, ch[3], ch[2], ch[3], ch[1] + 12]; piano(at, arp[e], bar < 4 ? .17 : .11, 1.7); }
+      if (e === 0) {
+        if (bar >= 4) bass(at, ch[0], BAR * .95);
+        if (bar >= 4 && bar < 8) pad(at, ch.slice(1), BAR, bar < 6 ? .035 : .05, false);
+        if (bar === 7) { pad(at, ch.slice(1), BAR, .05, true); crowd(at, BAR + 1.2, .2); }
+        if (bar === 8) { boom(at); pad(at, [55, 59, 62, 67], BAR * 2, .06, false); pad(at, [55, 59, 62], BAR * 2, .05, true); crowd(at, BAR * 2, .22); piano(at, 43, .3, 5); piano(at, 55, .2, 5); piano(at, 79, .14, 5); }
+      }
+      if (bar >= 4 && bar < 8 && e % 2 === 0) { const m = MEL[bar - 4][e / 2]; if (m) piano(at + .01, m, .2, 1.8); }
+      if (bar >= 4 && bar < 6 && (e === 0 || e === 4)) drum(at, .3);
+      if (bar === 6 && e % 2 === 0) drum(at, .4);
+      if (bar === 7 && e % 2 === 0) drum(at, .52);
+      if (bar === 7 && (e === 2 || e === 6)) clap(at);
     }
-    for (const x of IMPACTS) if (x >= from && x < to) boom(S.t0 + x);
-    if (8.0 >= from && 8.0 < to) riser(S.t0 + 8.0, .95);
-    if (26.0 >= from && 26.0 < to) riser(S.t0 + 26.0, .95);
+    const rl = 6 * BAR + BAR / 2; if (rl >= from && rl < to) roll(S.t0 + rl, BAR / 2 - .05);
   }
   return {
-    start(ac, tl) { if (S.ac || !ac) return; S.ac = ac; S.nb = noise(ac, 1); S.out = ac.createGain(); S.out.gain.value = .22; S.out.connect(ac.destination); S.t0 = ac.currentTime - tl + .05; S.next = tl; S.iv = setInterval(() => { const now = ac.currentTime - S.t0; if (now > 31) return; plan(S.next, now + .3); S.next = now + .3; }, 100); },
-    stop() { if (S.iv) clearInterval(S.iv); if (S.out) { try { S.out.gain.setTargetAtTime(.0001, S.ac.currentTime, .15); } catch (e) { } } S.iv = null; }
+    start(ac, tl) { if (S.ac || !ac) return; S.ac = ac; S.nb = noise(ac, 1); S.out = ac.createGain(); S.out.gain.value = .3; S.out.connect(ac.destination); S.t0 = ac.currentTime - tl + .05; S.next = tl; S.iv = setInterval(() => { const now = ac.currentTime - S.t0; if (now > CINE_LEN) return; plan(S.next, now + .4); S.next = now + .4; }, 100); },
+    stop() { if (S.iv) clearInterval(S.iv); if (S.out) { try { S.out.gain.setTargetAtTime(.0001, S.ac.currentTime, .2); } catch (e) { } } S.iv = null; }
   };
 }
 
+// ---------- London at dusk: the river and skyline, a terraced street in the rain, the walk to the ground ----------
+// Generic low-poly city (a clock tower, a dome, a glass spire, a twin-towered bridge); no real logos or signs.
+function londonScene(T3, lo, home) {
+  const scene = new T3.Scene();
+  const sky = (() => { const [c, g] = cvs(4, 256); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#141832'); gr.addColorStop(.45, '#4a3a63'); gr.addColorStop(.72, '#c0627a'); gr.addColorStop(.86, '#f39a55'); gr.addColorStop(1, '#2a2233'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new T3.CanvasTexture(c); return t; })();
+  scene.background = sky; scene.fog = new T3.Fog('#3b2d47', 80, 520);
+  scene.add(new T3.HemisphereLight('#8f88c8', '#241a20', .75)); const sun = new T3.DirectionalLight('#ffb070', .55); sun.position.set(200, 40, -300); scene.add(sun);
+  const winTex = (cols, rows, lit, base) => { const [c, g] = cvs(cols * 8, rows * 10); g.fillStyle = base || '#1a1a24'; g.fillRect(0, 0, c.width, c.height); for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) { const on = Math.random() < lit; g.fillStyle = on ? (Math.random() < .5 ? '#ffd890' : '#ffe9b8') : '#0c0c12'; g.fillRect(x * 8 + 2, y * 10 + 3, 4, 5); } const t = new T3.CanvasTexture(c); return t; };
+  const M = (o) => new T3.MeshLambertMaterial(o);
+  const box = (w, h, d, mat, x, y, z) => { const m = new T3.Mesh(new T3.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); scene.add(m); return m; };
+  // a pitched roof: a triangular prism with its ridge along z (alongX turns it to run along x)
+  const roofG = (len, alongX) => { const g = new T3.CylinderGeometry(5.77, 5.77, len, 3); g.rotateX(-Math.PI / 2); g.scale(1, .55, 1); if (alongX) g.rotateY(Math.PI / 2); return g; };
+  const glowT = (() => { const [c, g] = cvs(64, 64); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,220,150,1)'); r.addColorStop(.35, 'rgba(255,190,110,.45)'); r.addColorStop(1, 'rgba(255,170,90,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T3.CanvasTexture(c); })();
+  const glow = (x, y, z, s, col) => { const sp = new T3.Sprite(new T3.SpriteMaterial({ map: glowT, color: col || '#ffffff', transparent: true, depthWrite: false, blending: T3.AdditiveBlending })); sp.position.set(x, y, z); sp.scale.setScalar(s); scene.add(sp); return sp; };
+  // 1) the river and the skyline (around the origin; the river runs along x)
+  const river = new T3.Mesh(new T3.PlaneGeometry(1400, 90), new T3.MeshPhongMaterial({ color: '#1a2436', shininess: 90, specular: '#c88a6a' })); river.rotation.x = -Math.PI / 2; river.position.set(0, 0, 0); scene.add(river);
+  box(1400, 3, 30, M({ color: '#2b2630' }), 0, 1.5, -60); box(1400, 3, 30, M({ color: '#2b2630' }), 0, 1.5, 60);
+  const nTow = lo ? 40 : 80; for (let i = 0; i < nTow; i++) { const w = 10 + Math.random() * 18, h = 10 + Math.pow(Math.random(), 2) * 60, d = 10 + Math.random() * 14; const x = -420 + Math.random() * 840, z = -90 - Math.random() * 180; const t = winTex(Math.max(2, Math.round(w / 3)), Math.max(2, Math.round(h / 4)), .35); box(w, h, d, M({ color: '#2a2838', emissive: '#ffffff', emissiveMap: t, emissiveIntensity: .9 }), x, h / 2 + 3, z); }
+  const stone = M({ color: '#8a7a62' }), slate = M({ color: '#3f4656' }), blue = M({ color: '#7fa6c9' });
+  // clock tower
+  box(9, 70, 9, stone, -150, 38, -78); box(10.5, 12, 10.5, stone, -150, 66, -78);
+  for (const [dx, dz, ry] of [[0, 5.3, 0], [5.3, 0, Math.PI / 2]]) { const f = new T3.Mesh(new T3.CircleGeometry(3.6, 24), new T3.MeshBasicMaterial({ color: '#ffe9b0' })); f.position.set(-150 + dx, 66, -78 + dz); f.rotation.y = ry; scene.add(f); }
+  { const sp = new T3.Mesh(new T3.ConeGeometry(7.5, 22, 4), slate); sp.position.set(-150, 83, -78); sp.rotation.y = Math.PI / 4; scene.add(sp); }
+  // dome
+  { const dr = new T3.Mesh(new T3.CylinderGeometry(14, 14, 14, 24), stone); dr.position.set(70, 30, -150); scene.add(dr); const dm = new T3.Mesh(new T3.SphereGeometry(14, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M({ color: '#6d7480' })); dm.position.set(70, 37, -150); scene.add(dm); box(30, 24, 40, stone, 70, 15, -150); const ln = new T3.Mesh(new T3.CylinderGeometry(2, 2, 7, 10), stone); ln.position.set(70, 54, -150); scene.add(ln); }
+  // glass spire
+  { const g = new T3.Mesh(new T3.ConeGeometry(16, 170, 4), new T3.MeshPhongMaterial({ color: '#7d8fb0', emissive: '#1c2640', shininess: 120, specular: '#ffd0a0' })); g.position.set(160, 88, -120); g.rotation.y = .3; scene.add(g); glow(160, 172, -120, 6, '#ff4040'); }
+  // a twin-towered bridge across the river (along z) at x = -40
+  for (const z of [-24, 24]) { box(9, 42, 9, stone, -40, 21, z); const r = new T3.Mesh(new T3.ConeGeometry(6.8, 10, 4), slate); r.position.set(-40, 47, z); r.rotation.y = Math.PI / 4; scene.add(r); for (const dx of [-3.6, 3.6]) for (const dz of [-3.6, 3.6]) { const p = new T3.Mesh(new T3.ConeGeometry(.9, 5, 4), slate); p.position.set(-40 + dx, 44.5, z + dz); scene.add(p); } }
+  box(10, 2, 120, blue, -40, 9, 0); box(5, 3, 48, blue, -40, 37, 0);
+  for (const s of [-1, 1]) for (const side of [-4.4, 4.4]) { const c = new T3.Mesh(new T3.BoxGeometry(.4, .4, 40), blue); c.position.set(-40 + side, 26, s * 44); c.rotation.x = s * .55; scene.add(c); }
+  for (let z = -48; z <= 48; z += 8) glow(-40, 11, z, 2.2);
+  // embankment lamps and their reflections
+  const streaks = []; for (let x = -400; x <= 400; x += 14) { glow(x, 6, -46, 2.4); const st = new T3.Sprite(new T3.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: T3.AdditiveBlending, opacity: .5 })); st.position.set(x, .3, -38 + Math.random() * 4); st.scale.set(1.2, 9, 1); scene.add(st); streaks.push(st); }
+  // 2) the terraced street in the rain (x = 1000, running along z)
+  const SX = 1000; const road = new T3.Mesh(new T3.PlaneGeometry(12, 260), new T3.MeshPhongMaterial({ color: '#15161d', shininess: 110, specular: '#8a7a6a' })); road.rotation.x = -Math.PI / 2; road.position.set(SX, .02, 0); scene.add(road);
+  for (const s of [-1, 1]) { const pv = new T3.Mesh(new T3.PlaneGeometry(4, 260), M({ color: '#3a3a42' })); pv.rotation.x = -Math.PI / 2; pv.position.set(SX + s * 8, .05, 0); scene.add(pv); }
+  const bricks = ['#7a3b2c', '#8a4a34', '#6e3a30', '#9a5a3c', '#5e4a44'], doors = ['#a3121f', '#1d3b6e', '#b3141f', '#222', '#8e0f1a', '#1f5a3a', '#c8102e'];
+  const facade = (brick, door) => { const [c, g] = cvs(64, 96); g.fillStyle = brick; g.fillRect(0, 0, 64, 96); g.fillStyle = 'rgba(0,0,0,.12)'; for (let y = 0; y < 96; y += 4) g.fillRect(0, y, 64, 1);
+    const win = (x, y, w, h) => { const on = Math.random() < .62; g.fillStyle = '#eee'; g.fillRect(x - 1, y - 1, w + 2, h + 2); g.fillStyle = on ? (Math.random() < .5 ? '#ffcf7a' : '#ffe2a8') : '#141422'; g.fillRect(x, y, w, h); g.fillStyle = '#eee'; g.fillRect(x + w / 2 - .5, y, 1, h); };
+    win(6, 12, 20, 24); win(38, 12, 20, 24); win(6, 54, 20, 26); g.fillStyle = door; g.fillRect(40, 56, 14, 40); g.fillStyle = '#ffd27a'; g.fillRect(43, 50, 8, 4); const t = new T3.CanvasTexture(c); return t; };
+  const nH = lo ? 14 : 22; const roofM = M({ color: '#3a3f4a' });
+  for (const s of [-1, 1]) for (let i = 0; i < nH; i++) { const z = -110 + i * 10; const tex = facade(bricks[(i * 3 + (s > 0 ? 1 : 0)) % bricks.length], doors[(i * 5 + (s > 0 ? 2 : 0)) % doors.length]);
+    const mats = [M({ color: '#5a3a30' }), M({ color: '#5a3a30' }), roofM, roofM, M({ color: '#ffffff', map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .35 }), M({ color: '#ffffff', map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .35 })];
+    const h = new T3.Mesh(new T3.BoxGeometry(10, 10, 9.6), mats); h.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; h.position.set(SX + s * 15, 5, z); scene.add(h);
+    const rf = new T3.Mesh(roofG(9.6, false), roofM); rf.position.set(SX + s * 15, 11.6, z); scene.add(rf);
+    if (i % 2 === 0) box(1.6, 3, 1.2, M({ color: '#6a3a2c' }), SX + s * 17, 14.5, z + 4.8); }
+  const lamps = []; for (let z = -100; z <= 110; z += 18) for (const s of [-1, 1]) { box(.25, 6, .25, M({ color: '#1a1a1a' }), SX + s * 6.6, 3, z + (s > 0 ? 9 : 0)); lamps.push(glow(SX + s * 6.6, 6.2, z + (s > 0 ? 9 : 0), 4)); const r = glow(SX + s * 5.5, .1, z + (s > 0 ? 9 : 0), 3); r.scale.set(2, 7, 1); }
+  // a red double-decker and a black cab
+  const bus = new T3.Group(); { const red = M({ color: '#c8102e' }); const b = new T3.Mesh(new T3.BoxGeometry(2.6, 4.3, 11), red); b.position.y = 2.6; bus.add(b); const wm = new T3.MeshBasicMaterial({ color: '#ffe3a0' }); for (const y of [2.1, 3.9]) for (const s of [-1, 1]) { const w = new T3.Mesh(new T3.PlaneGeometry(10, .9), wm); w.position.set(s * 1.31, y, 0); w.rotation.y = s * Math.PI / 2; bus.add(w); } const fr = new T3.Mesh(new T3.PlaneGeometry(2.2, 1.2), wm); fr.position.set(0, 3.9, 5.51); bus.add(fr); for (const x of [-.9, .9]) { const hl = glow(x, 1.2, 5.6, 1.6); scene.remove(hl); bus.add(hl); } for (const z of [-3.8, 3.8]) for (const x of [-1.3, 1.3]) { const wh = new T3.Mesh(new T3.CylinderGeometry(.55, .55, .3, 12), M({ color: '#111' })); wh.rotation.z = Math.PI / 2; wh.position.set(x, .55, z); bus.add(wh); } }
+  bus.position.set(SX - 2.8, 0, -120); scene.add(bus);
+  const cab = new T3.Group(); { const bl = M({ color: '#111115' }); const b = new T3.Mesh(new T3.BoxGeometry(1.9, 1.1, 4.4), bl); b.position.y = .9; cab.add(b); const t = new T3.Mesh(new T3.BoxGeometry(1.7, .8, 2.4), bl); t.position.set(0, 1.85, -.2); cab.add(t); const sg = new T3.Mesh(new T3.BoxGeometry(.6, .2, .25), new T3.MeshBasicMaterial({ color: '#ffb400' })); sg.position.set(0, 2.35, .3); cab.add(sg); for (const x of [-.6, .6]) { const hl = glow(x, .9, -2.3, 1.2); scene.remove(hl); cab.add(hl); } }
+  cab.position.set(SX + 2.8, 0, 90); cab.rotation.y = Math.PI; scene.add(cab);
+  // rain
+  const RN = lo ? 700 : 1800; const rp = new Float32Array(RN * 3); for (let i = 0; i < RN; i++) { rp[i * 3] = (Math.random() - .5) * 40; rp[i * 3 + 1] = Math.random() * 30; rp[i * 3 + 2] = (Math.random() - .5) * 60; }
+  const rg = new T3.BufferGeometry(); rg.setAttribute('position', new T3.BufferAttribute(rp, 3)); const rain = new T3.Points(rg, new T3.PointsMaterial({ color: '#b8c4e0', size: .12, transparent: true, opacity: .6 })); scene.add(rain);
+  // silhouettes: kids in the street, fans on the walk to the ground (no faces, no kits)
+  const silM = M({ color: '#0b0a10' }), redM = M({ color: '#c8102e', emissive: '#3a0008' }), whiteM = M({ color: '#f2f2f2', emissive: '#222' });
+  const sil = (sc, scarf) => { const g = new T3.Group(); const body = new T3.Mesh(new T3.BoxGeometry(.5, .7, .28), silM); body.position.y = 1.15; g.add(body); const head = new T3.Mesh(new T3.SphereGeometry(.14, 10, 8), silM); head.position.y = 1.65; g.add(head);
+    const legs = [], arms = []; for (const x of [-.13, .13]) { const pv = new T3.Group(); pv.position.set(x, .8, 0); const l = new T3.Mesh(new T3.BoxGeometry(.16, .8, .18), silM); l.position.y = -.4; pv.add(l); g.add(pv); legs.push(pv); }
+    for (const x of [-.32, .32]) { const pv = new T3.Group(); pv.position.set(x, 1.45, 0); const a = new T3.Mesh(new T3.BoxGeometry(.12, .6, .14), silM); a.position.y = -.3; pv.add(a); g.add(pv); arms.push(pv); }
+    if (scarf) { const sm = scarf === 2 ? whiteM : redM; const s1 = new T3.Mesh(new T3.BoxGeometry(.54, .1, .32), sm); s1.position.y = 1.48; g.add(s1); const s2 = new T3.Mesh(new T3.BoxGeometry(.1, .38, .05), scarf === 2 ? redM : whiteM); s2.position.set(.12, 1.3, .16); g.add(s2); }
+    g.scale.setScalar(sc); g.userData = { legs, arms, ph: Math.random() * 6 }; scene.add(g); return g; };
+  const walk = (g, sp, t, amp) => { const a = Math.sin(t * sp + g.userData.ph) * (amp || .6); g.userData.legs[0].rotation.x = a; g.userData.legs[1].rotation.x = -a; g.userData.arms[0].rotation.x = -a * .7; g.userData.arms[1].rotation.x = a * .7; };
+  // red-and-white: scarves tied to the lamp posts, flags in the windows
+  const scarfT = (() => { const [c, g] = cvs(8, 64); for (let y = 0; y < 64; y += 8) { g.fillStyle = (y / 8) % 2 ? '#f4f4f4' : '#c8102e'; g.fillRect(0, y, 8, 8); } return new T3.CanvasTexture(c); })();
+  const flagT = (() => { const [c, g] = cvs(48, 32); g.fillStyle = '#c8102e'; g.fillRect(0, 0, 48, 32); g.fillStyle = '#f4f4f4'; g.fillRect(0, 12, 48, 8); g.fillRect(20, 0, 8, 32); return new T3.CanvasTexture(c); })();
+  for (let z = -100; z <= 110; z += 18) for (const s of [-1, 1]) { const zz = z + (s > 0 ? 9 : 0); const sc = new T3.Mesh(new T3.PlaneGeometry(.32, 1.7), new T3.MeshLambertMaterial({ map: scarfT, side: T3.DoubleSide, emissive: '#2a0a0a' })); sc.position.set(SX + s * 6.35, 4.3, zz); sc.rotation.y = Math.PI / 2; sc.rotation.z = s * .08; scene.add(sc); }
+  for (const s of [-1, 1]) for (let i = 0; i < nH; i += 3) { const f = new T3.Mesh(new T3.PlaneGeometry(1.5, 1), new T3.MeshLambertMaterial({ map: flagT, side: T3.DoubleSide, emissive: '#331010' })); f.position.set(SX + s * 9.92, 7.4, -110 + i * 10 + (s > 0 ? 2 : -2)); f.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; scene.add(f); }
+  // kids kicking a ball under a lamp
+  const kids = [[-2.2, 7], [1.4, 3.2], [-.4, -.6]].map(([dx, z]) => { const k = sil(.72, 0); k.position.set(SX + dx, 0, z); return k; });
+  const poolT = (() => { const [c, g] = cvs(64, 64); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,214,150,.9)'); r.addColorStop(1, 'rgba(255,200,130,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T3.CanvasTexture(c); })();
+  const pool = (x, z, r) => { const m = new T3.Mesh(new T3.PlaneGeometry(r, r), new T3.MeshBasicMaterial({ map: poolT, transparent: true, depthWrite: false, blending: T3.AdditiveBlending })); m.rotation.x = -Math.PI / 2; m.position.set(x, .06, z); scene.add(m); return m; };
+  pool(SX - .4, 3.5, 13); { const pl = new T3.PointLight('#ffcf8a', 1.6, 22); pl.position.set(SX - 2, 5.5, 4); scene.add(pl); }
+  const ballM = new T3.Mesh(new T3.SphereGeometry(.16, 12, 10), M({ color: '#e8e8e8', emissive: '#333' })); ballM.position.set(SX, .16, 4); scene.add(ballM);
+  // 3) the walk to the ground (x = 2000): a road between terraces, a pub on the corner, an old field cannon, fans
+  //    walking under a railway viaduct towards the floodlights glowing in the club's colours
+  const VX = 2000; const gnd = new T3.Mesh(new T3.PlaneGeometry(600, 600), M({ color: '#16141c' })); gnd.rotation.x = -Math.PI / 2; gnd.position.set(VX, -.02, -80); scene.add(gnd);
+  const road2 = new T3.Mesh(new T3.PlaneGeometry(12, 420), new T3.MeshPhongMaterial({ color: '#14151b', shininess: 110, specular: '#8a6a5a' })); road2.rotation.x = -Math.PI / 2; road2.position.set(VX, .02, -80); scene.add(road2);
+  for (const s of [-1, 1]) for (let i = 0; i < (lo ? 10 : 14); i++) { const z = 70 - i * 10; if (s > 0 && (z === 20 || z === 10)) continue; const tex = facade(bricks[(i * 2 + (s > 0 ? 1 : 3)) % bricks.length], doors[(i * 3 + (s > 0 ? 1 : 0)) % doors.length]); const fm = M({ color: '#ffffff', map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .32 });
+    const h = new T3.Mesh(new T3.BoxGeometry(10, 10, 9.6), [M({ color: '#4a3030' }), M({ color: '#4a3030' }), roofM, roofM, fm, fm]); h.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; h.position.set(VX + s * 15, 5, z); scene.add(h);
+    const rf = new T3.Mesh(roofG(9.6, false), roofM); rf.position.set(VX + s * 15, 11.6, z); scene.add(rf); }
+  for (let z = 60; z >= -60; z -= 20) for (const s of [-1, 1]) { box(.25, 6, .25, M({ color: '#1a1a1a' }), VX + s * 6.6, 3, z); glow(VX + s * 6.6, 6.2, z, 4); const sc = new T3.Mesh(new T3.PlaneGeometry(.32, 1.7), new T3.MeshLambertMaterial({ map: scarfT, side: T3.DoubleSide, emissive: '#2a0a0a' })); sc.position.set(VX + s * 6.35, 4.3, z); sc.rotation.y = Math.PI / 2; scene.add(sc); }
+  // the pub
+  { const pubT = (() => { const [c, g] = cvs(140, 120); g.fillStyle = '#6e3a2c'; g.fillRect(0, 0, 140, 120); for (const x of [14, 60, 106]) { g.fillStyle = '#eee'; g.fillRect(x - 1, 14, 22, 26); g.fillStyle = '#ffcf7a'; g.fillRect(x, 15, 20, 24); }
+      g.fillStyle = '#123a26'; g.fillRect(0, 56, 140, 64); g.fillStyle = '#c8a24a'; g.fillRect(0, 56, 140, 6); for (const x of [8, 52, 96]) { g.fillStyle = '#ffd890'; g.fillRect(x, 68, 36, 40); g.fillStyle = 'rgba(10,8,12,.85)'; for (let k = 0; k < 4; k++) { const cx = x + 5 + k * 8 + Math.random() * 3; g.beginPath(); g.arc(cx, 84, 3.2, 0, 7); g.fill(); g.fillRect(cx - 3.5, 87, 7, 21); } } return new T3.CanvasTexture(c); })();
+    const pm = M({ color: '#ffffff', map: pubT, emissive: '#ffffff', emissiveMap: pubT, emissiveIntensity: .5 }); const pub = new T3.Mesh(new T3.BoxGeometry(12, 12, 18), [M({ color: '#4a3030' }), pm, roofM, roofM, M({ color: '#4a3030' }), M({ color: '#4a3030' })]); pub.position.set(VX + 15, 6, 15); scene.add(pub);
+    const sign = box(.2, 1.6, 1.2, M({ color: '#2a1a10', emissive: '#3a2a10' }), VX + 8.6, 6.4, 22); box(1.4, .12, .12, M({ color: '#111' }), VX + 9.2, 7.3, 22); glow(VX + 8.4, 7.6, 22, 3); glow(VX + 9, 2.6, 15, 9, '#ffcf8a'); }
+  // an old field cannon on a plinth (a generic object, not an emblem)
+  { const cx = VX - 8.6, cz = 12; box(1.6, .9, 2.6, M({ color: '#5a5650' }), cx, .45, cz); const iron = new T3.MeshPhongMaterial({ color: '#1c1c1e', shininess: 60 }); const br = new T3.Mesh(new T3.CylinderGeometry(.24, .34, 2.6, 14), iron); br.rotation.x = Math.PI / 2 - .16; br.position.set(cx, 1.45, cz + .3); scene.add(br);
+    for (const dx of [-.55, .55]) { const w = new T3.Mesh(new T3.CylinderGeometry(.55, .55, .14, 16), M({ color: '#3a2a1a' })); w.rotation.z = Math.PI / 2; w.position.set(cx + dx, 1.05, cz - .3); scene.add(w); } glow(cx, 3.2, cz, 5, '#ffcf8a'); }
+  // the viaduct across the road, a red train passing over
+  const brick = M({ color: '#5b3328' }); for (let x = -138; x <= 138; x += 12) box(3, 14, 6, brick, VX + x, 7, -90); box(300, 3, 7, brick, VX, 15.5, -90);
+  const train = new T3.Group(); for (let k = 0; k < 5; k++) { const car = new T3.Mesh(new T3.BoxGeometry(19, 3.6, 3), M({ color: '#b3121d', emissive: '#200005' })); car.position.set(k * 20, 0, 0); train.add(car); const w = new T3.Mesh(new T3.PlaneGeometry(17, .9), new T3.MeshBasicMaterial({ color: '#fff2c0' })); w.position.set(k * 20, .4, 1.51); train.add(w); } train.position.set(VX - 260, 19, -90); scene.add(train);
+  // fans walking to the ground, scarves on
+  for (let z = 60; z >= -60; z -= 20) for (const s of [-1, 1]) pool(VX + s * 5, z, 12);
+  glow(VX, 7, -86, 70, '#ffd9a0').material.opacity = .75; pool(VX, -70, 40); { const pl = new T3.PointLight('#ffd9a0', 2.2, 90); pl.position.set(VX, 10, -60); scene.add(pl); }
+  const fans = []; for (let i = 0; i < (lo ? 18 : 40); i++) { const f = sil(.95 + Math.random() * .12, 1 + (i % 3 === 0 ? 1 : 0)); const lane = (Math.random() - .5) * 15; f.position.set(VX + lane, 0, 52 - Math.random() * 100); f.rotation.y = Math.PI; f.userData.sp = 1.2 + Math.random() * .5; fans.push(f); }
+  // the stadium glow beyond the viaduct
+  const SZ = -250; const ring = new T3.Mesh(new T3.CylinderGeometry(70, 76, 30, 40, 1, true), new T3.MeshLambertMaterial({ color: '#2a2a36', emissive: home.body, emissiveIntensity: .25, side: T3.DoubleSide })); ring.scale.set(1, 1, .7); ring.position.set(VX, 15, SZ); scene.add(ring);
+  const halo = glow(VX, 30, SZ, 260, '#fff3d8'); halo.material.opacity = .5;
+  for (const [dx, dz] of [[-60, -40], [60, -40], [-60, 40], [60, 40]]) { box(1.5, 52, 1.5, M({ color: '#333' }), VX + dx, 26, SZ + dz * .7); glow(VX + dx, 54, SZ + dz * .7, 26, '#fffbe8'); }
+  // 4) the old ground's front (x = 3000): a cream art-deco facade with a clock, turnstiles, bunting, then the tunnel
+  const DX = 3000; const g4 = new T3.Mesh(new T3.PlaneGeometry(300, 200), M({ color: '#17151c' })); g4.rotation.x = -Math.PI / 2; g4.position.set(DX, -.02, 20); scene.add(g4);
+  const road4 = new T3.Mesh(new T3.PlaneGeometry(200, 24), new T3.MeshPhongMaterial({ color: '#14151b', shininess: 110, specular: '#8a6a5a' })); road4.rotation.x = -Math.PI / 2; road4.position.set(DX, .02, 30); scene.add(road4);
+  const cream = M({ color: '#e6dcc2', emissive: '#2a2418' }), cream2 = M({ color: '#cfc2a0', emissive: '#221d12' });
+  box(110, 20, 3, cream, DX, 10, -10); for (let x = -54; x <= 54; x += 9) box(1.6, 20.6, 1.2, cream2, DX + x, 10.3, -8.3); box(112, 1.2, 1.4, cream2, DX, 16.6, -8.2); box(112, 1, 1.4, cream2, DX, 6.4, -8.2);
+  box(30, 3, 3.2, cream, DX, 21.5, -10); box(16, 3, 3.4, cream, DX, 24.5, -10);
+  { const roof = new T3.Mesh(new T3.BoxGeometry(130, 2, 40), M({ color: '#202330' })); roof.position.set(DX, 31, -40); roof.rotation.x = .12; scene.add(roof); for (const x of [-50, 50]) glow(DX + x, 40, -50, 34, '#fffbe8'); glow(DX, 34, -60, 150, '#fff3d8').material.opacity = .4; }
+  // the clock: just before eight
+  { const face = new T3.Mesh(new T3.CircleGeometry(2.4, 40), new T3.MeshBasicMaterial({ color: '#f4eedc' })); face.position.set(DX, 24.5, -8.25); scene.add(face); const rim = new T3.Mesh(new T3.RingGeometry(2.4, 2.75, 40), M({ color: '#1c1c1c' })); rim.position.set(DX, 24.5, -8.2); scene.add(rim);
+    const hand = (len, w, ang) => { const h = new T3.Mesh(new T3.PlaneGeometry(w, len), new T3.MeshBasicMaterial({ color: '#111' })); h.geometry.translate(0, len / 2, 0); h.position.set(DX, 24.5, -8.15); h.rotation.z = -ang; scene.add(h); };
+    hand(1.4, .16, (7 + 58 / 60) / 12 * Math.PI * 2); hand(2.0, .1, 58 / 60 * Math.PI * 2); for (let k = 0; k < 12; k++) { const t = k / 12 * Math.PI * 2; box(.12, .4, .05, M({ color: '#111' }), DX + Math.sin(t) * 2.05, 24.5 + Math.cos(t) * 2.05, -8.17).rotation.z = -t; } glow(DX, 24.5, -7, 9, '#fff1c8'); }
+  // entrance and turnstiles
+  box(7, 5.5, .4, new T3.MeshBasicMaterial({ color: '#05060a' }), DX, 2.75, -8.25);
+  for (const s of [-1, 1]) for (let k = 0; k < 4; k++) { const x = DX + s * (7 + k * 3.4); box(2.4, 3, .6, M({ color: '#2a2a30' }), x, 1.5, -8); const lit = new T3.Mesh(new T3.PlaneGeometry(1.4, .9), new T3.MeshBasicMaterial({ color: '#ffd27a' })); lit.position.set(x, 1.9, -7.68); scene.add(lit); box(.18, 3.2, .18, k % 2 ? whiteM : redM, x + 1.4, 1.6, -7.6); }
+  for (let x = -52; x <= 52; x += 1.6) { const tr = new T3.Mesh(new T3.ConeGeometry(.45, .9, 3), (Math.round((x + 52) / 1.6) % 2) ? whiteM : redM); tr.rotation.x = Math.PI; tr.position.set(DX + x, 12.6 + Math.abs(Math.sin(x / 9 * Math.PI)) * -.7, -7.5); scene.add(tr); }
+  for (let x = -48; x <= 48; x += 16) glow(DX + x, 5, -6.5, 5);
+  // the tunnel: concrete, strip lights, the pitch light at the end
+  { const tw = new T3.Mesh(new T3.BoxGeometry(4.4, 3.4, 44), new T3.MeshLambertMaterial({ color: '#2a2e36', side: T3.BackSide })); tw.position.set(DX, 1.7, -31); scene.add(tw);
+    for (let z = -12; z >= -50; z -= 4.5) { const l = new T3.Mesh(new T3.BoxGeometry(1.6, .08, .3), new T3.MeshBasicMaterial({ color: '#f6f2e4' })); l.position.set(DX, 3.32, z); scene.add(l); }
+    const end = new T3.Mesh(new T3.PlaneGeometry(4.4, 3.4), new T3.MeshBasicMaterial({ color: '#f7f6ee' })); end.position.set(DX, 1.7, -52.9); scene.add(end); glow(DX, 1.8, -52, 12, '#ffffff'); }
+  return {
+    scene, bus, cab, train, rain, streaks, kids, ball: ballM, fans, SX, VX, SZ, DX,
+    step(tl, dt) {
+      streaks.forEach((s, i) => { s.material.opacity = .32 + .25 * Math.sin(tl * 3 + i * 1.7); });
+      const p = rg.attributes.position; for (let i = 0; i < RN; i++) { let y = p.getY(i) - 22 * dt; if (y < 0) y += 30; p.setY(i, y); } p.needsUpdate = true;
+    },
+    kidsAt(q, tl) {   // two kids pass the ball, the third chases; the ball finally rolls into the gutter
+      const A = kids[0].position, Bp = kids[1].position, C = kids[2].position; kids.forEach((k, i) => walk(k, 9, tl + i, .45));
+      if (q < .8) { const r = (Math.sin(q * 9 - Math.PI / 2) + 1) / 2; this.ball.position.set(lerpS(A.x, Bp.x, r), .16 + Math.abs(Math.sin(q * 9)) * .5, lerpS(A.z, Bp.z, r)); C.x += (this.ball.position.x - C.x) * .04; }
+      else { const r = (q - .8) / .2; this.ball.position.set(lerpS(Bp.x, SX + 5.6, r), .16, lerpS(Bp.z, Bp.z - 6, r)); this.ball.rotation.x -= .2; }
+      kids[0].lookAt(this.ball.position.x, 0, this.ball.position.z); kids[1].lookAt(this.ball.position.x, 0, this.ball.position.z);
+    },
+    fansAt(tl, dt) { for (const f of fans) { f.position.z -= f.userData.sp * dt; if (f.position.z < -75) f.position.z += 120; walk(f, 6.5, tl); } }
+  };
+}
+const lerpS = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k));
+
 // ---------- the film ----------
-const CINE_LEN = 31;
+const CINE_LEN = 34;
 function cineRun(host, ac, onEnd) {
   const ctl = { stopped: false, raf: 0 }; const music = cineMusic();
   ctl.sound = (a) => { music.start(a, ctl.tl || 0); const b = host.parentElement && host.parentElement.querySelector('.cine-snd'); if (b) b.textContent = '🔊 Sound on'; };
@@ -22803,122 +23906,88 @@ function cineRun(host, ac, onEnd) {
     const lo = window.innerWidth < 760;
     const u = G && G.user && T(G.user) && !T(G.user).nat ? T(G.user) : null;
     const home = u ? { body: u.c1 || '#d0101b', trim: u.c2 || '#ffffff' } : { body: '#d0101b', trim: '#ffffff' };
-    let away = { body: '#1f3c88', trim: '#ffffff' }; if (colDist(home.body, away.body) < 120) away = { body: '#f2f2f2', trim: '#111111' };
-    const kits = [home, away]; const gkc = gkColour(kits);
-    const scene = new T3.Scene(); scene.background = new T3.Color('#04060d'); scene.fog = new T3.Fog('#04060d', 220, 520);
-    const cam = new T3.PerspectiveCamera(50, window.innerWidth / window.innerHeight, .3, 900);
+    // film grade: a warm, slightly faded night look, a vignette and fine grain over everything
+    const par = host.parentElement; if (!par.querySelector('.cine-grade')) { const gEl = document.createElement('div'); gEl.className = 'cine-grade' + (lo ? ' lo' : ''); const [gc, gg] = cvs(96, 96); const id = gg.createImageData(96, 96); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gg.putImageData(id, 0, 0); gEl.innerHTML = `<i style="background-image:url(${gc.toDataURL()})"></i>`; host.insertAdjacentElement('afterend', gEl); }
+    // the stadium at night, empty of players: mist, floodlight beams through it, a dark wet pitch, the crowd in shadow
+    const scene = new T3.Scene(); scene.background = new T3.Color('#05070c'); scene.fog = new T3.Fog('#0b0e16', 40, 330);
+    const cam = new T3.PerspectiveCamera(50, window.innerWidth / window.innerHeight, .3, 1400);
     const ren = new T3.WebGLRenderer({ antialias: !lo }); ren.setPixelRatio(lo ? 1 : Math.min(1.5, window.devicePixelRatio || 1)); ren.setSize(host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight);
-    ren.domElement.className = 'cine-cv'; ren.domElement.setAttribute('aria-hidden', 'true'); host.appendChild(ren.domElement); ctl.ren = ren;
-    scene.add(new T3.HemisphereLight('#a8b8ff', '#1c2a1c', .7)); const key = new T3.DirectionalLight('#fff6e0', .75); key.position.set(-30, 80, 40); scene.add(key);
-    const turf = new T3.Mesh(new T3.PlaneGeometry(P3.L + 30, P3.W + 26), new T3.MeshLambertMaterial({ color: '#2b6f31' })); turf.rotation.x = -Math.PI / 2; turf.position.y = -.02; scene.add(turf);
-    const pitch = new T3.Mesh(new T3.PlaneGeometry(P3.L, P3.W), new T3.MeshLambertMaterial({ map: pitchTex(T3) })); pitch.rotation.x = -Math.PI / 2; scene.add(pitch);
+    ren.domElement.className = 'cine-cv' + (lo ? '' : ' graded'); ren.domElement.setAttribute('aria-hidden', 'true'); host.appendChild(ren.domElement); ctl.ren = ren;
+    scene.add(new T3.HemisphereLight('#7d88b8', '#0c120c', .5)); const key = new T3.DirectionalLight('#fff2d6', .55); key.position.set(-30, 80, 40); scene.add(key);
+    const turf = new T3.Mesh(new T3.PlaneGeometry(P3.L + 30, P3.W + 26), new T3.MeshLambertMaterial({ color: '#173d1c' })); turf.rotation.x = -Math.PI / 2; turf.position.y = -.02; scene.add(turf);
+    const pitch = new T3.Mesh(new T3.PlaneGeometry(P3.L, P3.W), new T3.MeshPhongMaterial({ map: pitchTex(T3), color: '#7f9a82', shininess: 30, specular: '#38433a' })); pitch.rotation.x = -Math.PI / 2; scene.add(pitch);
     buildBowl(T3, scene, { night: true, fill: .98, home, screen: 'GAFFER 26/27' });
-    // goals
-    const postM = new T3.MeshLambertMaterial({ color: '#ffffff' }); const netM = new T3.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .3, side: T3.DoubleSide, wireframe: true }); let net = null;
-    for (const s of [-1, 1]) { const gx = s * P3.L / 2; for (const z of [-3.66, 3.66]) { const p = new T3.Mesh(new T3.CylinderGeometry(.08, .08, 2.44, 8), postM); p.position.set(gx, 1.22, z); scene.add(p); } const bar = new T3.Mesh(new T3.CylinderGeometry(.08, .08, 7.32, 8), postM); bar.rotation.x = Math.PI / 2; bar.position.set(gx, 2.44, 0); scene.add(bar); const n = new T3.Mesh(new T3.BoxGeometry(2, 2.44, 7.32, 4, 5, 10), netM); n.position.set(gx + s * 1.02, 1.22, 0); scene.add(n); if (s > 0) net = n; }
-    // players: 11 a side — the human models (Phase 6/7) with club kit patterns and varied looks; block figures on phones
-    const useRig = !lo && !!T3.SkinnedMesh && typeof figureRig === 'function'; const hpat = u && typeof kitPat === 'function' ? kitPat(G.user, home) : 'plain';
-    const F = []; for (let s = 0; s < 2; s++) for (let i = 0; i < 11; i++) { const num = i === 0 ? 1 : [0, 2, 5, 6, 3, 8, 4, 10, 7, 9, 11][i]; const o = { look: typeof lookOf === 'function' ? lookOf({ id: 'cine' + s + i }) : undefined, pat: s === 0 ? hpat : 'plain', lo, capt: s === 0 && i === 6 };
-      let g; try { g = (useRig ? figureRig : figure)(T3, kits[s], i === 0, gkc, num, o); } catch (e) { g = figure(T3, kits[s], i === 0, gkc, num); } scene.add(g); F.push({ g, rig: g.userData && g.userData.rig, s, i, last: null, ph: Math.random() * 6, v: 0 }); }
-    // a mascot for the walk-out, the trophy, the podium and fireworks for the lift (Phases 14-16)
-    const masc = figure(T3, home, false, null, 0, { look: typeof lookOf === 'function' ? lookOf({ id: 'cinemascot' }) : undefined, lo: true }); masc.scale.setScalar(.6); masc.visible = false; scene.add(masc);
-    const tro = typeof trophyMesh === 'function' ? trophyMesh(T3, 'cup') : new T3.Group(); tro.scale.setScalar(1.5); tro.visible = false; scene.add(tro);
-    const pod = new T3.Group(); { const pb = new T3.Mesh(new T3.BoxGeometry(6, .5, 2.4), new T3.MeshLambertMaterial({ color: '#1b1f2e' })); pb.position.y = .25; pod.add(pb); const bd = new T3.Mesh(new T3.BoxGeometry(6.02, .2, 2.42), new T3.MeshLambertMaterial({ color: home.body })); bd.position.y = .42; pod.add(bd); } pod.position.set(0, 0, -6.4); pod.visible = false; scene.add(pod);
-    const fws = []; const firework = () => { const n = lo ? 60 : 140; const pos = new Float32Array(n * 3), vel = []; const cx = (Math.random() - .5) * 80, cy = 30 + Math.random() * 12, cz = 30 + Math.random() * 15; for (let i = 0; i < n; i++) { pos.set([cx, cy, cz], i * 3); const uu = Math.random() * 2 - 1, th = Math.random() * 6.283, sp = 9 + Math.random() * 5; vel.push([Math.sqrt(1 - uu * uu) * Math.cos(th) * sp, uu * sp, Math.sqrt(1 - uu * uu) * Math.sin(th) * sp]); } const geo = new T3.BufferGeometry(); geo.setAttribute('position', new T3.BufferAttribute(pos, 3)); const pt = new T3.Points(geo, new T3.PointsMaterial({ color: [home.body, home.trim, '#ffd23f'][fws.length % 3], size: 1.1, transparent: true, depthWrite: false, blending: T3.AdditiveBlending })); scene.add(pt); fws.push({ pt, vel, age: 0 }); if (fws.length > 8) { const o = fws.shift(); scene.remove(o.pt); } };
-    const fwStep = (dt) => { for (const f of fws) { f.age += dt; const a = f.pt.geometry.attributes.position.array; for (let i = 0; i < f.vel.length; i++) { const v = f.vel[i]; v[1] -= 6 * dt; a[i * 3] += v[0] * dt; a[i * 3 + 1] += v[1] * dt; a[i * 3 + 2] += v[2] * dt; } f.pt.geometry.attributes.position.needsUpdate = true; f.pt.material.opacity = Math.max(0, 1 - f.age / 2.2); f.pt.visible = f.age < 2.3; } };
-    const ball = new T3.Mesh(new T3.SphereGeometry(.42, 16, 12), new T3.MeshLambertMaterial({ color: '#ffffff' })); scene.add(ball);
-    // formations (metres; home attacks +x)
-    const FORM = [[-48, 0], [-34, -20], [-36, -7], [-36, 7], [-34, 20], [-20, -12], [-22, 0], [-20, 12], [-8, -22], [-6, 0], [-8, 22]];
-    const posOf = (s, i, k) => { const [x, z] = FORM[i]; return s === 0 ? [x * k, z] : [-x * k, -z]; };
-    // flares, smoke, confetti
-    const glow = (() => { const [c, g] = cvs(64, 64); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,90,60,1)'); r.addColorStop(.4, 'rgba(255,40,20,.6)'); r.addColorStop(1, 'rgba(255,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T3.CanvasTexture(c); })();
-    const smokeT = (() => { const [c, g] = cvs(64, 64); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(220,210,210,.55)'); r.addColorStop(1, 'rgba(220,210,210,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T3.CanvasTexture(c); })();
+    const postM = new T3.MeshLambertMaterial({ color: '#d8d8d8' }); const netM = new T3.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .18, side: T3.DoubleSide, wireframe: true });
+    for (const s of [-1, 1]) { const gx = s * P3.L / 2; for (const z of [-3.66, 3.66]) { const p = new T3.Mesh(new T3.CylinderGeometry(.08, .08, 2.44, 8), postM); p.position.set(gx, 1.22, z); scene.add(p); } const bar = new T3.Mesh(new T3.CylinderGeometry(.08, .08, 7.32, 8), postM); bar.rotation.x = Math.PI / 2; bar.position.set(gx, 2.44, 0); scene.add(bar); const net = new T3.Mesh(new T3.BoxGeometry(2, 2.44, 7.32, 4, 4, 8), netM); net.position.set(gx + s, 1.22, 0); scene.add(net); }
+    const cvsGlow = (stops) => { const [c, g] = cvs(64, 64); const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(([o, col]) => r.addColorStop(o, col)); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new T3.CanvasTexture(c); };
+    const flareT = cvsGlow([[0, 'rgba(255,90,60,1)'], [.4, 'rgba(255,40,20,.6)'], [1, 'rgba(255,20,0,0)']]), smokeT = cvsGlow([[0, 'rgba(220,210,210,.55)'], [1, 'rgba(220,210,210,0)']]), lampT = cvsGlow([[0, 'rgba(255,250,225,1)'], [.3, 'rgba(255,245,215,.5)'], [1, 'rgba(255,240,200,0)']]);
+    // floodlight beams cutting through the mist, and the lamps themselves
+    const beams = []; for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const lp = new T3.Vector3(sx * (P3.L / 2 + 26), 46, sz * (P3.W / 2 + 26)); const g = new T3.ConeGeometry(30, 70, 28, 1, true); g.translate(0, -35, 0); g.rotateX(-Math.PI / 2);
+      const m = new T3.Mesh(g, new T3.MeshBasicMaterial({ color: '#fff4d8', transparent: true, opacity: .055, depthWrite: false, blending: T3.AdditiveBlending, side: T3.DoubleSide })); m.position.copy(lp); m.lookAt(sx * 10, 0, sz * 6); scene.add(m); beams.push(m);
+      const s = new T3.Sprite(new T3.SpriteMaterial({ map: lampT, transparent: true, depthWrite: false, blending: T3.AdditiveBlending })); s.position.copy(lp); s.scale.setScalar(30); scene.add(s); }
+    // low mist drifting over the pitch
+    const mist = []; for (let k = 0; k < (lo ? 8 : 16); k++) { const s = new T3.Sprite(new T3.SpriteMaterial({ map: smokeT, transparent: true, depthWrite: false, opacity: .22, color: '#c9d2e6' })); s.position.set(-50 + Math.random() * 100, 2 + Math.random() * 4, -30 + Math.random() * 60); s.scale.setScalar(26 + Math.random() * 18); s.userData.v = .6 + Math.random() * .8; scene.add(s); mist.push(s); }
     const flares = [], smoke = [];
-    for (let k = 0; k < 7; k++) { const t = -Math.PI * .22 + (k - 3) * .045; const [x, z] = bowlPt(P3.L / 2 + 5 + 8, P3.W / 2 + 5 + 8, t); const sp = new T3.Sprite(new T3.SpriteMaterial({ map: glow, transparent: true, depthWrite: false, blending: T3.AdditiveBlending })); sp.position.set(x, 5.5, z); sp.scale.set(5, 5, 1); sp.visible = false; scene.add(sp); flares.push(sp);
-      for (let m = 0; m < 3; m++) { const sm = new T3.Sprite(new T3.SpriteMaterial({ map: smokeT, transparent: true, depthWrite: false })); sm.position.set(x, 6, z); sm.visible = false; sm.userData = { x, z, d: m * .9 + Math.random() }; scene.add(sm); smoke.push(sm); } }
-    const CN = lo ? 500 : 1400; const cp = new Float32Array(CN * 3), cc = new Float32Array(CN * 3); const pal = [home.body, home.trim, '#ffd23f', '#ffffff'].map(h => new T3.Color(h));
-    for (let i = 0; i < CN; i++) { cp[i * 3] = 20 + Math.random() * 45; cp[i * 3 + 1] = 20 + Math.random() * 30; cp[i * 3 + 2] = -40 + Math.random() * 40; const c = pal[i % pal.length]; cc[i * 3] = c.r; cc[i * 3 + 1] = c.g; cc[i * 3 + 2] = c.b; }
-    const cg = new T3.BufferGeometry(); cg.setAttribute('position', new T3.BufferAttribute(cp, 3)); cg.setAttribute('color', new T3.BufferAttribute(cc, 3));
-    const conf = new T3.Points(cg, new T3.PointsMaterial({ size: .5, vertexColors: true, transparent: true, opacity: .95 })); conf.visible = false; scene.add(conf);
-    // text overlays
-    const txt = host.parentElement.querySelector('.cine-txt'); const say = (h, cls) => { if (txt.dataset.h !== h) { txt.dataset.h = h; txt.className = 'cine-txt ' + (cls || ''); txt.innerHTML = h; } };
-    const ph = host.parentElement.querySelector('.cine-photo');
-    const fly = new T3.CatmullRomCurve3([[-230, 110, -210], [-160, 92, -130], [-95, 80, -70], [-35, 66, -28], [0, 30, -40]].map(p => new T3.Vector3(...p)));
-    const lerp = (a, b, k) => a + (b - a) * Math.max(0, Math.min(1, k)); const ease = (k) => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
-    const t0 = performance.now(); let shake = 0;
-    let dtS = 16;
-    const place = (f, x, z, y, face) => { const p = { x, z }; const prev = f.last || p; const dx = x - prev.x, dz = z - prev.z, sp = Math.hypot(dx, dz); f.g.position.set(x, y || 0, z); f.g.rotation.y = face != null ? face : sp > .02 ? Math.atan2(-dz, dx) : f.g.rotation.y;
-      if (f.rig) { f.v = f.v * .7 + (sp / Math.max(.001, dtS / 1000)) * .3; f.dt = dtS; gait3d(f, dtS); if (y) f.g.position.y = y; }
-      else { f.ph += Math.min(.6, sp * 1.6); const sw = Math.sin(f.ph) * Math.min(.75, sp * 3); let li = 0; for (const c of f.g.children) { if (c.name === 'leg') c.rotation.z = (li++ ? 1 : -1) * sw; else if (c.name === 'armL' || c.name === 'armR') { c.rotation.x = 0; c.rotation.z = (c.name === 'armR' ? 1 : -1) * -sw * .8; } } }
-      f.last = p; };
-    const arms = (f, up) => { if (f.rig) { if (up) setPose(f, { legs: [0, 0], arms: [[-2.7, 0], [2.7, 0]], lift: f.g.position.y }); return; } for (const c of f.g.children) if (c.name === 'armL' || c.name === 'armR') { c.rotation.x = up ? (c.name === 'armR' ? 2.7 : -2.7) : 0; c.rotation.z = 0; } };
-    const kickLeg = (f, k) => { if (f.rig) setPose(f, { legs: [-.9 * k, .2], arms: [[-.3, .5], [.3, -.5]] }); else for (const c of f.g.children) if (c.name === 'leg') { c.rotation.z = -.9 * k; break; } };
-    const lt = (() => { let el = host.parentElement.querySelector('.cine-lt'); if (!el) { host.parentElement.insertAdjacentHTML('beforeend', '<div class="cine-lt"></div>'); el = host.parentElement.querySelector('.cine-lt'); } return (h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; el.classList.toggle('on', !!h); } }; })();
-    const clubN = esc(((u && u.name) || 'GAFFER FC').toUpperCase()); const clubT = esc(String((G && G.user) || 'GAF').toUpperCase().slice(0, 3));
-    let lastT = performance.now();
+    for (let k = 0; k < 7; k++) { const t = -Math.PI * .22 + (k - 3) * .045; const [x, z] = bowlPt(P3.L / 2 + 5 + 8, P3.W / 2 + 5 + 8, t); const sp = new T3.Sprite(new T3.SpriteMaterial({ map: flareT, transparent: true, depthWrite: false, blending: T3.AdditiveBlending })); sp.position.set(x, 9, z); sp.visible = false; scene.add(sp); flares.push(sp);
+      for (let m = 0; m < 3; m++) { const sm = new T3.Sprite(new T3.SpriteMaterial({ map: smokeT, transparent: true, depthWrite: false })); sm.position.set(x, 6, z); sm.visible = false; sm.userData = { x, z, d: m }; scene.add(sm); smoke.push(sm); } }
+    const flags = []; { const fm = [new T3.MeshLambertMaterial({ color: home.body, side: T3.DoubleSide }), new T3.MeshLambertMaterial({ color: home.trim, side: T3.DoubleSide })]; for (let k = 0; k < (lo ? 10 : 22); k++) { const t = Math.PI * (.55 + k * .04); const [x, z] = bowlPt(P3.L / 2 + 10, P3.W / 2 + 10, t); const f = new T3.Mesh(new T3.PlaneGeometry(3, 2, 6, 1), fm[k % 2]); f.position.set(x, 9 + (k % 3), z); f.lookAt(0, 9, 0); scene.add(f); flags.push(f); } }
+    const L = londonScene(T3, lo, home);
+    const txt = par.querySelector('.cine-txt'); const say = (h, cls) => { if (txt.dataset.h !== h) { txt.dataset.h = h; txt.className = 'cine-txt ' + (cls || ''); txt.innerHTML = h; } };
+    const ph = par.querySelector('.cine-photo');
+    const lerp = lerpS; const ease = (k) => k < 0 ? 0 : k > 1 ? 1 : k * k * (3 - 2 * k);
+    const lt = (() => { let el = par.querySelector('.cine-lt'); if (!el) { par.insertAdjacentHTML('beforeend', '<div class="cine-lt"></div>'); el = par.querySelector('.cine-lt'); } return (h) => { if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; el.classList.toggle('on', !!h); } }; })();
+    const clubN = esc(((u && u.name) || 'GAFFER FC').toUpperCase());
+    const t0 = performance.now(); let lastT = t0, shake = 0;
+    const BAR = 60 / 72 * 4; const B = (n) => n * BAR; // cuts on the bar lines of the music
+    const tunZ = -(P3.W / 2 + 8);
     const loop = () => {
-      if (ctl.stopped) return; const now = performance.now(); dtS = Math.min(80, now - lastT); lastT = now; const tl = UI.cineAt != null ? UI.cineAt : (now - t0) / 1000; ctl.tl = tl; // UI.cineAt: test hook to hold a moment of the film
+      if (ctl.stopped) return; const now = performance.now(); const dt = Math.min(.08, (now - lastT) / 1000); lastT = now; const tl = UI.cineAt != null ? UI.cineAt : (now - t0) / 1000; ctl.tl = tl; // UI.cineAt: test hook to hold a moment of the film
       if (tl > CINE_LEN) return end();
       const W = host.clientWidth || window.innerWidth, H = host.clientHeight || window.innerHeight; if (ctl.w !== W || ctl.h !== H) { ctl.w = W; ctl.h = H; ren.setSize(W, H); cam.aspect = W / H; cam.updateProjectionMatrix(); }
-      let cp_, look; conf.visible = false; flares.forEach(f => f.visible = false); smoke.forEach(s => s.visible = false); ph.classList.remove('on'); masc.visible = false; tro.visible = false; pod.visible = false; fwStep(dtS / 1000);
-      const BAR = 60 / 128 * 4; const B = (n) => 9 + n * BAR; // cuts on the bar lines of the music
-      ball.position.set(0, .42, 0); let lower = '';
-      if (tl < 5) { // fly-over from outside, over the roof, into the bowl
-        F.forEach(f => f.g.visible = false); const p = fly.getPoint(ease(tl / 5)); cp_ = p; look = { x: 0, y: 5, z: 0 };
-        say(tl > .8 && tl < 4.4 ? '<span class="c-small">AYEP INTERACTIVE presents</span>' : '', 'fade');
-      } else if (tl < 9) { // walk-out from the tunnel, the mascot holding the captain's hand
-        const q = (tl - 5) / 4; F.forEach(f => { f.g.visible = true; const lead = -40 + q * 34; const z = lead - f.i * 1.7; const x = f.s ? 1.6 : -1.6; place(f, x, Math.min(z, -6 - f.i * .2), 0, Math.PI / 2); });
-        const c = F[0]; masc.visible = true; masc.position.set(c.g.position.x - .8, 0, c.g.position.z); masc.rotation.y = Math.PI / 2;
-        cp_ = { x: 5.5, y: 2.1, z: -40 + q * 34 + 9 }; look = { x: 0, y: 1.7, z: -40 + q * 34 - 2 }; say(tl > 5.6 ? '<span class="c-small">Tonight</span>' : '', 'fade');
-        if (tl > 6) lower = `<i></i><div><b>LINE-UPS</b><span>${clubN} · ${esc(String(F.length / 2))} v ${esc(String(F.length / 2))}</span></div>`;
-      } else if (tl < B(1)) { // title slam
-        F.forEach(f => { f.g.visible = true; const x = (f.i - 5) * 1.25 + (f.s ? 8 : -8); place(f, x, -4, 0, Math.PI / 2); });
-        cp_ = { x: 0, y: 12, z: -26 }; look = { x: 0, y: 2, z: -4 }; if (tl < 9.1) shake = 1; say('<b class="c-big">GAFFER</b>', 'slam');
-      } else if (tl < B(3)) { // the dribble, with the broadcast score bug
-        const q = (tl - B(1)) / (2 * BAR); F.forEach(f => { f.g.visible = true; const [x, z] = posOf(f.s, f.i, 1); place(f, x + q * 6 * (f.s ? -1 : 1) + 8, z * .8); });
-        const at = F[9]; const ax = lerp(-12, 33, q), az = lerp(-18, -6, q) + Math.sin(q * 9) * 1.2; at.drib = true; place(at, ax, az); ball.position.set(ax + .9, .42, az + .1);
-        const d1 = F[14], d2 = F[13]; place(d1, ax - 2.2, az + 1.8); place(d2, ax - 4.2, az + 3.6);
-        cp_ = { x: ax - 3, y: 3.2, z: az - 15 }; look = { x: ax + 2, y: 1, z: az }; say(q > .2 ? '<span class="c-mid">Every touch counts</span>' : '', 'fade');
-        lower = `<em>LIVE</em><div><b>${clubT} 0–0 RIV</b><span>${Math.round(lerp(76, 89, q))}'</span></div>`;
-      } else if (tl < B(4)) { // the shot, low and behind the goal; the net ripples on the impact
-        const q = tl - B(3); const at = F[9]; at.drib = false; F.forEach(f => { f.g.visible = true; if (f !== at && f.i) { const [x, z] = posOf(f.s, f.i, 1); place(f, x + 12, z * .7); } });
-        place(at, 34, -6, 0, Math.atan2(-(1.5 + 6), 52 - 34)); const gk = F[11]; const kick = .55, hit = 16.4 - B(3);
-        if (q < kick) { ball.position.set(34.8, .42, -5.9); kickLeg(at, q / kick); }
-        else { const r = Math.min(1, (q - kick) / (hit - kick)); ball.position.set(lerp(34.8, 53.2, r), .42 + Math.sin(Math.PI * r) * 1.6 + r * 1.0, lerp(-5.9, 2.3, r)); }
-        const dv = Math.max(0, Math.min(1, (q - (hit - .45)) / .45)); gk.g.position.set(51.5, Math.sin(Math.PI * dv) * .8, lerp(0, 2.6, dv)); gk.g.rotation.set(dv * 1.3, Math.PI, 0);
-        if (q > hit) { const d = q - hit; net.scale.set(1 + Math.sin(d * 30) * .25 * Math.exp(-d * 3), 1, 1); if (d < .1) shake = .8; }
-        cp_ = { x: 56, y: 1.4, z: 6.5 }; look = { x: 38, y: 1.2, z: -3 }; say(q > hit ? '<b class="c-big goal">GOAL!</b>' : '', q > hit ? 'slam' : '');
-      } else if (tl < B(6)) { // celebration in the corner, flares in the stands, confetti
-        const q = (tl - B(4)) / (2 * BAR); const at = F[9]; const cx = lerp(36, 49, ease(q * 1.6)), cz = lerp(-6, -29, ease(q * 1.6)); place(at, cx, cz); arms(at, q > .3);
-        F.forEach(f => { f.g.visible = true; if (f.s === 0 && f !== at && f.i) { const [x, z] = posOf(0, f.i, 1); place(f, lerp(x + 12, cx - 1.5 - (f.i % 3), ease(q * 1.3)), lerp(z * .7, cz + 1.5 + (f.i % 4) * .6, ease(q * 1.3)), Math.abs(Math.sin(tl * 7 + f.i)) * .5 * (q > .45)); arms(f, q > .5 && f.i % 2); } else if (f.s === 1) { const [x, z] = posOf(1, f.i, 1); place(f, x + 12, z * .7); } });
-        ball.position.set(53, .42, 2.2); net.scale.set(1, 1, 1);
-        flares.forEach((f, i) => { f.visible = true; f.scale.setScalar(4.5 + Math.sin(tl * 13 + i) * .8); }); smoke.forEach(s => { s.visible = true; const a = ((tl - B(4)) * .35 + s.userData.d) % 3; s.position.set(s.userData.x, 6 + a * 4, s.userData.z); s.scale.setScalar(3 + a * 3); s.material.opacity = Math.max(0, .6 - a * .2); });
-        conf.visible = true; const p = cg.attributes.position; for (let i = 0; i < CN; i++) { let y = p.getY(i) - .12; if (y < 0) y = 30; p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(tl * 2 + i) * .03); } p.needsUpdate = true;
-        const a = -.9 + q * 1.6; cp_ = { x: cx + Math.cos(a) * 13, y: 4.5, z: cz + Math.sin(a) * 13 + 4 }; look = { x: cx, y: 1.6, z: cz }; say(q > .25 ? '<span class="c-mid">Moments like these</span>' : '', 'fade');
-        lower = `<i style="background:#2fd36b"></i><div><b>GOAL · ${clubT} 1–0 RIV</b><span>89' · a winner to remember</span></div>`;
-      } else if (tl < 24) { // the trophy lift: podium, the captain raises the cup on the bar line, fireworks
-        const q = (tl - B(6)) / (24 - B(6)); const lift = tl > B(7); pod.visible = true; tro.visible = true; conf.visible = true; flares.forEach(f => f.visible = true);
-        const cap = F[6]; F.forEach(f => { if (f.s === 1) { f.g.visible = false; return; } f.g.visible = true; if (f === cap) { place(f, 0, -6.4, .5, Math.PI / 2); if (lift) setPose(f, { legs: [0, 0], arms: [[-2.75, .1], [2.75, .1]], lift: .5 + Math.abs(Math.sin(tl * 6)) * .1 }); else arms(f, false); return; }
-          const k = f.i - (f.i > 6 ? 1 : 0); const row = k % 2, col = k >> 1; place(f, -6 + col * 2.2 + row * 1.1, -4 + row * 1.4, lift ? Math.abs(Math.sin(tl * 7 + f.i)) * .5 : 0, Math.PI / 2); arms(f, lift); });
-        if (lift) { tro.position.set(cap.g.position.x, cap.g.position.y + 2.35 + Math.abs(Math.sin(tl * 6)) * .12, cap.g.position.z); if (!ctl.fwT || now - ctl.fwT > 420) { ctl.fwT = now; firework(); } if (tl < B(7) + .1) shake = .6; }
-        else tro.position.set(1.8, .5, -6.4);
-        const p = cg.attributes.position; for (let i = 0; i < CN; i++) { let y = p.getY(i) - .12; if (y < 0) y = 30; p.setY(i, y); } p.needsUpdate = true;
-        const a = -Math.PI / 2 - .5 + q * 1.0; cp_ = { x: Math.cos(a) * 15, y: 3.2 + q * 2, z: -5 + Math.sin(a) * 15 }; look = { x: 0, y: 2.2, z: -5.5 };
-        say(lift ? '<span class="c-mid">Lift it high</span>' : '', 'fade'); lower = lift ? `<i style="background:#e9c46a"></i><div><b>WINNERS</b><span>${clubN}</span></div>` : '';
-      } else if (tl < 27) { // memories: the personal photo if there is one, otherwise the squad with the trophy from above
-        const q = (tl - 24) / 3; F.forEach(f => { f.g.visible = f.s === 0; if (f.s === 0) { const back = f.i < 6; const col = back ? f.i : f.i - 6; place(f, -3.25 + col * 1.3, back ? -4 : -5.2, back ? 0 : 0, Math.PI / 2); if (!back && f.rig) setPose(f, { legs: [-1.3, -1.3], arms: [[-.2, .6], [.2, .6]], lean: .25, lift: -.42 }); } }); pod.visible = false; tro.visible = true; tro.position.set(0, .95, -5.8); conf.visible = true; flares.forEach(f => f.visible = true);
-        cp_ = { x: Math.sin(q * .6 - .3) * 12, y: 3 + q * 2, z: -18 }; look = { x: 0, y: 1.2, z: -4.6 };
-        if (photo) { if (ph.dataset.src !== '1') { ph.querySelector('img').src = photo; ph.dataset.src = '1'; ph.querySelector('.cp-cap').textContent = caption; } ph.classList.add('on'); say(''); }
-        else say('<span class="c-mid">Your club. Your story.</span>', 'fade');
-      } else { // final title
-        const q = (tl - 27) / 4; F.forEach(f => { f.g.visible = true; const [x, z] = posOf(f.s, f.i, 1); place(f, x, z); }); conf.visible = true;
-        cp_ = { x: lerp(-30, 30, q), y: lerp(30, 20, q), z: -36 }; look = { x: 0, y: 0, z: 0 }; if (tl < 27.1) shake = 1;
+      let cp_, look, use = scene, lower = ''; flares.forEach(f => f.visible = false); smoke.forEach(s => s.visible = false); ph.classList.remove('on'); ctl.scene = '';
+      flags.forEach((f, i) => { const a = f.geometry.attributes.position; for (let j = 0; j < a.count; j++) { const x = a.getX(j); a.setZ(j, Math.sin(tl * 4 + x * 1.6 + i) * .35 * (x + 1.5) / 3); } a.needsUpdate = true; });
+      mist.forEach(m => { m.position.x += m.userData.v * dt; if (m.position.x > 60) m.position.x = -60; });
+      beams.forEach((b, i) => { b.material.opacity = .07 + .015 * Math.sin(tl * 1.3 + i); });
+      if (tl < B(2)) { // the river at dusk
+        use = L.scene; ctl.scene = 'river'; L.step(tl, dt); const q = tl / B(2);
+        cp_ = { x: lerp(120, -10, ease(q)), y: lerp(6, 9, q), z: lerp(30, 34, q) }; look = { x: lerp(40, -80, ease(q)), y: lerp(22, 30, q), z: -80 };
+        say(tl > .8 && tl < 4.6 ? '<span class="c-small">AYEP INTERACTIVE presents</span>' : tl > 4.9 ? '<span class="c-mid">This city</span>' : '', 'fade');
+        lower = tl > 1.2 ? '<i style="background:#e9a06a"></i><div><b>LONDON</b><span>Matchday · dusk</span></div>' : '';
+      } else if (tl < B(4)) { // the terraced street in the rain: scarves on the lamp posts, kids with a ball, the bus going by
+        use = L.scene; ctl.scene = 'street'; L.step(tl, dt); const q = (tl - B(2)) / (2 * BAR);
+        L.bus.position.z = lerp(-120, 80, q * 1.15); L.cab.position.z = lerp(90, -60, q); L.kidsAt(q, tl);
+        cp_ = { x: L.SX - 4.6, y: 1.7, z: lerp(40, 16, q) }; look = { x: L.SX + .5, y: lerp(2.2, 3.6, q), z: lerp(-6, -36, q) };
+        L.rain.position.set(cp_.x, 0, cp_.z - 10);
+        say(q > .15 ? '<span class="c-mid">These streets</span>' : '', 'fade');
+        lower = '<i style="background:#c8102e"></i><div><b>KICK-OFF 20:00</b><span>The walk to the ground</span></div>';
+      } else if (tl < B(6)) { // the walk to the ground: the pub, the cannon, fans in scarves, the train on the viaduct, the floodlights
+        use = L.scene; ctl.scene = 'walk'; L.step(tl, dt); L.fansAt(tl, dt); const q = (tl - B(4)) / (2 * BAR);
+        L.train.position.x = L.VX - 280 + q * 300;
+        cp_ = { x: L.VX + lerp(-3.5, -1, q), y: lerp(1.9, 4.5, ease(q)), z: lerp(62, 30, q) }; look = { x: L.VX + lerp(4, 0, q), y: lerp(3, 14, ease(q)), z: lerp(0, L.SZ, ease(q)) };
+        L.rain.position.set(cp_.x, 0, cp_.z - 10);
+        say(q > .35 ? '<span class="c-mid">This club</span>' : '', 'fade');
+        lower = q < .5 ? '<i style="background:#c8102e"></i><div><b>MATCHDAY</b><span>Same pub. Same walk.</span></div>' : '';
+      } else if (tl < B(7)) { // the old front: the clock, the turnstiles, then down the tunnel towards the light
+        use = L.scene; ctl.scene = 'tunnel'; L.step(tl, dt); const q = (tl - B(6)) / BAR;
+        if (q < .55) { const r = q / .55; cp_ = { x: L.DX + lerp(-3, 0, r), y: lerp(2.2, 1.8, r), z: lerp(34, 4, ease(r)) }; look = { x: L.DX, y: lerp(18, 4, ease(r)), z: -10 }; }
+        else { const r = (q - .55) / .45; cp_ = { x: L.DX, y: 1.75, z: lerp(4, -46, ease(r)) }; look = { x: L.DX, y: 1.7, z: -60 }; }
+        L.rain.position.set(cp_.x, 0, cp_.z - 10); say('', 'fade');
+      } else if (tl < B(8)) { // out of the tunnel into the misty, floodlit stadium; the crowd starts to sing; the photo, if there is one
+        ctl.scene = 'stands'; const q = (tl - B(7)) / BAR;
+        flares.forEach((f, i) => { f.visible = true; f.scale.setScalar(4.5 + Math.sin(tl * 13 + i) * .8); }); smoke.forEach(s => { s.visible = true; const a = ((tl - B(7)) * .35 + s.userData.d) % 3; s.position.set(s.userData.x, 6 + a * 4, s.userData.z); s.scale.setScalar(3 + a * 3); s.material.opacity = Math.max(0, .6 - a * .2); });
+        cp_ = { x: lerp(0, 6, q), y: lerp(1.7, 4.5, ease(q)), z: lerp(tunZ, tunZ + 14, ease(q)) }; look = { x: lerp(0, 20, q), y: lerp(4, 9, q), z: lerp(10, 34, q) };
+        lower = `<i style="background:${esc(home.body)}"></i><div><b>${clubN}</b><span>Home, tonight</span></div>`;
+        if (photo && q > .45) { if (ph.dataset.src !== '1') { ph.querySelector('img').src = photo; ph.dataset.src = '1'; ph.querySelector('.cp-cap').textContent = caption; } ph.classList.add('on'); say(''); }
+        else say(q > .2 ? '<span class="c-mid">Home</span>' : '', 'fade');
+      } else { // the title over the stadium, in the beams
+        ctl.scene = 'final'; const q = (tl - B(8)) / (CINE_LEN - B(8)); flares.forEach(f => f.visible = true);
+        cp_ = { x: lerp(-58, -20, q), y: lerp(20, 15, q), z: lerp(-52, -44, q) }; look = { x: 0, y: 2, z: 0 }; if (tl < B(8) + .1) shake = .9;
         say('<b class="c-big">GAFFER</b><b class="c-yr">26/27</b><span class="c-small">Football management · tap to continue</span>', 'slam final');
       }
       lt(lower);
       shake *= .9; const sx = (Math.random() - .5) * shake, sy = (Math.random() - .5) * shake;
       cam.position.set(cp_.x + sx, cp_.y + sy, cp_.z); cam.lookAt(look.x, look.y, look.z);
-      ren.render(scene, cam); ctl.raf = requestAnimationFrame(loop);
+      ren.render(use, cam); ctl.raf = requestAnimationFrame(loop);
     };
     if (ac) ctl.sound(ac);
     ctl.raf = requestAnimationFrame(loop);
@@ -23657,6 +24726,178 @@ scrGame = function () {
 };
 Object.assign(ACT, { introplay: () => runIntro() });
 document.addEventListener('change', (ev) => { const el = ev.target; if (el && el.dataset && el.dataset.a === 'introtg') { introPref('intro', el.checked ? 'on' : 'off'); toast(el.checked ? 'The intro will play when the game opens.' : 'The intro is off.'); } });
+
+// theme.js: a second look for the game, "Modern" (Phase 1 of the modern UI): a dark slate interface with the club's
+// colour as the accent, a clean sans-serif type, a left menu with icons, a slim top bar with a big Continue button,
+// rounded cards, quiet tables and pill buttons. "Classic" (the CM 01/02 teletext look) stays the default and is one
+// tap away in Game > Options. The choice is kept per device. Original design, inspired by modern management games;
+// no third-party UI assets. Loaded last.
+
+function themeGet() { try { return localStorage.getItem('gaffer.theme') === 'modern' ? 'modern' : 'classic'; } catch (e) { return 'classic'; } }
+function themeApply(t) {
+  const el = document.documentElement; if (!el || !el.classList) return;
+  el.classList.toggle('th-modern', t === 'modern');
+  if (t === 'modern') themeAccent(); else ['--acc', '--acc2', '--acc-rgb', '--acc-tx', '--acc-d'].forEach(k => el.style.removeProperty(k));
+}
+function themeSet(t) { try { localStorage.setItem('gaffer.theme', t); } catch (e) { } themeApply(t); }
+// the club's colour as the accent: lifted if it is too dark to read, swapped for the trim if it is near white
+function thHexRgb(h) { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return isNaN(n) ? [208, 16, 27] : [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function thRgbHex(r) { return '#' + r.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+function thLum(r) { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(r[0]) + .7152 * f(r[1]) + .0722 * f(r[2]); }
+function themeAccent() {
+  const el = document.documentElement; let c1 = '#d0101b', c2 = '#ffffff';
+  try { const t = G && G.user && T(G.user); if (t) { c1 = t.c1 || c1; c2 = t.c2 || c2; } } catch (e) { }
+  let r = thHexRgb(c1); if (thLum(r) > .8) r = thHexRgb(c2); if (thLum(r) > .8 || (Math.abs(r[0] - r[1]) < 14 && Math.abs(r[1] - r[2]) < 14 && thLum(r) < .05)) r = [76, 141, 255];
+  let a = r.slice(); for (let i = 0; i < 12 && thLum(a) < .12; i++) a = a.map(v => v + (255 - v) * .14);
+  const tx = thLum(a) > .45 ? '#0e1116' : '#ffffff'; const d = r.map(v => v * .55);
+  const key = a.join(',') + tx; if (el.dataset.acc === key) return; el.dataset.acc = key;
+  el.style.setProperty('--acc', thRgbHex(r)); el.style.setProperty('--acc2', thRgbHex(a)); el.style.setProperty('--acc-rgb', a.join(',')); el.style.setProperty('--acc-tx', tx); el.style.setProperty('--acc-d', thRgbHex(d));
+}
+const _applyThemeTh = applyTheme;
+applyTheme = function (tid) {
+  if (themeGet() === 'modern') { const st = document.documentElement.style; ['--band', '--band2', '--bandtx', '--yel', '--acctx', '--ink', '--panel', '--row', '--rowalt', '--line'].forEach(k => st.removeProperty(k)); return; }
+  return _applyThemeTh(tid);
+};
+// line icons for the menu (simple original shapes, 24px grid)
+const NAV_ICO = {
+  inbox: 'M3 6h18v12H3zM3 7l9 6 9-6', media: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5', squad: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M21 20c0-2.6-1.6-4.8-4-5.6',
+  tactics: 'M4 4h16v16H4zM12 4v16M4 12h4M16 12h4M7 8l2 2M15 16l2 2', train: 'M5 12h14M7 8v8M17 8v8M3 10v4M21 10v4', dyn: 'M4 19V9M10 19V5M16 19v-7M22 19H2',
+  fixtures: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', table: 'M4 5h16M4 10h16M4 15h16M4 20h16M8 5v15', comps: 'M8 4h8v5a4 4 0 0 1-8 0zM6 5H4a3 3 0 0 0 4 4M18 5h2a3 3 0 0 1-4 4M12 13v4M8 20h8',
+  intl: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18', transfers: 'M4 8h14l-3-3M20 16H6l3 3', finance: 'M12 3v18M16 7c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3',
+  staff: 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c0-3.9 3.1-7 7-7s7 3.1 7 7', reports: 'M6 3h9l4 4v14H6zM9 12h6M9 16h6M9 8h3', club: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',
+  stats: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', awards: 'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 14l-2 7 5-3 5 3-2-7', history: 'M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4',
+  wff: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', mgr: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-8 8-8s8 3.6 8 8', rel: 'M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 2.7-5 6-5 1.5 0 2.9.4 4 1.1M22 20c0-3-2.7-5-6-5-1.5 0-2.9.4-4 1.1',
+  jobs: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', game: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  rewards: 'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z', scout: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5'
+};
+const NAV_ICO_DEF = 'M5 12h14M12 5v14';
+function navIco(k) { return `<svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICO[k] || NAV_ICO_DEF}"/></svg>`; }
+const _navHtmlTh = navHtml;
+navHtml = function (nav, scr) {
+  const s = _navHtmlTh(nav, scr); if (themeGet() !== 'modern') return s;
+  return s.replace(/(<button class="[^"]*" data-a="nav" data-v="([a-z0-9]+)">)/g, (m, open, k) => open + navIco(k));
+};
+// render: keep the class and the accent in step with the club; tag the top bar's pieces for the modern layout
+const _renderTh = render;
+render = function () {
+  const r = _renderTh.apply(this, arguments);
+  try { const t = themeGet(); themeApply(t); } catch (e) { }
+  return r;
+};
+// Game > Options: the theme switch
+const _scrGameTh = scrGame;
+scrGame = function () {
+  const t = themeGet();
+  return `<div class="box pad thpick" style="margin-bottom:10px"><b>Look</b> <span class="dim" style="font-size:12.5px">Classic is the CM 01/02 teletext style. Modern is a clean, dark interface in your club's colours. Kept on this device only.</span>
+  <div class="seg" style="margin-top:8px"><button class="${t === 'classic' ? 'on' : ''}" data-a="theme" data-v="classic">Classic</button><button class="${t === 'modern' ? 'on' : ''}" data-a="theme" data-v="modern">Modern</button></div></div>` + _scrGameTh();
+};
+ACT.theme = (v) => { themeSet(v === 'modern' ? 'modern' : 'classic'); render(); };
+try { themeApply(themeGet()); } catch (e) { }
+
+// ================= Phase 2: Inbox, Squad, player profile, Tactics (Modern only) =================
+const thOn = () => themeGet() === 'modern';
+// --- inbox: a round icon for each message by kind
+const MSG_ICO = { imp: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z', tr: 'M4 8h14l-3-3M20 16H6l3 3', staff: 'M8 4h8v3H8zM6 6h12v15H6zM9 11h6M9 15h6', media: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4' };
+function msgIco(cat) { return `<span class="mav m-${cat}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MSG_ICO[cat] || MSG_ICO.imp}"/></svg></span>`; }
+const _scrInboxTh = scrInbox;
+scrInbox = function () {
+  const s = _scrInboxTh.apply(this, arguments); if (!thOn()) return s;
+  return s.replace(/(<div class="mitem[^"]*" data-a="msg" data-v="(\d+)">)/g, (m, open, id) => { const n = G.news.find(x => String(x.id) === id); return open + msgIco(n && typeof msgCat === 'function' ? msgCat(n) : 'imp'); });
+};
+// --- squad: summary cards, rating pills, position chips
+const POS_G_OF = {}; for (const k in POS_LABEL) POS_G_OF[POS_LABEL[k]] = POS_GROUP[k];
+function ovrTier(v) { return v >= 85 ? 'e' : v >= 78 ? 'a' : v >= 70 ? 'b' : v >= 62 ? 'c' : 'd'; }
+function posChip(lbl) { return `<span class="pchip g-${(POS_G_OF[lbl] || 'M').toLowerCase()}">${lbl}</span>`; }
+const _ptTh = playerTable;
+playerTable = function (list, opts) {
+  const s = _ptTh.apply(this, arguments); if (!thOn()) return s;
+  return s.replace(/<td class="mono">(GK|D C|D L|D R|DM|M C|AM C|AM L|AM R|F C)<\/td>/g, (m, l) => `<td>${posChip(l)}</td>`)
+    .replace(/<td class="n"><b>(\d+)<\/b><\/td>/g, (m, v) => `<td class="n"><span class="ovr t-${ovrTier(+v)}">${v}</span></td>`);
+};
+function squadCards() {
+  const sq = squad(G.user).filter(p => !p.loan || p.c === G.user); const xi = (T(G.user).tac.xi || []).map(P).filter(Boolean);
+  const avg = (a, f) => a.length ? a.reduce((x, p) => x + f(p), 0) / a.length : 0;
+  const card = (l, v, sub, cls) => `<div class="sqc"><label>${l}</label><b class="${cls || ''}">${v}</b><span>${sub}</span></div>`;
+  const inj = sq.filter(p => p.inj > 0).length, sus = sq.filter(p => p.sus > 0).length, unh = sq.filter(p => (typeof hap === 'function' ? hap(p) : 65) < 35).length;
+  return `<div class="sqcards">${card('Starting XI', Math.round(avg(xi, p => p.ca)), 'average rating')}${card('Squad', sq.length, `average age ${avg(sq, p => p.age).toFixed(1)}`)}${card('Available', sq.length - inj - sus, `${inj} injured · ${sus} suspended`, inj + sus ? 'amb' : 'grn')}${card('Morale', Math.round(avg(sq, p => p.mor)), unh ? `${unh} unhappy` : 'no one unhappy', unh ? 'amb' : '')}${card('Wage bill', wageStr(wageBill(G.user)), 'per week')}</div>`;
+}
+const _scrSquadTh = scrSquad;
+scrSquad = function () { const s = _scrSquadTh.apply(this, arguments); if (!thOn()) return s; try { const i = s.indexOf('</small></div>'); if (i > 0) return s.slice(0, i + 14) + squadCards() + s.slice(i + 14); } catch (e) { } return s; };
+// --- player profile: a hero card, key facts as tiles, attributes in three groups with a radar, section tabs
+const ATT_GROUPS = { out: [['Technical', ['Crs', 'Dri', 'Fin', 'Hea', 'Lon', 'Mar', 'Pas', 'Tck']], ['Mental', ['Cre', 'Det', 'Fla', 'Pos', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]], gk: [['Goalkeeping', ['Han', 'Ref', 'Aer', 'OvO', 'Kic', 'Pas']], ['Mental', ['Pos', 'Det', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]] };
+const RADAR = { out: [['Defending', ['Tck', 'Mar', 'Pos']], ['Attacking', ['Fin', 'Lon', 'Hea']], ['Technique', ['Pas', 'Dri', 'Crs']], ['Creativity', ['Cre', 'Fla']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea']]], gk: [['Shot stopping', ['Ref', 'OvO']], ['Handling', ['Han']], ['Aerial', ['Aer']], ['Distribution', ['Kic', 'Pas']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea', 'Pos']]] };
+function aTier(v) { return v >= 16 ? 5 : v >= 13 ? 4 : v >= 10 ? 3 : v >= 7 ? 2 : 1; }
+function radarSvg(a, axes) {
+  const R = 70, cx = 100, cy = 92, n = axes.length; const pt = (i, r) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r]; };
+  const vals = axes.map(([, ks]) => ks.reduce((s, k) => s + (a[k] || 0), 0) / ks.length);
+  const ring = (f) => axes.map((_, i) => pt(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="radar" viewBox="-34 0 268 186" role="img" aria-label="Attribute radar">${[.25, .5, .75, 1].map(f => `<polygon points="${ring(f)}" class="rg"/>`).join('')}${axes.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rg"/>`; }).join('')}
+  <polygon points="${vals.map((v, i) => pt(i, R * v / 20).map(q => q.toFixed(1)).join(',')).join(' ')}" class="rv"/>${axes.map(([l], i) => { const [x, y] = pt(i, R + 14); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle'}">${l} ${vals[i].toFixed(0)}</text>`; }).join('')}</svg>`;
+}
+function ringSvg(v) { const r = 30, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, (v - 40) / 55)); return `<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" class="rb"/><circle cx="36" cy="36" r="${r}" class="rf" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`; }
+function playerHero(p) {
+  const a = attrs(p), own = p.c === G.user, club = T(p.c), gk = p.pos === 'GK'; const t = club || {};
+  const fams = Object.entries(FAM[p.pos]).filter(([r, v]) => v >= .85).map(([r]) => ROLE_LABEL[r]).filter(x => x !== POS_LABEL[p.pos]);
+  const tile = (l, v, sub, bar, cls) => `<div class="ptile"><label>${l}</label><b class="${cls || ''}">${v}</b>${bar != null ? `<div class="bar"><i style="width:${Math.max(0, Math.min(100, bar))}%"></i></div>` : ''}${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const groups = ATT_GROUPS[gk ? 'gk' : 'out'];
+  return `<div class="phero" style="--pc1:${esc(t.c1 || '#444')};--pc2:${esc(t.c2 || '#888')}">
+    <div class="pring">${ringSvg(p.ca)}<div><b>${p.ca}</b><span>OVR</span></div></div>
+    <div class="pinfo"><div class="pname">${esc(p.n)}</div><div class="prow">${posChip(POS_LABEL[p.pos])}${fams.slice(0, 3).map(posChip).join('')}<span class="stars">${stars(p.ca)}</span></div>
+      <div class="pmeta">${club ? tLink(p.c, true) : esc(p.c === 'FA' ? 'Free agent' : p.gone || p.c)} · ${p.age} years · ${esc(p.nat)}${p.no ? ` · No. ${p.no}` : ''}</div></div>
+  </div>
+  <div class="ptiles">${tile('Value', money(calcValue(p)), !own && divOf(p.c) ? `asking around ${money(askingPrice(p))}` : '')}${tile('Contract', wageStr(p.wage), `until ${p.con}`)}${tile('Condition', Math.round(p.cond) + '%', '', p.cond, condCls(p.cond))}${tile('Morale', Math.round(p.mor), '', p.mor)}${p.inj > 0 ? tile('Injury', `${Math.ceil(p.inj / 7)} wk`, esc(p.injT), null, 'red') : ''}${p.sus > 0 ? tile('Suspended', p.sus, 'match(es)', null, 'mag') : ''}</div>
+  <h2 class="sect">Attributes</h2>
+  <div class="pattr"><div class="pacols">${groups.map(([g, ks]) => `<div class="pagrp"><h4>${g}</h4>${ks.filter(k => a[k] != null).map(k => `<div class="parow"><span>${ATTR_NAMES[k]}</span><b class="av v${aTier(a[k])}">${a[k]}</b></div>`).join('')}</div>`).join('')}</div>${radarSvg(a, RADAR[gk ? 'gk' : 'out'])}</div>`;
+}
+const _pmTh = playerModal;
+playerModal = function (pid) {
+  _pmTh.apply(this, arguments); if (!thOn() || !UI.modal) return;
+  try {
+    const p = P(pid); if (!p) return; let s = UI.modal;
+    const a0 = s.indexOf('<div class="row" style="gap:18px;align-items:flex-start">'), a1 = s.indexOf('<h2 class="sect">This season</h2>');
+    if (a0 > 0 && a1 > a0) s = s.slice(0, a0) + playerHero(p) + s.slice(a1);
+    let i = 0; const heads = []; s = s.replace(/<h2 class="sect"([^>]*)>([^<]+)</g, (m, at, txt) => { heads.push(txt.trim()); return `<h2 class="sect" id="pj${i++}"${at}>${txt}<`; });
+    if (heads.length > 2) s = s.replace('<div class="mc">', `<div class="mc"><div class="pjump" id="pjtop"><button data-a="pjump" data-v="top">Overview</button>${heads.map((h, k) => `<button data-a="pjump" data-v="${k}">${h}</button>`).join('')}</div>`);
+    UI.modal = s; render();
+  } catch (e) { console.error(e); }
+};
+ACT.pjump = (v) => { const el = document.getElementById(v === 'top' ? 'pjtop' : 'pj' + v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+// ================= Phase 3: phone menu, competitions, transfers, club, pop-ups (Modern only) =================
+// phone: the six groups become a bottom tab bar with icons; a tap opens the group's last-used screen
+const GRP_ICO = { Ghome: 'inbox', Gsquad: 'squad', Gcomp: 'comps', Gclub: 'club', Gworld: 'intl', Gme: 'mgr' };
+const _navHtmlTh3 = navHtml;
+navHtml = function (nav, scr) {
+  const s = _navHtmlTh3(nav, scr); if (!thOn()) return s;
+  return s.replace(/(<button class="ngt [^"]*" data-a="navg" data-v="(G[a-z]+)">)/g, (m, open, g) => open + navIco(GRP_ICO[g] || 'inbox'));
+};
+UI.lastIn = UI.lastIn || {};
+const _navTh3 = ACT.nav;
+ACT.nav = function (v) { try { UI.lastIn[navGroupOf(v)] = v; } catch (e) { } return _navTh3.apply(this, arguments); };
+const _navgTh3 = ACT.navg;
+ACT.navg = function (g) {
+  if (thOn() && window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+    const grp = NAV_GROUPS.find(x => x[0] === g); const to = (UI.lastIn && UI.lastIn[g]) || (grp && grp[2][0]);
+    if (to) { ACT.nav(to); UI.navM = g; render(); try { window.scrollTo({ top: 0 }); } catch (e) { } return; }
+  }
+  return _navgTh3.apply(this, arguments);
+};
+// league tables: position as a small pill, coloured by zone
+const _thTbl = tableHtml;
+tableHtml = function () { const s = _thTbl.apply(this, arguments); if (!thOn()) return s; return s.replace(/(<tr class="(?:me)?"><td class="n ?([^"]*)">)(\d+)(<\/td>)/g, (m, open, z, n, close) => `${open}<span class="tpos">${n}</span>${close}`); };
+
+// ================= Phase 4: the match screen (Modern only) =================
+// kit colours as CSS variables so the scoreboard, stat bars and momentum use each side's colour
+const _rmTh = renderMatch;
+renderMatch = function () {
+  const r = _rmTh.apply(this, arguments);
+  try {
+    if (!thOn()) return r; const LM = UI.match; if (!LM || !LM.M) return r; const el = app().querySelector('.start'); if (!el) return r;
+    const kits = LM.vis ? LM.vis.kits : kitFor(LM.M); const col = (k) => (typeof uiCol === 'function' ? uiCol(k.body) : k.body) || '#888';
+    el.classList.add('mstage'); el.style.setProperty('--k0', col(kits[0])); el.style.setProperty('--k1', col(kits[1]));
+  } catch (e) { }
+  return r;
+};
 
 // boot (kept last)
 if (window.claude && window.claude.hot) { try { window.claude.hot.snapshot(() => ({ G, scr: UI.match ? 'inbox' : UI.scr })); } catch (e) { } }
