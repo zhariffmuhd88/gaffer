@@ -133,3 +133,26 @@ playerModal = function (pid) {
   } catch (e) { console.error(e); }
 };
 ACT.pjump = (v) => { const el = document.getElementById(v === 'top' ? 'pjtop' : 'pj' + v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+// ================= Phase 3: phone menu, competitions, transfers, club, pop-ups (Modern only) =================
+// phone: the six groups become a bottom tab bar with icons; a tap opens the group's last-used screen
+const GRP_ICO = { Ghome: 'inbox', Gsquad: 'squad', Gcomp: 'comps', Gclub: 'club', Gworld: 'intl', Gme: 'mgr' };
+const _navHtmlTh3 = navHtml;
+navHtml = function (nav, scr) {
+  const s = _navHtmlTh3(nav, scr); if (!thOn()) return s;
+  return s.replace(/(<button class="ngt [^"]*" data-a="navg" data-v="(G[a-z]+)">)/g, (m, open, g) => open + navIco(GRP_ICO[g] || 'inbox'));
+};
+UI.lastIn = UI.lastIn || {};
+const _navTh3 = ACT.nav;
+ACT.nav = function (v) { try { UI.lastIn[navGroupOf(v)] = v; } catch (e) { } return _navTh3.apply(this, arguments); };
+const _navgTh3 = ACT.navg;
+ACT.navg = function (g) {
+  if (thOn() && window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+    const grp = NAV_GROUPS.find(x => x[0] === g); const to = (UI.lastIn && UI.lastIn[g]) || (grp && grp[2][0]);
+    if (to) { ACT.nav(to); UI.navM = g; render(); try { window.scrollTo({ top: 0 }); } catch (e) { } return; }
+  }
+  return _navgTh3.apply(this, arguments);
+};
+// league tables: position as a small pill, coloured by zone
+const _thTbl = tableHtml;
+tableHtml = function () { const s = _thTbl.apply(this, arguments); if (!thOn()) return s; return s.replace(/(<tr class="(?:me)?"><td class="n ?([^"]*)">)(\d+)(<\/td>)/g, (m, open, z, n, close) => `${open}<span class="tpos">${n}</span>${close}`); };

@@ -661,7 +661,7 @@ html.th-modern .gnav .ngrp { margin-bottom: 2px; }
 html.th-modern .main { padding-block: 18px 48px; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
 @media (max-width: 760px) {
   html.th-modern .frame { grid-template-columns: minmax(0, 1fr); }
-  html.th-modern .nav { padding: 0; top: calc(env(safe-area-inset-top, 0px) + 52px); background: rgba(18,21,28,.96); backdrop-filter: blur(8px); }
+  html.th-modern .nav { padding: 0; top: calc(env(safe-area-inset-top, 0px) + 52px); background: rgba(18,21,28,.98); }
   html.th-modern .nav button { border-radius: 0; padding: 10px 12px; }
   html.th-modern .nav button.on { box-shadow: inset 0 -2px 0 var(--acc2); background: transparent; }
   html.th-modern .gnav .ngt { font-family: var(--f-body); font-weight: 700; font-size: 10.5px !important; }
@@ -809,3 +809,32 @@ html.th-modern .slot.sel .sh { outline: 3px solid var(--acc2); outline-offset: 3
 html.th-modern .slot.empty .sh { background: rgba(0,0,0,.35) !important; border-style: dashed; }
 html.th-modern .tact { gap: 18px; }
 html.th-modern .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } html.th-modern .seg button { white-space: nowrap; flex: none; } @media (max-width: 600px) { html.th-modern .seg button { padding: 6px 9px; } }
+
+/* ---- Modern, Phase 3: phone menu, competitions, pop-ups, toasts ---- */
+html.th-modern .tpos { display: inline-block; min-width: 24px; text-align: center; font-weight: 800; font-size: 12px; padding: 2px 5px; border-radius: 6px; background: #232a36; color: var(--text); }
+html.th-modern .zone-ucl .tpos { background: rgba(92,188,255,.22); color: #9cd7ff; }
+html.th-modern .zone-uel .tpos { background: rgba(255,169,74,.22); color: #ffc685; }
+html.th-modern .zone-uecl .tpos { background: rgba(71,207,134,.22); color: #86e8b2; }
+html.th-modern .zone-rel .tpos { background: rgba(255,91,102,.22); color: #ff9aa1; }
+html.th-modern .zone-ucl, html.th-modern .zone-uel, html.th-modern .zone-uecl, html.th-modern .zone-rel { box-shadow: none; }
+html.th-modern .t td b { font-weight: 800; }
+html.th-modern .toast { background: #1f2531; color: var(--text); border: 1px solid #323a49; border-left: 4px solid var(--acc2); border-radius: 10px; box-shadow: 0 14px 36px rgba(0,0,0,.5); padding: 11px 16px; font-weight: 600; }
+html.th-modern .tipsbox { border-color: var(--line) !important; border-left: 4px solid var(--acc2) !important; }
+html.th-modern .modal .x, html.th-modern button.x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.07); color: var(--text); display: inline-grid; place-items: center; font-size: 16px; line-height: 1; }
+html.th-modern .modal .x:hover, html.th-modern button.x:hover { background: rgba(255,255,255,.14); }
+html.th-modern input[type=range] { accent-color: var(--acc2); }
+html.th-modern input[type=checkbox], html.th-modern input[type=radio] { accent-color: var(--acc2); }
+html.th-modern dl.kv dt { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; font-weight: 600; }
+html.th-modern .stars { color: var(--yel); }
+@media (max-width: 760px) {
+  html.th-modern .gnav .nghs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; background: rgba(16,19,26,.97); backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 0; padding: 4px max(4px, env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-right, 0px)); }
+  html.th-modern .gnav .ngt { flex-direction: column; gap: 3px; align-items: center !important; padding: 6px 2px 5px !important; border: 0 !important; border-radius: 8px; font-size: 9.5px !important; letter-spacing: .2px !important; text-transform: none !important; color: #8f98aa !important; }
+  html.th-modern .gnav .ngt .nico { width: 21px; height: 21px; }
+  html.th-modern .gnav .ngt.cur, html.th-modern .gnav .ngt.on { color: #fff !important; }
+  html.th-modern .gnav .ngt.cur .nico { stroke: var(--acc2); }
+  html.th-modern .gnav .ngt .cnt { position: absolute; transform: translate(12px, -4px); font-size: 9px; padding: 0 5px; }
+  html.th-modern .gnav .ngt { position: relative; }
+  html.th-modern .gnav .ngall .nico { display: none; }
+  html.th-modern .main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  html.th-modern .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}

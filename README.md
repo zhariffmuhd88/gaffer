@@ -122,6 +122,16 @@ Modern look, Phase 2 (main screens, Modern only):
 - Player profile: a hero card in the player's club colours, with a rating ring, position chips, stars, club, age, nation and number. Below it are tiles for value (and asking price), contract, condition and morale, plus injury or suspension when relevant. Attributes are grouped into Technical, Mental and Physical (Goalkeeping for keepers), with colour-scaled values and a six-axis radar. A sticky row of tabs jumps to each section: Overview, Attributes, This season, Development and so on. Every action and section from the classic profile is still there.
 - Tactics: a modern pitch with round shirts, name labels and an accent ring on the selected slot.
 Phase 3 will cover transfers, club, competitions, pop-ups and a phone menu.
+
+Modern look, Phase 3 (Modern only):
+- On a phone, the six menu groups become a bottom tab bar with icons (Home, Squad, Comps, Club, World, Me). Tapping a tab opens that group's last-used screen, or its first screen. The group's screens stay as sub-tabs at the top, and toasts sit above the bar.
+- League tables show positions as small pills coloured by zone (Champions League, Europa League, Conference League, relegation).
+- Transfers, Finances, Club, Board, Stadium, Fixtures, Cups and Staff pick up the modern cards, tables and controls.
+- Pop-ups get a round close button.
+- Toasts become dark cards with an accent edge.
+- The first-week tips get an accent edge.
+- Sliders, checkboxes and radio buttons use the club colour.
+The modern look now covers the whole game outside the match screen, and Classic is still one tap away.
 - your club's colour as the accent, lifted when the colour is too dark to read and swapped for the trim when it is near white;
 - the Inter typeface;
 - a left menu with simple line icons and grouped sections;
