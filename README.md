@@ -113,6 +113,18 @@ Cinematic intro, refreshed after Phases 3–16: the 31-second film now uses the 
 Cinematic intro, London edition: the film is now 34 seconds long and shows no players: no walk-out, goal, celebration or trophy lift. It opens on London at dusk, with the river, a generic skyline (a clock tower, a dome, a glass spire) and a twin-towered bridge. It moves to a terraced street in the rain, with lit windows, street lamps, a red double-decker bus and a black cab. Then it rises over the rooftops past a train on a railway viaduct, towards the floodlights glowing in your club's colours. Next it flies in over the roof into the stadium, sweeps slowly along the singing stands (flags in your colours, flares and smoke) with the optional personal photo, and ends on the title. The cards read "This city", "These streets", "This club", "Home", and "Your club. Your story.". The soundtrack is new and original: a slow folk-anthem in G major at 72 bpm. Piano arpeggios play alone first; strings, a simple melody and a heartbeat drum come in; then a choir pad, a singing crowd and stomp-claps; and a held chord sits under the title. It is written for the game and is not an existing song. Every cut falls on a bar line.
 
 Cinematic intro, North London night: one dark, warm, film-like grade runs through the whole film, with a vignette and fine grain (the grain is off on phones). The stadium is no longer bright. It is a misty night ground with floodlight beams cutting through the haze, a dark wet pitch and the crowd in shadow. There are hints of football and of a North London club, without any names or crests:
+
+Modern look (Phase 1 of the modern UI): Game > Options > Look now switches between Classic, the CM 01/02 teletext style that stays the default, and Modern. Modern is an original dark slate interface inspired by today's management games, with no third-party assets. It has:
+- your club's colour as the accent, lifted when the colour is too dark to read and swapped for the trim when it is near white;
+- the Inter typeface;
+- a left menu with simple line icons and grouped sections;
+- a slim top bar with the club chip, the date and a big pill Continue button;
+- rounded cards with soft shadows;
+- quiet tables with hover rows;
+- pill buttons and tabs with an accent underline;
+- an inbox with unread dots;
+- blurred-backdrop pop-ups.
+The choice is kept on the device. Phase 2 will rework the main screens: inbox, squad, player profile and tactics.
 - red-and-white scarves tied to the lamp posts and flags in the windows;
 - red front doors, and kids kicking a ball under a street lamp until it rolls into the gutter;
 - a red train crossing a railway viaduct;
