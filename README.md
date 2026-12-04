@@ -132,6 +132,17 @@ Modern look, Phase 3 (Modern only):
 - The first-week tips get an accent edge.
 - Sliders, checkboxes and radio buttons use the club colour.
 The modern look now covers the whole game outside the match screen, and Classic is still one tap away.
+
+Modern look, Phase 4 (match screen, Modern only):
+- The scoreboard is a rounded broadcast card that fades into each side's kit colour. It shows big white Inter numbers and a clock pill in the accent colour.
+- The momentum strip sits under it.
+- The live ticker is a dark card with an accent edge.
+- The controls, touchline shouts and replays sit in toolbar cards with pill buttons.
+- The commentary log has bold minute markers, a highlighted row for goals (marked ⚽) and ⇄ for substitutions.
+- The match stats bars use each side's kit colour.
+- The 2D pitch and the log form one rounded panel.
+
+The 2D pitch also now holds its own broadcast ticker. In both looks, the ticker used to stretch across the page instead of sitting along the bottom of the pitch.
 - your club's colour as the accent, lifted when the colour is too dark to read and swapped for the trim when it is near white;
 - the Inter typeface;
 - a left menu with simple line icons and grouped sections;

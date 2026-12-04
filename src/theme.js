@@ -156,3 +156,16 @@ ACT.navg = function (g) {
 // league tables: position as a small pill, coloured by zone
 const _thTbl = tableHtml;
 tableHtml = function () { const s = _thTbl.apply(this, arguments); if (!thOn()) return s; return s.replace(/(<tr class="(?:me)?"><td class="n ?([^"]*)">)(\d+)(<\/td>)/g, (m, open, z, n, close) => `${open}<span class="tpos">${n}</span>${close}`); };
+
+// ================= Phase 4: the match screen (Modern only) =================
+// kit colours as CSS variables so the scoreboard, stat bars and momentum use each side's colour
+const _rmTh = renderMatch;
+renderMatch = function () {
+  const r = _rmTh.apply(this, arguments);
+  try {
+    if (!thOn()) return r; const LM = UI.match; if (!LM || !LM.M) return r; const el = app().querySelector('.start'); if (!el) return r;
+    const kits = LM.vis ? LM.vis.kits : kitFor(LM.M); const col = (k) => (typeof uiCol === 'function' ? uiCol(k.body) : k.body) || '#888';
+    el.classList.add('mstage'); el.style.setProperty('--k0', col(kits[0])); el.style.setProperty('--k1', col(kits[1]));
+  } catch (e) { }
+  return r;
+};

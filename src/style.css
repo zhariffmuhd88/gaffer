@@ -838,3 +838,48 @@ html.th-modern .stars { color: var(--yel); }
   html.th-modern .main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
   html.th-modern .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---- Modern, Phase 4: match screen ---- */
+html.th-modern .start.mstage { max-width: 1240px; }
+html.th-modern .mstage > .band { background: transparent; color: var(--text); border: 0; padding: 0 0 10px; font-size: 15px; font-weight: 700; }
+html.th-modern .mstage > .band small { font-size: 12px; }
+html.th-modern .score { background: linear-gradient(90deg, color-mix(in srgb, var(--k0, #444) 32%, #151920) 0%, #151920 38%, #151920 62%, color-mix(in srgb, var(--k1, #444) 32%, #151920) 100%); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 12px; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+html.th-modern .score .tm { font-size: 21px; font-weight: 800; letter-spacing: -.3px; }
+html.th-modern .score .tm .badge { width: 22px; height: 28px; border-radius: 4px; }
+html.th-modern .score .sc { font-family: var(--f-body); font-weight: 800; font-size: 50px; letter-spacing: -1px; color: #fff; font-variant-numeric: tabular-nums; }
+html.th-modern .score .mn { display: inline-block; margin-top: 6px; font-family: var(--f-body); font-weight: 800; font-size: 13px; letter-spacing: .5px; color: var(--acc-tx); background: var(--acc2); padding: 2px 10px; border-radius: 999px; }
+html.th-modern .score > div:nth-child(2) { text-align: center; }
+html.th-modern .score .sub { font-size: 12px; margin-top: 6px; }
+html.th-modern .mom { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; background: #12151c; width: calc(100% - 28px); margin: 0 auto; }
+html.th-modern .ticker { background: #1b202a; color: var(--text); border: 1px solid var(--line); border-left: 4px solid var(--acc2); border-radius: 10px; margin-top: 10px; font-size: 14.5px; padding: 10px 14px; }
+html.th-modern .ticker .mono { color: var(--acc2); font-weight: 800; margin-right: 6px; }
+html.th-modern .ctrl { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; gap: 8px; }
+html.th-modern .ctrl .go { padding: 9px 20px; }
+html.th-modern .shouts, html.th-modern .rps { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+html.th-modern .shouts .btn, html.th-modern .rps .btn { border-radius: 999px; }
+html.th-modern .shouts > .dim, html.th-modern .rps > .dim { font-size: 10.5px !important; font-weight: 800; letter-spacing: 1px; margin-right: 4px; }
+html.th-modern .alert { background: rgba(255,91,102,.14); color: #ff9aa1; border: 1px solid rgba(255,91,102,.4); border-radius: 8px; }
+html.th-modern .mgrid { gap: 16px; margin-top: 14px; }
+html.th-modern #p2dwrap { border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: 0; }
+html.th-modern .log { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; }
+html.th-modern #p2dwrap + .log { border-radius: 0 0 12px 12px; }
+html.th-modern .log div { padding: 7px 12px; border-bottom: 1px solid #20262f; grid-template-columns: 42px 1fr; align-items: baseline; }
+html.th-modern .log .m { font-family: var(--f-body); font-weight: 800; font-size: 12px; color: var(--dim); text-align: left; }
+html.th-modern .log .goal { background: rgba(var(--acc-rgb), .12); color: #fff; box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .log .goal span:last-child::before { content: "⚽ "; }
+html.th-modern .log .ht, html.th-modern .log .ft, html.th-modern .log .ko { background: #1d2330; color: var(--text); text-transform: uppercase; letter-spacing: .5px; font-size: 12px; }
+html.th-modern .log .sub span:last-child::before { content: "⇄ "; font-weight: 800; }
+html.th-modern .stat .lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .stat .v { font-weight: 800; }
+html.th-modern .sbar { height: 6px; border-radius: 999px; overflow: hidden; background: #252b36; border: 0; }
+html.th-modern .mstage .sbar i:nth-child(1) { background: var(--k0, var(--cyan)) !important; }
+html.th-modern .mstage .sbar i:nth-child(2) { background: var(--k1, var(--amb)) !important; }
+html.th-modern .mdcard { border-radius: 12px; }
+html.th-modern .lusvg { border-radius: 10px; }
+@media (max-width: 760px) {
+  html.th-modern .score { padding: 12px 12px 10px; }
+  html.th-modern .score .tm { font-size: 15px; gap: 6px; }
+  html.th-modern .score .sc { font-size: 38px; }
+  html.th-modern .ctrl, html.th-modern .shouts, html.th-modern .rps { padding: 8px; }
+}
+#p2dwrap { position: relative; }  /* keeps the broadcast ticker on the pitch in 2D (it spread across the page before) */
