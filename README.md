@@ -115,6 +115,13 @@ Cinematic intro, London edition: the film is now 34 seconds long and shows no pl
 Cinematic intro, North London night: one dark, warm, film-like grade runs through the whole film, with a vignette and fine grain (the grain is off on phones). The stadium is no longer bright. It is a misty night ground with floodlight beams cutting through the haze, a dark wet pitch and the crowd in shadow. There are hints of football and of a North London club, without any names or crests:
 
 Modern look (Phase 1 of the modern UI): Game > Options > Look now switches between Classic, the CM 01/02 teletext style that stays the default, and Modern. Modern is an original dark slate interface inspired by today's management games, with no third-party assets. It has:
+
+Modern look, Phase 2 (main screens, Modern only):
+- Inbox: each message has a round icon by kind (important, transfers, staff, media), and the open message has an accent bar.
+- Squad: five summary cards (starting XI average, squad size and age, availability, morale, wage bill), colour-coded rating pills and position chips (keeper, defence, midfield, attack).
+- Player profile: a hero card in the player's club colours, with a rating ring, position chips, stars, club, age, nation and number. Below it are tiles for value (and asking price), contract, condition and morale, plus injury or suspension when relevant. Attributes are grouped into Technical, Mental and Physical (Goalkeeping for keepers), with colour-scaled values and a six-axis radar. A sticky row of tabs jumps to each section: Overview, Attributes, This season, Development and so on. Every action and section from the classic profile is still there.
+- Tactics: a modern pitch with round shirts, name labels and an accent ring on the selected slot.
+Phase 3 will cover transfers, club, competitions, pop-ups and a phone menu.
 - your club's colour as the accent, lifted when the colour is too dark to read and swapped for the trim when it is near white;
 - the Inter typeface;
 - a left menu with simple line icons and grouped sections;

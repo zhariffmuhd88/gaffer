@@ -64,3 +64,72 @@ scrGame = function () {
 };
 ACT.theme = (v) => { themeSet(v === 'modern' ? 'modern' : 'classic'); render(); };
 try { themeApply(themeGet()); } catch (e) { }
+
+// ================= Phase 2: Inbox, Squad, player profile, Tactics (Modern only) =================
+const thOn = () => themeGet() === 'modern';
+// --- inbox: a round icon for each message by kind
+const MSG_ICO = { imp: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z', tr: 'M4 8h14l-3-3M20 16H6l3 3', staff: 'M8 4h8v3H8zM6 6h12v15H6zM9 11h6M9 15h6', media: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4' };
+function msgIco(cat) { return `<span class="mav m-${cat}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MSG_ICO[cat] || MSG_ICO.imp}"/></svg></span>`; }
+const _scrInboxTh = scrInbox;
+scrInbox = function () {
+  const s = _scrInboxTh.apply(this, arguments); if (!thOn()) return s;
+  return s.replace(/(<div class="mitem[^"]*" data-a="msg" data-v="(\d+)">)/g, (m, open, id) => { const n = G.news.find(x => String(x.id) === id); return open + msgIco(n && typeof msgCat === 'function' ? msgCat(n) : 'imp'); });
+};
+// --- squad: summary cards, rating pills, position chips
+const POS_G_OF = {}; for (const k in POS_LABEL) POS_G_OF[POS_LABEL[k]] = POS_GROUP[k];
+function ovrTier(v) { return v >= 85 ? 'e' : v >= 78 ? 'a' : v >= 70 ? 'b' : v >= 62 ? 'c' : 'd'; }
+function posChip(lbl) { return `<span class="pchip g-${(POS_G_OF[lbl] || 'M').toLowerCase()}">${lbl}</span>`; }
+const _ptTh = playerTable;
+playerTable = function (list, opts) {
+  const s = _ptTh.apply(this, arguments); if (!thOn()) return s;
+  return s.replace(/<td class="mono">(GK|D C|D L|D R|DM|M C|AM C|AM L|AM R|F C)<\/td>/g, (m, l) => `<td>${posChip(l)}</td>`)
+    .replace(/<td class="n"><b>(\d+)<\/b><\/td>/g, (m, v) => `<td class="n"><span class="ovr t-${ovrTier(+v)}">${v}</span></td>`);
+};
+function squadCards() {
+  const sq = squad(G.user).filter(p => !p.loan || p.c === G.user); const xi = (T(G.user).tac.xi || []).map(P).filter(Boolean);
+  const avg = (a, f) => a.length ? a.reduce((x, p) => x + f(p), 0) / a.length : 0;
+  const card = (l, v, sub, cls) => `<div class="sqc"><label>${l}</label><b class="${cls || ''}">${v}</b><span>${sub}</span></div>`;
+  const inj = sq.filter(p => p.inj > 0).length, sus = sq.filter(p => p.sus > 0).length, unh = sq.filter(p => (typeof hap === 'function' ? hap(p) : 65) < 35).length;
+  return `<div class="sqcards">${card('Starting XI', Math.round(avg(xi, p => p.ca)), 'average rating')}${card('Squad', sq.length, `average age ${avg(sq, p => p.age).toFixed(1)}`)}${card('Available', sq.length - inj - sus, `${inj} injured · ${sus} suspended`, inj + sus ? 'amb' : 'grn')}${card('Morale', Math.round(avg(sq, p => p.mor)), unh ? `${unh} unhappy` : 'no one unhappy', unh ? 'amb' : '')}${card('Wage bill', wageStr(wageBill(G.user)), 'per week')}</div>`;
+}
+const _scrSquadTh = scrSquad;
+scrSquad = function () { const s = _scrSquadTh.apply(this, arguments); if (!thOn()) return s; try { const i = s.indexOf('</small></div>'); if (i > 0) return s.slice(0, i + 14) + squadCards() + s.slice(i + 14); } catch (e) { } return s; };
+// --- player profile: a hero card, key facts as tiles, attributes in three groups with a radar, section tabs
+const ATT_GROUPS = { out: [['Technical', ['Crs', 'Dri', 'Fin', 'Hea', 'Lon', 'Mar', 'Pas', 'Tck']], ['Mental', ['Cre', 'Det', 'Fla', 'Pos', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]], gk: [['Goalkeeping', ['Han', 'Ref', 'Aer', 'OvO', 'Kic', 'Pas']], ['Mental', ['Pos', 'Det', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]] };
+const RADAR = { out: [['Defending', ['Tck', 'Mar', 'Pos']], ['Attacking', ['Fin', 'Lon', 'Hea']], ['Technique', ['Pas', 'Dri', 'Crs']], ['Creativity', ['Cre', 'Fla']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea']]], gk: [['Shot stopping', ['Ref', 'OvO']], ['Handling', ['Han']], ['Aerial', ['Aer']], ['Distribution', ['Kic', 'Pas']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea', 'Pos']]] };
+function aTier(v) { return v >= 16 ? 5 : v >= 13 ? 4 : v >= 10 ? 3 : v >= 7 ? 2 : 1; }
+function radarSvg(a, axes) {
+  const R = 70, cx = 100, cy = 92, n = axes.length; const pt = (i, r) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r]; };
+  const vals = axes.map(([, ks]) => ks.reduce((s, k) => s + (a[k] || 0), 0) / ks.length);
+  const ring = (f) => axes.map((_, i) => pt(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="radar" viewBox="-34 0 268 186" role="img" aria-label="Attribute radar">${[.25, .5, .75, 1].map(f => `<polygon points="${ring(f)}" class="rg"/>`).join('')}${axes.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rg"/>`; }).join('')}
+  <polygon points="${vals.map((v, i) => pt(i, R * v / 20).map(q => q.toFixed(1)).join(',')).join(' ')}" class="rv"/>${axes.map(([l], i) => { const [x, y] = pt(i, R + 14); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle'}">${l} ${vals[i].toFixed(0)}</text>`; }).join('')}</svg>`;
+}
+function ringSvg(v) { const r = 30, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, (v - 40) / 55)); return `<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" class="rb"/><circle cx="36" cy="36" r="${r}" class="rf" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`; }
+function playerHero(p) {
+  const a = attrs(p), own = p.c === G.user, club = T(p.c), gk = p.pos === 'GK'; const t = club || {};
+  const fams = Object.entries(FAM[p.pos]).filter(([r, v]) => v >= .85).map(([r]) => ROLE_LABEL[r]).filter(x => x !== POS_LABEL[p.pos]);
+  const tile = (l, v, sub, bar, cls) => `<div class="ptile"><label>${l}</label><b class="${cls || ''}">${v}</b>${bar != null ? `<div class="bar"><i style="width:${Math.max(0, Math.min(100, bar))}%"></i></div>` : ''}${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const groups = ATT_GROUPS[gk ? 'gk' : 'out'];
+  return `<div class="phero" style="--pc1:${esc(t.c1 || '#444')};--pc2:${esc(t.c2 || '#888')}">
+    <div class="pring">${ringSvg(p.ca)}<div><b>${p.ca}</b><span>OVR</span></div></div>
+    <div class="pinfo"><div class="pname">${esc(p.n)}</div><div class="prow">${posChip(POS_LABEL[p.pos])}${fams.slice(0, 3).map(posChip).join('')}<span class="stars">${stars(p.ca)}</span></div>
+      <div class="pmeta">${club ? tLink(p.c, true) : esc(p.c === 'FA' ? 'Free agent' : p.gone || p.c)} · ${p.age} years · ${esc(p.nat)}${p.no ? ` · No. ${p.no}` : ''}</div></div>
+  </div>
+  <div class="ptiles">${tile('Value', money(calcValue(p)), !own && divOf(p.c) ? `asking around ${money(askingPrice(p))}` : '')}${tile('Contract', wageStr(p.wage), `until ${p.con}`)}${tile('Condition', Math.round(p.cond) + '%', '', p.cond, condCls(p.cond))}${tile('Morale', Math.round(p.mor), '', p.mor)}${p.inj > 0 ? tile('Injury', `${Math.ceil(p.inj / 7)} wk`, esc(p.injT), null, 'red') : ''}${p.sus > 0 ? tile('Suspended', p.sus, 'match(es)', null, 'mag') : ''}</div>
+  <h2 class="sect">Attributes</h2>
+  <div class="pattr"><div class="pacols">${groups.map(([g, ks]) => `<div class="pagrp"><h4>${g}</h4>${ks.filter(k => a[k] != null).map(k => `<div class="parow"><span>${ATTR_NAMES[k]}</span><b class="av v${aTier(a[k])}">${a[k]}</b></div>`).join('')}</div>`).join('')}</div>${radarSvg(a, RADAR[gk ? 'gk' : 'out'])}</div>`;
+}
+const _pmTh = playerModal;
+playerModal = function (pid) {
+  _pmTh.apply(this, arguments); if (!thOn() || !UI.modal) return;
+  try {
+    const p = P(pid); if (!p) return; let s = UI.modal;
+    const a0 = s.indexOf('<div class="row" style="gap:18px;align-items:flex-start">'), a1 = s.indexOf('<h2 class="sect">This season</h2>');
+    if (a0 > 0 && a1 > a0) s = s.slice(0, a0) + playerHero(p) + s.slice(a1);
+    let i = 0; const heads = []; s = s.replace(/<h2 class="sect"([^>]*)>([^<]+)</g, (m, at, txt) => { heads.push(txt.trim()); return `<h2 class="sect" id="pj${i++}"${at}>${txt}<`; });
+    if (heads.length > 2) s = s.replace('<div class="mc">', `<div class="mc"><div class="pjump" id="pjtop"><button data-a="pjump" data-v="top">Overview</button>${heads.map((h, k) => `<button data-a="pjump" data-v="${k}">${h}</button>`).join('')}</div>`);
+    UI.modal = s; render();
+  } catch (e) { console.error(e); }
+};
+ACT.pjump = (v) => { const el = document.getElementById(v === 'top' ? 'pjtop' : 'pj' + v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
