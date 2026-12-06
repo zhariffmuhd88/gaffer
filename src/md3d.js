@@ -372,9 +372,9 @@ function buildBowl(T3, scene, o) {
   strip(conc, (t) => [ring(39, .05)(t), ring(62, .05)(t)], 1);
   // the roof: light and translucent, higher over the sides, lower at the ends
   const rh = (t) => 37 + 6 * Math.abs(Math.sin(t));
-  const roof = new T3.MeshLambertMaterial({ color: '#f3f5f8', transparent: true, opacity: .62, side: T3.DoubleSide, emissive: night ? '#2a2c30' : '#000000' });
+  const roof = new T3.MeshLambertMaterial({ color: '#f3f5f8', transparent: true, opacity: .62, side: T3.DoubleSide, emissive: night ? '#2a2c30' : '#000000' }); roof.userData.roof = true;
   strip(roof, (t) => { const [x1, z1] = bowlPt(a0 + 12, b0 + 12, t), [x2, z2] = bowlPt(a0 + 40, b0 + 40, t); return [[x1, rh(t), z1], [x2, rh(t) - 2.5, z2]]; }, 1);
-  const trussM = new T3.MeshLambertMaterial({ color: '#cfd6df' }); const lampM = new T3.MeshBasicMaterial({ color: night ? '#fffbe0' : '#e8ecf2' });
+  const trussM = new T3.MeshLambertMaterial({ color: '#cfd6df' }); trussM.userData.roof = true; const lampM = new T3.MeshBasicMaterial({ color: night ? '#fffbe0' : '#e8ecf2' });
   for (let i = 0; i < 48; i++) {
     const t = i / 48 * Math.PI * 2; const [x1, z1] = bowlPt(a0 + 12, b0 + 12, t), [x2, z2] = bowlPt(a0 + 40, b0 + 40, t); const y = rh(t) - .6;
     const len = Math.hypot(x2 - x1, z2 - z1); const tr = new T3.Mesh(new T3.BoxGeometry(len, .5, .3), trussM); tr.position.set((x1 + x2) / 2, y - 1.2, (z1 + z2) / 2); tr.rotation.y = -Math.atan2(z2 - z1, x2 - x1); tr.rotation.z = .05; scene.add(tr);

@@ -1,9 +1,9 @@
-<!doctype html><html><head><meta charset="utf-8"></head><body><title>Gaffer 26/27</title>
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Gaffer 26/27</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Retro football management game with real Premier League 2026/27 squads.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=VT323&display=swap">
 <style>
 /* Layout: sticky top bar + left nav rail + dense data panel, teletext broadcast palette (single committed dark look) */
 :root {
@@ -617,6 +617,279 @@ img.bcB { border: none; border-radius: 0; }
 .intro .cine-grade.lo i { display: none; }
 @keyframes cGrain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(1%, 3%); } }
 @media (prefers-reduced-motion: reduce) { .intro .cine-grade i { animation: none; } }
+
+/* ================= Modern theme (Game > Options > Look) =================
+   Dark slate, the club's colour as the accent (--acc / --acc2 set by theme.js), Inter type, rounded cards, a left menu
+   with icons, a slim top bar and a big pill Continue button. Classic stays untouched when html lacks .th-modern. */
+html.th-modern {
+  --ink: #0e1117; --panel: #161a22; --panel2: #1c212b; --row: #1a1f28; --rowalt: #171b23; --line: #272e3a;
+  --band: #1d2330; --band2: #12151c; --text: #e7eaf0; --dim: #8b94a6;
+  --yel: #f2c94c; --cyan: #5cbcff; --grn: #47cf86; --red: #ff5b66; --mag: #c98cff; --amb: #ffa94a;
+  --bandtx: #e7eaf0; --acctx: #0e1116;
+  --acc: #d0101b; --acc2: #ef4b55; --acc-rgb: 239,75,85; --acc-tx: #ffffff; --acc-d: #72090f;
+  --f-disp: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --f-mono: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 10px;
+}
+html.th-modern body { font-size: 13.5px; line-height: 1.45; letter-spacing: .05px; -webkit-font-smoothing: antialiased; }
+html.th-modern body::before { background: var(--band2); }
+html.th-modern :focus-visible { outline-color: var(--acc2); }
+html.th-modern .mono, html.th-modern .num { font-variant-numeric: tabular-nums; }
+html.th-modern ::-webkit-scrollbar { width: 10px; height: 10px; }
+html.th-modern ::-webkit-scrollbar-thumb { background: #2b3240; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+html.th-modern ::-webkit-scrollbar-track { background: transparent; }
+
+/* top bar */
+html.th-modern .top { background: linear-gradient(90deg, var(--acc-d) 0%, #141821 34%, #141821 100%); border-bottom: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0,0,0,.35); padding-block: 8px; gap: 14px; }
+html.th-modern .logo { font-weight: 800; font-size: 17px; letter-spacing: 1.5px; color: #fff; }
+html.th-modern .logo span { color: var(--dim); font-weight: 600; margin-left: 4px; }
+html.th-modern .club-chip { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 999px; padding: 3px 12px 3px 4px; }
+html.th-modern .club-chip b { font-size: 14px; font-weight: 700; }
+html.th-modern .badge { border-radius: 3px; }
+html.th-modern .top .date { font-weight: 700; font-size: 14px; color: var(--text); }
+html.th-modern .top .next { font-size: 12.5px; }
+html.th-modern .go { background: var(--acc2); color: var(--acc-tx); border-radius: 8px; font-weight: 800; font-size: 14px; letter-spacing: 1px; padding: 10px 22px; box-shadow: 0 6px 18px rgba(var(--acc-rgb), .35); text-transform: uppercase; }
+html.th-modern .go:active { transform: translateY(1px); box-shadow: 0 3px 10px rgba(var(--acc-rgb), .3); }
+html.th-modern .holbtn { border-radius: 8px; border-width: 1px; font-family: var(--f-body); font-weight: 700; font-size: 13px; letter-spacing: .5px; color: var(--text); border-color: #384050; padding: 8px 14px; }
+
+/* left menu */
+html.th-modern .frame { grid-template-columns: 224px minmax(0, 1fr); }
+html.th-modern .nav { background: #12151c; border-right: 1px solid var(--line); padding: 12px 10px; }
+html.th-modern .nav button { border-left: 0; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: #aab2c2; gap: 10px; justify-content: flex-start; align-items: center; }
+html.th-modern .nav button .cnt { margin-left: auto; }
+html.th-modern .nav button:hover { background: #1b202a; color: var(--text); }
+html.th-modern .nav button.on { background: rgba(var(--acc-rgb), .16); color: #fff; box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .nav button.on .nico { stroke: var(--acc2); }
+html.th-modern .nav .cnt { background: var(--acc2); color: var(--acc-tx); border-radius: 999px; font-weight: 700; font-size: 10.5px; padding: 1px 7px; }
+html.th-modern .nico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+html.th-modern .gnav .ngh { font-family: var(--f-body); font-size: 10.5px !important; font-weight: 700; letter-spacing: 1.1px !important; padding: 12px 10px 4px !important; box-shadow: none !important; background: none !important; }
+html.th-modern .gnav .ngrp { margin-bottom: 2px; }
+html.th-modern .main { padding-block: 18px 48px; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 760px) {
+  html.th-modern .frame { grid-template-columns: minmax(0, 1fr); }
+  html.th-modern .nav { padding: 0; top: calc(env(safe-area-inset-top, 0px) + 52px); background: rgba(18,21,28,.98); }
+  html.th-modern .nav button { border-radius: 0; padding: 10px 12px; }
+  html.th-modern .nav button.on { box-shadow: inset 0 -2px 0 var(--acc2); background: transparent; }
+  html.th-modern .gnav .ngt { font-family: var(--f-body); font-weight: 700; font-size: 10.5px !important; }
+  html.th-modern .gnav .ngt.on { color: #fff !important; border-bottom-color: var(--acc2) !important; }
+  html.th-modern .main { padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+  html.th-modern .go { padding: 9px 14px; font-size: 13px; }
+  html.th-modern .top { gap: 8px; }
+  html.th-modern .logo { font-size: 15px; letter-spacing: 1px; }
+}
+
+/* headings */
+html.th-modern .band { background: transparent; color: var(--text); font-weight: 800; font-size: 22px; letter-spacing: -.2px; padding: 2px 0 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+html.th-modern .band small { font-weight: 500; font-size: 13px; color: var(--dim); opacity: 1; }
+html.th-modern .band.yel { background: var(--acc2); color: var(--acc-tx); border-radius: var(--r) var(--r) 0 0; padding: 10px 14px; border: 0; font-size: 17px; }
+html.th-modern .band.yel small { color: var(--acc-tx); }
+html.th-modern .modal .band { padding: 12px 16px; font-size: 17px; background: var(--panel2); border-radius: var(--r) var(--r) 0 0; }
+html.th-modern h2.sect { font-weight: 700; font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 1.1px; margin: 22px 0 8px; }
+html.th-modern .h3, html.th-modern h3 { font-weight: 700; }
+
+/* cards and grids */
+html.th-modern .box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+html.th-modern .pad { padding: 14px 16px; }
+html.th-modern .grid2 { gap: 16px; } html.th-modern .grid3 { gap: 14px; }
+html.th-modern .big { font-weight: 800; letter-spacing: -.5px; }
+html.th-modern label.lb { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; }
+
+/* tables */
+html.th-modern .tw { border-radius: var(--r); border-color: var(--line); background: var(--panel); box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+html.th-modern table.t { font-size: 13px; }
+html.th-modern .t th { background: #1a1f28; color: var(--dim); font-weight: 700; font-size: 10.5px; letter-spacing: .9px; padding: 9px 9px; border-bottom: 1px solid var(--line); }
+html.th-modern .t th.s:hover { color: var(--text); }
+html.th-modern .t td { padding: 7px 9px; border-top: 1px solid #20262f; }
+html.th-modern .t tr:nth-child(even) td { background: rgba(255,255,255,.012); }
+html.th-modern .t tr.click:hover td { background: rgba(var(--acc-rgb), .09); }
+html.th-modern .t tr.me td { background: rgba(var(--acc-rgb), .15) !important; color: #fff; }
+html.th-modern .tag { border-radius: 4px; padding: 0 6px; font-size: 10.5px; line-height: 17px; }
+html.th-modern .form span { border-radius: 3px; width: 18px; line-height: 17px; font-weight: 700; }
+html.th-modern .form .D { background: #9aa3b5; }
+html.th-modern .bar { border: 0; border-radius: 999px; background: #252b36; height: 7px; overflow: hidden; }
+html.th-modern .bar i { border-radius: 999px; background: var(--acc2); }
+
+/* controls */
+html.th-modern .btn { background: #212734; border: 1px solid #2f3746; border-radius: 7px; padding: 6px 13px; font-weight: 600; }
+html.th-modern .btn:hover { border-color: #46506a; color: #fff; background: #272e3d; }
+html.th-modern .btn.pri { background: var(--acc2); color: var(--acc-tx); border-color: transparent; }
+html.th-modern .btn.pri:hover { filter: brightness(1.08); color: var(--acc-tx); }
+html.th-modern .btn.warn { background: transparent; border-color: rgba(255,91,102,.55); color: var(--red); }
+html.th-modern .btn.on { background: var(--acc2); color: var(--acc-tx); border-color: transparent; }
+html.th-modern .seg { border-radius: 8px; overflow: hidden; border-color: #2f3746; background: #1b2029; }
+html.th-modern .seg button { background: transparent; border-right-color: #2f3746; padding: 6px 12px; }
+html.th-modern .seg button.on { background: var(--acc2); color: var(--acc-tx); }
+html.th-modern input.f, html.th-modern select.f { background: #10131a; border: 1px solid #2f3746; border-radius: 7px; padding: 7px 10px; }
+html.th-modern input.f:focus, html.th-modern select.f:focus { border-color: var(--acc2); box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .18); }
+html.th-modern .tabs { border-bottom: 1px solid var(--line); gap: 4px; }
+html.th-modern .tabs button { padding: 9px 14px; font-weight: 600; border-radius: 0; }
+html.th-modern .tabs button:hover { color: var(--text); }
+html.th-modern .tabs button.on { background: transparent; color: #fff; box-shadow: inset 0 -2px 0 var(--acc2); }
+
+/* inbox */
+html.th-modern .inbox { gap: 16px; }
+html.th-modern .mitem { padding: 10px 14px; border-bottom-color: #20262f; }
+html.th-modern .mitem.on { background: rgba(var(--acc-rgb), .12); box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .mitem.unread b { color: #fff; }
+html.th-modern .mitem.unread b::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--acc2); margin-right: 7px; vertical-align: 1px; }
+html.th-modern .mbody { font-size: 14px; line-height: 1.6; }
+
+/* modals */
+html.th-modern .ov { background: rgba(6,8,12,.72); backdrop-filter: blur(4px); }
+html.th-modern .modal { border: 1px solid #2c3442; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.55); overflow: hidden; }
+html.th-modern .modal .mc { padding: 16px 18px; }
+
+/* ---- Modern, Phase 2: inbox, squad, player profile, tactics ---- */
+html.th-modern .mitem { grid-template-columns: auto minmax(0,1fr) auto; column-gap: 10px; align-items: center; }
+html.th-modern .mitem .mav { grid-row: 1 / span 2; }
+html.th-modern .mitem .x { grid-column: 2 / -1; }
+html.th-modern .mav { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #232a36; flex: none; }
+html.th-modern .mav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html.th-modern .mav.m-imp { color: var(--yel); background: rgba(242,201,76,.12); }
+html.th-modern .mav.m-tr { color: var(--grn); background: rgba(71,207,134,.12); }
+html.th-modern .mav.m-staff { color: var(--cyan); background: rgba(92,188,255,.12); }
+html.th-modern .mav.m-media { color: var(--mag); background: rgba(201,140,255,.12); }
+html.th-modern .mbody { border-top: 3px solid var(--acc2); }
+html.th-modern .mbody h3 { font-size: 20px; font-weight: 800; letter-spacing: -.2px; margin: 2px 0 4px; color: #fff; font-family: var(--f-body); }
+
+html.th-modern .sqcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+html.th-modern .sqc { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+html.th-modern .sqc label { font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .sqc b { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+html.th-modern .sqc span { font-size: 12px; color: var(--dim); }
+html.th-modern .pchip { display: inline-block; min-width: 34px; text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: .4px; padding: 2px 6px; border-radius: 5px; margin-right: 3px; }
+html.th-modern .pchip.g-g { background: rgba(255,169,74,.16); color: #ffbf73; }
+html.th-modern .pchip.g-d { background: rgba(92,188,255,.15); color: #86ceff; }
+html.th-modern .pchip.g-m { background: rgba(71,207,134,.15); color: #6fe0a3; }
+html.th-modern .pchip.g-a { background: rgba(255,91,102,.15); color: #ff8a92; }
+html.th-modern .ovr { display: inline-block; min-width: 30px; text-align: center; font-weight: 800; font-size: 12.5px; padding: 2px 6px; border-radius: 6px; color: #0e1116; }
+html.th-modern .ovr.t-e { background: #47cf86; } html.th-modern .ovr.t-a { background: #9ad65a; } html.th-modern .ovr.t-b { background: #e7d04e; }
+html.th-modern .ovr.t-c { background: #f0a24a; } html.th-modern .ovr.t-d { background: #e9606a; color: #fff; }
+
+/* player profile */
+html.th-modern .phero { display: flex; gap: 18px; align-items: center; padding: 16px; border-radius: var(--r); background: linear-gradient(120deg, color-mix(in srgb, var(--pc1) 55%, #12151c) 0%, #171b23 70%); border: 1px solid var(--line); position: relative; overflow: hidden; }
+html.th-modern .phero::after { content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--pc2) 30%, transparent) 0%, transparent 70%); }
+html.th-modern .pring { position: relative; width: 84px; height: 84px; flex: none; }
+html.th-modern .pring svg { width: 100%; height: 100%; }
+html.th-modern .pring .rb { fill: rgba(0,0,0,.25); stroke: rgba(255,255,255,.1); stroke-width: 6; }
+html.th-modern .pring .rf { fill: none; stroke: var(--acc2); stroke-width: 6; stroke-linecap: round; }
+html.th-modern .pring > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+html.th-modern .pring b { font-size: 26px; font-weight: 800; line-height: 1; }
+html.th-modern .pring span { font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--dim); }
+html.th-modern .pinfo { min-width: 0; position: relative; z-index: 1; }
+html.th-modern .pname { font-size: 24px; font-weight: 800; letter-spacing: -.4px; color: #fff; line-height: 1.1; }
+html.th-modern .prow { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 6px 0 4px; }
+html.th-modern .prow .stars { color: var(--yel); margin-left: 6px; font-size: 13px; }
+html.th-modern .pmeta { color: #c9cfdb; font-size: 13px; }
+html.th-modern .ptiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+html.th-modern .ptile { background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+html.th-modern .ptile label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .ptile b { font-size: 17px; font-weight: 800; }
+html.th-modern .ptile span { font-size: 11.5px; color: var(--dim); }
+html.th-modern .pattr { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; align-items: start; }
+html.th-modern .pacols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+html.th-modern .pagrp h4 { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .parow { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px solid #20262f; font-size: 13px; }
+html.th-modern .av { min-width: 26px; text-align: center; border-radius: 5px; font-weight: 800; font-size: 12px; padding: 1px 4px; }
+html.th-modern .av.v5 { background: rgba(71,207,134,.22); color: #7fe7ad; } html.th-modern .av.v4 { background: rgba(154,214,90,.2); color: #bfe78f; }
+html.th-modern .av.v3 { background: rgba(231,208,78,.18); color: #f0dc7a; } html.th-modern .av.v2 { background: rgba(240,162,74,.18); color: #f6b874; } html.th-modern .av.v1 { background: rgba(233,96,106,.2); color: #f38d95; }
+html.th-modern .radar { width: 100%; max-width: 240px; justify-self: center; }
+html.th-modern .radar .rg { fill: none; stroke: #2b3240; stroke-width: 1; }
+html.th-modern .radar .rv { fill: rgba(var(--acc-rgb), .28); stroke: var(--acc2); stroke-width: 2; stroke-linejoin: round; }
+html.th-modern .radar text { fill: var(--dim); font-size: 8.5px; font-weight: 600; font-family: var(--f-body); }
+html.th-modern .pjump { position: sticky; top: 0; z-index: 3; display: flex; gap: 4px; overflow-x: auto; margin: -16px -18px 14px; padding: 8px 14px; background: rgba(22,26,34,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+html.th-modern .pjump::-webkit-scrollbar { display: none; }
+html.th-modern .pjump button { background: none; border: 0; color: var(--dim); font-weight: 600; font-size: 12.5px; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+html.th-modern .pjump button:hover { background: #222834; color: #fff; }
+html.th-modern .modal { overflow: clip; }
+html.th-modern .modal h2.sect { scroll-margin-top: 52px; }
+@media (max-width: 600px) { html.th-modern .pattr { grid-template-columns: minmax(0, 1fr); } html.th-modern .phero { padding: 12px; gap: 12px; } html.th-modern .pname { font-size: 19px; } html.th-modern .pring { width: 68px; height: 68px; } html.th-modern .pring b { font-size: 21px; } }
+
+/* tactics */
+html.th-modern .pitch { border: 0; border-radius: 12px; background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.05)), repeating-linear-gradient(0deg, #1f5a35 0 8%, #22633a 8% 16%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 10px 30px rgba(0,0,0,.35); overflow: hidden; }
+html.th-modern .pitch::before, html.th-modern .pitch::after, html.th-modern .pitch .half, html.th-modern .pitch .circ { border-color: rgba(255,255,255,.35); border-width: 1.5px; }
+html.th-modern .slot .sh { border-radius: 50%; width: 34px; height: 34px; border-width: 2px; box-shadow: 0 4px 10px rgba(0,0,0,.45); font-family: var(--f-body); font-weight: 800; }
+html.th-modern .slot .nm { margin-top: 3px; font-size: 11px; background: rgba(10,12,16,.72); border-radius: 4px; padding: 1px 4px; display: inline-block; max-width: 100%; text-shadow: none; }
+html.th-modern .slot .rl { font-family: var(--f-body); font-weight: 700; font-size: 9.5px; letter-spacing: .4px; }
+html.th-modern .slot.sel .sh { outline: 3px solid var(--acc2); outline-offset: 3px; }
+html.th-modern .slot.empty .sh { background: rgba(0,0,0,.35) !important; border-style: dashed; }
+html.th-modern .tact { gap: 18px; }
+html.th-modern .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; } html.th-modern .seg button { white-space: nowrap; flex: none; } @media (max-width: 600px) { html.th-modern .seg button { padding: 6px 9px; } }
+
+/* ---- Modern, Phase 3: phone menu, competitions, pop-ups, toasts ---- */
+html.th-modern .tpos { display: inline-block; min-width: 24px; text-align: center; font-weight: 800; font-size: 12px; padding: 2px 5px; border-radius: 6px; background: #232a36; color: var(--text); }
+html.th-modern .zone-ucl .tpos { background: rgba(92,188,255,.22); color: #9cd7ff; }
+html.th-modern .zone-uel .tpos { background: rgba(255,169,74,.22); color: #ffc685; }
+html.th-modern .zone-uecl .tpos { background: rgba(71,207,134,.22); color: #86e8b2; }
+html.th-modern .zone-rel .tpos { background: rgba(255,91,102,.22); color: #ff9aa1; }
+html.th-modern .zone-ucl, html.th-modern .zone-uel, html.th-modern .zone-uecl, html.th-modern .zone-rel { box-shadow: none; }
+html.th-modern .t td b { font-weight: 800; }
+html.th-modern .toast { background: #1f2531; color: var(--text); border: 1px solid #323a49; border-left: 4px solid var(--acc2); border-radius: 10px; box-shadow: 0 14px 36px rgba(0,0,0,.5); padding: 11px 16px; font-weight: 600; }
+html.th-modern .tipsbox { border-color: var(--line) !important; border-left: 4px solid var(--acc2) !important; }
+html.th-modern .modal .x, html.th-modern button.x { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.07); color: var(--text); display: inline-grid; place-items: center; font-size: 16px; line-height: 1; }
+html.th-modern .modal .x:hover, html.th-modern button.x:hover { background: rgba(255,255,255,.14); }
+html.th-modern input[type=range] { accent-color: var(--acc2); }
+html.th-modern input[type=checkbox], html.th-modern input[type=radio] { accent-color: var(--acc2); }
+html.th-modern dl.kv dt { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; font-weight: 600; }
+html.th-modern .stars { color: var(--yel); }
+@media (max-width: 760px) {
+  html.th-modern .gnav .nghs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; background: rgba(16,19,26,.97); backdrop-filter: blur(10px); border-top: 1px solid var(--line); border-bottom: 0; padding: 4px max(4px, env(safe-area-inset-left, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-right, 0px)); }
+  html.th-modern .gnav .ngt { flex-direction: column; gap: 3px; align-items: center !important; padding: 6px 2px 5px !important; border: 0 !important; border-radius: 8px; font-size: 9.5px !important; letter-spacing: .2px !important; text-transform: none !important; color: #8f98aa !important; }
+  html.th-modern .gnav .ngt .nico { width: 21px; height: 21px; }
+  html.th-modern .gnav .ngt.cur, html.th-modern .gnav .ngt.on { color: #fff !important; }
+  html.th-modern .gnav .ngt.cur .nico { stroke: var(--acc2); }
+  html.th-modern .gnav .ngt .cnt { position: absolute; transform: translate(12px, -4px); font-size: 9px; padding: 0 5px; }
+  html.th-modern .gnav .ngt { position: relative; }
+  html.th-modern .gnav .ngall .nico { display: none; }
+  html.th-modern .main { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  html.th-modern .toast { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- Modern, Phase 4: match screen ---- */
+html.th-modern .start.mstage { max-width: 1240px; }
+html.th-modern .mstage > .band { background: transparent; color: var(--text); border: 0; padding: 0 0 10px; font-size: 15px; font-weight: 700; }
+html.th-modern .mstage > .band small { font-size: 12px; }
+html.th-modern .score { background: linear-gradient(90deg, color-mix(in srgb, var(--k0, #444) 32%, #151920) 0%, #151920 38%, #151920 62%, color-mix(in srgb, var(--k1, #444) 32%, #151920) 100%); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 12px; box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+html.th-modern .score .tm { font-size: 21px; font-weight: 800; letter-spacing: -.3px; }
+html.th-modern .score .tm .badge { width: 22px; height: 28px; border-radius: 4px; }
+html.th-modern .score .sc { font-family: var(--f-body); font-weight: 800; font-size: 50px; letter-spacing: -1px; color: #fff; font-variant-numeric: tabular-nums; }
+html.th-modern .score .mn { display: inline-block; margin-top: 6px; font-family: var(--f-body); font-weight: 800; font-size: 13px; letter-spacing: .5px; color: var(--acc-tx); background: var(--acc2); padding: 2px 10px; border-radius: 999px; }
+html.th-modern .score > div:nth-child(2) { text-align: center; }
+html.th-modern .score .sub { font-size: 12px; margin-top: 6px; }
+html.th-modern .mom { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; background: #12151c; width: calc(100% - 28px); margin: 0 auto; }
+html.th-modern .ticker { background: #1b202a; color: var(--text); border: 1px solid var(--line); border-left: 4px solid var(--acc2); border-radius: 10px; margin-top: 10px; font-size: 14.5px; padding: 10px 14px; }
+html.th-modern .ticker .mono { color: var(--acc2); font-weight: 800; margin-right: 6px; }
+html.th-modern .ctrl { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; gap: 8px; }
+html.th-modern .ctrl .go { padding: 9px 20px; }
+html.th-modern .shouts, html.th-modern .rps { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+html.th-modern .shouts .btn, html.th-modern .rps .btn { border-radius: 999px; }
+html.th-modern .shouts > .dim, html.th-modern .rps > .dim { font-size: 10.5px !important; font-weight: 800; letter-spacing: 1px; margin-right: 4px; }
+html.th-modern .alert { background: rgba(255,91,102,.14); color: #ff9aa1; border: 1px solid rgba(255,91,102,.4); border-radius: 8px; }
+html.th-modern .mgrid { gap: 16px; margin-top: 14px; }
+html.th-modern #p2dwrap { border-radius: 12px 12px 0 0; overflow: hidden; border: 1px solid var(--line); border-bottom: 0; }
+html.th-modern .log { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; }
+html.th-modern #p2dwrap + .log { border-radius: 0 0 12px 12px; }
+html.th-modern .log div { padding: 7px 12px; border-bottom: 1px solid #20262f; grid-template-columns: 42px 1fr; align-items: baseline; }
+html.th-modern .log .m { font-family: var(--f-body); font-weight: 800; font-size: 12px; color: var(--dim); text-align: left; }
+html.th-modern .log .goal { background: rgba(var(--acc-rgb), .12); color: #fff; box-shadow: inset 3px 0 0 var(--acc2); }
+html.th-modern .log .goal span:last-child::before { content: "⚽ "; }
+html.th-modern .log .ht, html.th-modern .log .ft, html.th-modern .log .ko { background: #1d2330; color: var(--text); text-transform: uppercase; letter-spacing: .5px; font-size: 12px; }
+html.th-modern .log .sub span:last-child::before { content: "⇄ "; font-weight: 800; }
+html.th-modern .stat .lbl { font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--dim); }
+html.th-modern .stat .v { font-weight: 800; }
+html.th-modern .sbar { height: 6px; border-radius: 999px; overflow: hidden; background: #252b36; border: 0; }
+html.th-modern .mstage .sbar i:nth-child(1) { background: var(--k0, var(--cyan)) !important; }
+html.th-modern .mstage .sbar i:nth-child(2) { background: var(--k1, var(--amb)) !important; }
+html.th-modern .mdcard { border-radius: 12px; }
+html.th-modern .lusvg { border-radius: 10px; }
+@media (max-width: 760px) {
+  html.th-modern .score { padding: 12px 12px 10px; }
+  html.th-modern .score .tm { font-size: 15px; gap: 6px; }
+  html.th-modern .score .sc { font-size: 38px; }
+  html.th-modern .ctrl, html.th-modern .shouts, html.th-modern .rps { padding: 8px; }
+}
+#p2dwrap { position: relative; }  /* keeps the broadcast ticker on the pitch in 2D (it spread across the page before) */
 
 </style>
 <div id="app"><div style="padding:40px;font-family:monospace;color:#ffd23f">Loading GAFFER 26/27...</div></div>
@@ -23339,6 +23612,90 @@ const _sbTko = scrClubBoard;
 scrClubBoard = function () { const s = _sbTko(); try { const o = tkoOf(G.user); if (o) return `<div class="box pad" style="margin-top:10px;border-color:var(--yel)"><label class="lb">Owners</label><b>${esc(o.name)}</b> <span class="dim">· ${esc(o.who)} · since ${esc(dShort(o.d))} ${o.d.slice(0, 4)}</span><div class="dim" style="font-size:13px">Transfer budget four times bigger every season · wages +${Math.round((o.wb - 1) * 100)}% · commercial +${money(o.com)} a season. Target: ${esc(boardTarget().txt)}.</div></div>` + s; } catch (e) { } return s; };
 ACT.tkogo = (v) => { const m = tkoApply(v); UI.modal = null; toast(m); render(); };
 
+// protest.js: fan protests that block the team bus. Clubs in turmoil (Manchester United's ownership protests, or a
+// club rock bottom on a long losing run) can have masked protesters barricade the team bus at the training ground
+// on a league matchday. The manager tries to negotiate, the bus makes attempt after attempt, and if it never gets out
+// the club fails to show up and the match is awarded 3-0 to the opponents. Sometimes it gets away late and the
+// rattled side plays anyway. If it happens to your club you choose how to handle it. Loaded after takeover.js.
+
+function protRoll(s) { const h = hash(String(s) + '|' + G.date + '|' + G.year); return (((h ^ (h >>> 13)) * 2654435761 >>> 0) % 1000) / 1000; }
+function protRisk(tid) {
+  const t = T(tid); if (!t || t.lite || t.nat || t.tko) return 0; if (t.protY === G.year) return 0;   // once a season at most
+  let p = 0; const tr = typeof clubTrait === 'function' ? clubTrait(tid) : null;
+  if (tr && tr.own) p += .04;
+  try { const L = lgRow(tid); if (L && L.r.p >= 8) { const n = tableOf(divOf(tid)).length; const f = (L.r.form || []).slice(-5); if (L.pos >= n - 4) p *= 2; if (['PL', 'CH'].includes(L.d) && L.pos >= n - 2 && f.filter(x => x === 'L').length >= 4) p += .006; } } catch (e) { }
+  if (tid === G.user && (G.fans ?? 60) < 25) p += .02;
+  return p;
+}
+function protCheck(f) {   // decide once per fixture which side (if any) is hit
+  if (!f || f.r || f.protD) return f && f.prot; f.protD = 1;
+  if (!LEAGUE_COMPS.includes(f.comp)) return null;
+  for (const tid of [f.h, f.a]) { const p = protRisk(tid); if (p && protRoll(f.id + tid) < p) { T(tid).protY = G.year; f.prot = { tid, out: protRoll('outcome:' + tid + ':' + f.d) < .65 ? 'forfeit' : 'delay' }; return f.prot; } }
+  return null;
+}
+function protMgr(tid) { const t = T(tid); return (t && t.mgr) ? String(t.mgr).replace(/\s*\(caretaker\)/i, '') : 'The manager'; }
+function protStory(f, tid, out) {
+  const t = T(tid), opp = f.h === tid ? f.a : f.h, club = t.name, m = protMgr(tid);
+  news('Protest', `Around 80 protesters in black hoods and face coverings barricade the ${club} team bus inside the club's training ground before the ${COMP_NAME[f.comp] || f.comp} match against ${tName(opp)}.`, tid);
+  news('Protest', `${m} goes out to try to negotiate with the protesters. Police arrive. The team bus makes a third attempt to leave.`, tid);
+  if (out === 'forfeit') {
+    news('Protest', `${club} fail to arrive for the match. It is awarded 3-0 to ${tName(opp)}.`, tid);
+    news('Media', `The ${club} fans responsible are set to be punished, a parody account jokes: they will be asked to attend the next three home matches.`, tid);
+  } else news('Protest', `The ${club} bus finally gets away. The match kicks off late, and a rattled ${t.short || club} side has to play anyway.`, tid);
+}
+function protForfeit(f, tid) {
+  f.r = f.h === tid ? [0, 3] : [3, 0]; f.sc = []; f.forfeit = tid; f.note = `Awarded 3-0: ${tName(tid)} failed to arrive`;
+  const t = T(tid); t.bal -= 1.5; try { t.fin.out.other = (t.fin.out.other || 0) + 1.5; } catch (e) { }
+  try { for (const p of squad(tid)) p.mor = clamp(p.mor - 6, 5, 100); } catch (e) { }
+  if (tid === G.user) { G.board = clamp((G.board ?? 60) - 8, 0, 100); G.fans = clamp((G.fans ?? 60) - 4, 0, 100); }
+  if (f.h === G.user || f.a === G.user) try { boardReact(f); } catch (e) { }
+}
+// AI fixtures: decided when the fixture is played
+const _pfProt = playFixture;
+playFixture = function (fid) {
+  const f = G.fx[fid];
+  try { if (f && !f.r && f.h !== G.user && f.a !== G.user) { const pr = protCheck(f); if (pr) { protStory(f, pr.tid, pr.out); if (pr.out === 'forfeit') { protForfeit(f, pr.tid); return f; } } } } catch (e) { console.error(e); }
+  return _pfProt.apply(this, arguments);
+};
+// a delayed kick-off: the protested side is rattled for that match
+let PROT_CUR = null;
+const _cmProt = createMatch;
+createMatch = function (fid) { const f = G.fx[fid]; PROT_CUR = f && f.prot && f.prot.out === 'delay' ? f.prot.tid : null; try { return _cmProt.apply(this, arguments); } finally { PROT_CUR = null; } };
+const _msProt = mkSide;
+mkSide = function (tid) { const S = _msProt.apply(this, arguments); try { if (S && PROT_CUR && tid === PROT_CUR) { S.dayF *= .9; S.protested = true; } } catch (e) { } return S; };
+// your matchday: Continue first checks for a protest
+function protModal(f) {
+  const pr = f.prot, mine = pr.tid === G.user, opp = f.h === G.user ? f.a : f.h, m = protMgr(G.user);
+  if (!mine) {   // the other side is stuck at their training ground
+    protStory(f, pr.tid, pr.out); f.protShown = 1;
+    if (pr.out === 'forfeit') { protForfeit(f, pr.tid); UI.modal = `<div class="hol"><div class="band"><span>Walkover!</span></div><div class="mc"><p style="margin-top:0">Protesters have barricaded the ${esc(tName(pr.tid))} team bus at their training ground. After three attempts it never gets out, and ${esc(tName(pr.tid))} fail to arrive.</p><p><b>The match is awarded 3-0 to ${esc(tName(G.user))}.</b> Three points without kicking a ball.</p><div class="row"><button class="btn pri" data-a="protok">Continue</button></div></div></div>`; }
+    else UI.modal = `<div class="hol"><div class="band"><span>Delayed kick-off</span></div><div class="mc"><p style="margin-top:0">Protesters held up the ${esc(tName(pr.tid))} team bus at their training ground. It got away at the third attempt, and they arrive late and rattled. Kick-off is delayed.</p><div class="row"><button class="btn pri" data-a="protok">To the match</button></div></div></div>`;
+    autosave(); render(); return;
+  }
+  UI.modal = `<div class="hol"><div class="band"><span>Protest at the training ground</span></div><div class="mc">
+    <p style="margin-top:0">Around 80 protesters in black hoods and face coverings have barricaded the team bus inside the training ground. They want the match against ${esc(tName(opp))} called off. Police are on their way. Kick-off is getting closer.</p>
+    <div style="display:grid;gap:6px"><button class="btn" style="text-align:left" data-a="protgo" data-v="talk">Go out and talk to them yourself</button><button class="btn" style="text-align:left" data-a="protgo" data-v="police">Wait for the police to clear the road</button><button class="btn warn" style="text-align:left" data-a="protgo" data-v="off">Give up: you are not getting there</button></div>
+    <p class="dim" style="font-size:12.5px;margin-bottom:0">If the team fails to arrive, the match is awarded 3-0 to ${esc(tName(opp))}.</p></div></div>`;
+  render();
+}
+const _ocProt = onContinue;
+onContinue = function () {
+  try { if (G && !G.sacked && !UI.modal) { const f = userFixtureOn(G.date); if (f && !f.protShown) { const pr = protCheck(f); if (pr) return protModal(f); } } } catch (e) { console.error(e); }
+  return _ocProt.apply(this, arguments);
+};
+ACT.protgo = (v) => {
+  const f = userFixtureOn(G.date); if (!f || !f.prot) { UI.modal = null; return render(); }
+  const m = protMgr(G.user), roll = protRoll(f.id + v), fans = (G.fans ?? 60);
+  const ok = v === 'talk' ? roll < .3 + (fans > 45 ? .15 : 0) : v === 'police' ? roll < .45 : false;
+  f.protShown = 1; f.prot.out = ok ? 'delay' : 'forfeit';
+  const how = v === 'talk' ? `You go out to the gates to negotiate with the protesters.` : v === 'police' ? `You keep the players on the bus and wait for the police.` : `You tell the players to get off the bus.`;
+  protStory(f, G.user, f.prot.out);
+  if (ok) UI.modal = `<div class="hol"><div class="band"><span>The bus gets out</span></div><div class="mc"><p style="margin-top:0">${how} At the third attempt the bus finally gets out. You arrive late, kick-off is delayed, and the players are rattled.</p><div class="row"><button class="btn pri" data-a="protok">To the match</button></div></div></div>`;
+  else { protForfeit(f, G.user); UI.modal = `<div class="hol"><div class="band"><span>Failed to arrive</span></div><div class="mc"><p style="margin-top:0">${how} ${v === 'off' ? '' : 'Three attempts later the bus still has not left the training ground. '}The team never reaches the ground.</p><p><b>The match is awarded 3-0 to ${esc(tName(f.h === G.user ? f.a : f.h))}.</b> The club is fined, the board is furious, and the papers will love it.</p><p class="dim" style="font-size:12.5px">A parody account jokes that the fans responsible will be punished: they will be asked to attend the next three home matches.</p><div class="row"><button class="btn pri" data-a="protok">Continue</button></div></div></div>`; }
+  autosave(); render();
+};
+ACT.protok = () => { UI.modal = null; render(); onContinue(); };
+
 // lineup.js: a broadcast-style pre-match line-up graphic. Before kick-off it shows each team in turn: team name and
 // formation, the starting XI on a pitch (shirts in club colours and kit pattern, number and surname), the substitutes,
 // and a strip with the competition (its logo if you uploaded one on this device) and the round. Tap to move on.
@@ -23749,6 +24106,102 @@ document.addEventListener('change', (ev) => {
   if (el.id === 'cinePhoto' && el.files && el.files[0]) shrinkPhoto(el.files[0]).then(d => idbSet('introPhoto', d)).then(() => { toast('Photo saved on this device for the intro.'); cinePrev(); }).catch(() => toast('That file could not be used as a photo.'));
   if (el.id === 'cineCap') { try { localStorage.setItem('gaffer.photoCap', el.value.trim() || 'Matchday memories'); } catch (e) { } toast('Caption saved.'); }
 });
+
+// gfx1.js: high-quality 3D, Phase 1 (rendering and surfaces). Only on High quality; Low stays as it was for phones.
+//  - Sharper picture: render resolution up to 2x on High, maximum texture filtering on the pitch and the stands.
+//  - The pitch is drawn at twice the resolution, with a mowing sheen across the stripes, fine grain and softer lines.
+//  - The crowd: rows of smooth, drawn supporters (shoulders, heads, hair, scarves, some arms up) on a 4x larger
+//    texture, instead of 4-pixel blocks. Skin and hair tones are a random mix, never tied to a team or a nation.
+//  - Light: a gradient sky dome and an environment map for the physically based materials, tighter, sharper shadows.
+// Loaded after the 3D modules and photo.js.
+
+const GFX1 = { on: () => typeof q3lo === 'function' && !q3lo() };
+// draw any texture generator at 2x by handing it a canvas that is pre-scaled
+function gfxHiRes(fn, scale) {
+  return function () {
+    if (!GFX1.on()) return fn.apply(this, arguments);
+    const _c = cvs; let first = null;
+    cvs = function (w, h) { const c = document.createElement('canvas'); c.width = w * scale; c.height = h * scale; const g = c.getContext('2d'); g.scale(scale, scale); if (!first) first = [c, g, w, h]; return [c, g]; };
+    let t; try { t = fn.apply(this, arguments); } finally { cvs = _c; }
+    try { if (first && t && t.image === first[0]) gfxGrass(first[0], first[2], first[3], scale); } catch (e) { }
+    if (t) { t.anisotropy = 16; t.needsUpdate = true; }
+    return t;
+  };
+}
+// mowing sheen, grain and a slight vignette of wear, painted over the stripes (the lines stay crisp on top)
+function gfxGrass(c, w, h, s) {
+  const g = c.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); const W = c.width, H = c.height;
+  const sheen = g.createLinearGradient(0, 0, 0, H); sheen.addColorStop(0, 'rgba(255,255,230,.07)'); sheen.addColorStop(.5, 'rgba(0,0,0,0)'); sheen.addColorStop(1, 'rgba(0,20,0,.08)');
+  g.globalCompositeOperation = 'soft-light'; g.fillStyle = sheen; g.fillRect(0, 0, W, H);
+  const n = 64 * s; for (let i = 0; i < 16; i++) { const gr = g.createLinearGradient(i * n, 0, (i + 1) * n, 0); gr.addColorStop(0, i % 2 ? 'rgba(255,255,255,.035)' : 'rgba(0,0,0,.035)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(i * n, 0, n, H); }
+  g.globalCompositeOperation = 'source-over';
+  const im = g.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = (Math.random() - .5) * 14; d[i] += v * .6; d[i + 1] += v; d[i + 2] += v * .5; } g.putImageData(im, 0, 0);
+  g.restore();
+}
+// a stand full of drawn supporters: shoulders in shirt colours, heads, hair, some scarves and raised arms
+const GFX_SKIN = ['#f1c9a5', '#e0ac85', '#c68e64', '#a26a45', '#7c4d32', '#5a3826'], GFX_HAIR = ['#1b1512', '#2e2117', '#4a3220', '#6b4a2e', '#a07a48', '#cfcfcf', '#121212'];
+function gfxCrowd(W, H, rows, fill, night, shirts, seatA, seatB) {
+  const [c, g] = (function () { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; })();
+  g.fillStyle = seatA; g.fillRect(0, 0, W, H); const rh = H / rows, sw = rh * .42;
+  const dim = night ? .72 : 1; const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255; return `rgb(${Math.round(r * k)},${Math.round(gg * k)},${Math.round(b * k)})`; };
+  for (let r = 0; r < rows; r++) {
+    const y = r * rh; g.fillStyle = seatB; g.fillRect(0, y + rh * .78, W, rh * .22);                     // the step edge
+    const step = sw * 1.05; for (let x = sw * .6 + (r % 2) * step * .5; x < W - sw * .4; x += step * (0.92 + Math.random() * .16)) {
+      if (Math.random() > fill) { g.fillStyle = shade(seatB, 1.25); g.fillRect(x - sw * .38, y + rh * .42, sw * .76, rh * .34); continue; }   // empty seat
+      const sh = shirts[(Math.random() * shirts.length) | 0], cy = y + rh * .62, k = dim * (.85 + Math.random() * .2);
+      g.fillStyle = shade(sh, k); g.beginPath(); g.ellipse(x, cy, sw * .46, rh * .3, 0, Math.PI, 0); g.lineTo(x + sw * .46, y + rh * .8); g.lineTo(x - sw * .46, y + rh * .8); g.fill();
+      if (Math.random() < .14) { g.fillStyle = shade(shirts[(Math.random() * shirts.length) | 0], k); g.fillRect(x - sw * .4, cy - rh * .12, sw * .8, rh * .07); }   // scarf
+      if (Math.random() < .07) { g.strokeStyle = shade(sh, k); g.lineWidth = sw * .16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x + sw * .3, cy - rh * .05); g.lineTo(x + sw * .42, y + rh * .02); g.stroke(); }  // an arm up
+      const skin = GFX_SKIN[(Math.random() * GFX_SKIN.length) | 0]; g.fillStyle = shade(skin, dim); g.beginPath(); g.arc(x, y + rh * .3, sw * .22, 0, 7); g.fill();
+      const hr = Math.random(); if (hr < .78) { g.fillStyle = GFX_HAIR[(Math.random() * GFX_HAIR.length) | 0]; g.beginPath(); g.arc(x, y + rh * .27, sw * .22, Math.PI * 1.05, Math.PI * 1.95); g.fill(); }
+      else if (hr < .9) { g.fillStyle = shade(shirts[(Math.random() * shirts.length) | 0], k); g.beginPath(); g.arc(x, y + rh * .26, sw * .24, Math.PI, 0); g.fill(); }   // a bobble hat
+    }
+  }
+  return c;
+}
+const _seatsTexG = seatsTex;
+seatsTex = function (T3, fill, night, home) {
+  if (!GFX1.on()) return _seatsTexG.apply(this, arguments);
+  const shirts = [home.body, home.body, home.body, home.trim, '#e9e9e9', '#22252e', '#3b4252', home.body];
+  const c = gfxCrowd(2048, 1024, 18, fill, night, shirts, night ? '#4a0910' : '#8e101a', night ? '#2c0508' : '#650b12');
+  const t = new T3.CanvasTexture(c); t.wrapS = T3.RepeatWrapping; t.anisotropy = 16; return t;
+};
+const _crowdTexG = crowdTex;
+crowdTex = function (T3, cols, fill, night) {
+  if (!GFX1.on()) return _crowdTexG.apply(this, arguments);
+  const c = gfxCrowd(2048, 1024, 16, fill, night, cols, night ? '#141826' : '#2a3042', night ? '#0e111b' : '#1f2433');
+  const t = new T3.CanvasTexture(c); t.wrapS = T3.RepeatWrapping; t.repeat.set(3, 1); t.anisotropy = 16; return t;
+};
+pitchTex = gfxHiRes(pitchTex, 2);
+if (typeof pitchTex2 === 'function') pitchTex2 = gfxHiRes(pitchTex2, 2);
+// light, sky and resolution, once the scene exists
+function gfxSky(S3) {
+  const T3 = S3.T3, night = S3.night; const geo = new T3.SphereGeometry(520, 32, 16); const top = new T3.Color(night ? '#02040c' : '#4f86c8'), mid = new T3.Color(night ? '#0b1230' : '#a9cbe9'), bot = new T3.Color(night ? '#141a2a' : '#e8eef4');
+  const cols = []; const pos = geo.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i) / 520; const c = y > .15 ? mid.clone().lerp(top, Math.min(1, (y - .15) / .6)) : bot.clone().lerp(mid, Math.max(0, (y + .1) / .25)); cols.push(c.r, c.g, c.b); }
+  geo.setAttribute('color', new T3.Float32BufferAttribute(cols, 3));
+  const m = new T3.MeshBasicMaterial({ vertexColors: true, side: T3.BackSide, fog: false }); m.userData.pbr = true; const dome = new T3.Mesh(geo, m);
+  // the sky behind the stands: a vertical gradient as the background (a dome in the scene hazed the picture)
+  { const [c, g] = cvs(4, 256); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#' + top.getHexString()); gr.addColorStop(.55, '#' + mid.getHexString()); gr.addColorStop(1, '#' + bot.getHexString()); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const bt = new T3.CanvasTexture(c); try { bt.encoding = T3.sRGBEncoding; } catch (e) { } S3.scene.background = bt; }
+  // a soft environment for the physically based materials, kept faint so the picture is not washed out
+  try { const pm = new T3.PMREMGenerator(S3.ren); const env = new T3.Scene(); env.add(dome.clone()); S3.scene.environment = pm.fromScene(env, .04).texture; pm.dispose(); S3.envI = night ? .12 : .22; } catch (e) { }
+}
+function gfxEnvI(S3) { if (S3.envI == null) return; S3.scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.isMeshStandardMaterial && m.userData.envI !== S3.envI) { m.envMapIntensity = S3.envI; m.userData.envI = S3.envI; } }); }
+const _p8fGfx = phase8Frame;
+phase8Frame = function (S3) { _p8fGfx.apply(this, arguments); try { if (S3.p8n % 20 === 2) gfxEnvI(S3); } catch (e) { } };
+const _p8Gfx = phase8Build;
+phase8Build = function (S3, LM) {
+  _p8Gfx.apply(this, arguments);
+  try {
+    if (!S3.hq || !GFX1.on()) return;
+    const wx = LM.vis.meta && LM.vis.meta.wx; if (!wx || wx === 'clear' || wx === 'sun' || S3.night) gfxSky(S3);
+    const dpr = window.devicePixelRatio || 1; S3.ren.setPixelRatio(Math.min(2, Math.max(1.5, dpr))); S3.gfxPR = S3.ren.getPixelRatio();
+    const sh = S3.sun && S3.sun.shadow; if (sh) { sh.mapSize.set(4096, 4096); Object.assign(sh.camera, { left: -62, right: 62, top: 42, bottom: -42 }); sh.camera.updateProjectionMatrix(); if (sh.map) { sh.map.dispose(); sh.map = null; } }
+    if (S3.sun) { S3.sun.intensity *= 1.08; }
+    gfxEnvI(S3);
+    const maxA = S3.ren.capabilities.getMaxAnisotropy ? S3.ren.capabilities.getMaxAnisotropy() : 8;
+    S3.scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) if (m && m.map && m.map.anisotropy < maxA) { m.map.anisotropy = maxA; m.map.needsUpdate = true; } });
+  } catch (e) { console.error(e); }
+};
 
 // statue.js: an illustrated bronze statue for a manager who reaches legend status at a club (the existing rule in
 // clublife.js: a league title and five seasons, or three major trophies). The statue's head is the manager's own
@@ -24453,6 +24906,178 @@ scrGame = function () {
 };
 Object.assign(ACT, { introplay: () => runIntro() });
 document.addEventListener('change', (ev) => { const el = ev.target; if (el && el.dataset && el.dataset.a === 'introtg') { introPref('intro', el.checked ? 'on' : 'off'); toast(el.checked ? 'The intro will play when the game opens.' : 'The intro is off.'); } });
+
+// theme.js: a second look for the game, "Modern" (Phase 1 of the modern UI): a dark slate interface with the club's
+// colour as the accent, a clean sans-serif type, a left menu with icons, a slim top bar with a big Continue button,
+// rounded cards, quiet tables and pill buttons. "Classic" (the CM 01/02 teletext look) stays the default and is one
+// tap away in Game > Options. The choice is kept per device. Original design, inspired by modern management games;
+// no third-party UI assets. Loaded last.
+
+function themeGet() { try { return localStorage.getItem('gaffer.theme') === 'modern' ? 'modern' : 'classic'; } catch (e) { return 'classic'; } }
+function themeApply(t) {
+  const el = document.documentElement; if (!el || !el.classList) return;
+  el.classList.toggle('th-modern', t === 'modern');
+  if (t === 'modern') themeAccent(); else ['--acc', '--acc2', '--acc-rgb', '--acc-tx', '--acc-d'].forEach(k => el.style.removeProperty(k));
+}
+function themeSet(t) { try { localStorage.setItem('gaffer.theme', t); } catch (e) { } themeApply(t); }
+// the club's colour as the accent: lifted if it is too dark to read, swapped for the trim if it is near white
+function thHexRgb(h) { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return isNaN(n) ? [208, 16, 27] : [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function thRgbHex(r) { return '#' + r.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
+function thLum(r) { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(r[0]) + .7152 * f(r[1]) + .0722 * f(r[2]); }
+function themeAccent() {
+  const el = document.documentElement; let c1 = '#d0101b', c2 = '#ffffff';
+  try { const t = G && G.user && T(G.user); if (t) { c1 = t.c1 || c1; c2 = t.c2 || c2; } } catch (e) { }
+  let r = thHexRgb(c1); if (thLum(r) > .8) r = thHexRgb(c2); if (thLum(r) > .8 || (Math.abs(r[0] - r[1]) < 14 && Math.abs(r[1] - r[2]) < 14 && thLum(r) < .05)) r = [76, 141, 255];
+  let a = r.slice(); for (let i = 0; i < 12 && thLum(a) < .12; i++) a = a.map(v => v + (255 - v) * .14);
+  const tx = thLum(a) > .45 ? '#0e1116' : '#ffffff'; const d = r.map(v => v * .55);
+  const key = a.join(',') + tx; if (el.dataset.acc === key) return; el.dataset.acc = key;
+  el.style.setProperty('--acc', thRgbHex(r)); el.style.setProperty('--acc2', thRgbHex(a)); el.style.setProperty('--acc-rgb', a.join(',')); el.style.setProperty('--acc-tx', tx); el.style.setProperty('--acc-d', thRgbHex(d));
+}
+const _applyThemeTh = applyTheme;
+applyTheme = function (tid) {
+  if (themeGet() === 'modern') { const st = document.documentElement.style; ['--band', '--band2', '--bandtx', '--yel', '--acctx', '--ink', '--panel', '--row', '--rowalt', '--line'].forEach(k => st.removeProperty(k)); return; }
+  return _applyThemeTh(tid);
+};
+// line icons for the menu (simple original shapes, 24px grid)
+const NAV_ICO = {
+  inbox: 'M3 6h18v12H3zM3 7l9 6 9-6', media: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5', squad: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a2.5 2.5 0 1 0 0-5M21 20c0-2.6-1.6-4.8-4-5.6',
+  tactics: 'M4 4h16v16H4zM12 4v16M4 12h4M16 12h4M7 8l2 2M15 16l2 2', train: 'M5 12h14M7 8v8M17 8v8M3 10v4M21 10v4', dyn: 'M4 19V9M10 19V5M16 19v-7M22 19H2',
+  fixtures: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5', table: 'M4 5h16M4 10h16M4 15h16M4 20h16M8 5v15', comps: 'M8 4h8v5a4 4 0 0 1-8 0zM6 5H4a3 3 0 0 0 4 4M18 5h2a3 3 0 0 1-4 4M12 13v4M8 20h8',
+  intl: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18', transfers: 'M4 8h14l-3-3M20 16H6l3 3', finance: 'M12 3v18M16 7c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3',
+  staff: 'M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c0-3.9 3.1-7 7-7s7 3.1 7 7', reports: 'M6 3h9l4 4v14H6zM9 12h6M9 16h6M9 8h3', club: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z',
+  stats: 'M4 20V4M4 20h16M8 16l4-5 3 3 5-7', awards: 'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 14l-2 7 5-3 5 3-2-7', history: 'M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4',
+  wff: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', mgr: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.4 3.6-8 8-8s8 3.6 8 8', rel: 'M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 2.7-5 6-5 1.5 0 2.9.4 4 1.1M22 20c0-3-2.7-5-6-5-1.5 0-2.9.4-4 1.1',
+  jobs: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', game: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+  rewards: 'M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z', scout: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5'
+};
+const NAV_ICO_DEF = 'M5 12h14M12 5v14';
+function navIco(k) { return `<svg class="nico" viewBox="0 0 24 24" aria-hidden="true"><path d="${NAV_ICO[k] || NAV_ICO_DEF}"/></svg>`; }
+const _navHtmlTh = navHtml;
+navHtml = function (nav, scr) {
+  const s = _navHtmlTh(nav, scr); if (themeGet() !== 'modern') return s;
+  return s.replace(/(<button class="[^"]*" data-a="nav" data-v="([a-z0-9]+)">)/g, (m, open, k) => open + navIco(k));
+};
+// render: keep the class and the accent in step with the club; tag the top bar's pieces for the modern layout
+const _renderTh = render;
+render = function () {
+  const r = _renderTh.apply(this, arguments);
+  try { const t = themeGet(); themeApply(t); } catch (e) { }
+  return r;
+};
+// Game > Options: the theme switch
+const _scrGameTh = scrGame;
+scrGame = function () {
+  const t = themeGet();
+  return `<div class="box pad thpick" style="margin-bottom:10px"><b>Look</b> <span class="dim" style="font-size:12.5px">Classic is the CM 01/02 teletext style. Modern is a clean, dark interface in your club's colours. Kept on this device only.</span>
+  <div class="seg" style="margin-top:8px"><button class="${t === 'classic' ? 'on' : ''}" data-a="theme" data-v="classic">Classic</button><button class="${t === 'modern' ? 'on' : ''}" data-a="theme" data-v="modern">Modern</button></div></div>` + _scrGameTh();
+};
+ACT.theme = (v) => { themeSet(v === 'modern' ? 'modern' : 'classic'); render(); };
+try { themeApply(themeGet()); } catch (e) { }
+
+// ================= Phase 2: Inbox, Squad, player profile, Tactics (Modern only) =================
+const thOn = () => themeGet() === 'modern';
+// --- inbox: a round icon for each message by kind
+const MSG_ICO = { imp: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z', tr: 'M4 8h14l-3-3M20 16H6l3 3', staff: 'M8 4h8v3H8zM6 6h12v15H6zM9 11h6M9 15h6', media: 'M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4' };
+function msgIco(cat) { return `<span class="mav m-${cat}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MSG_ICO[cat] || MSG_ICO.imp}"/></svg></span>`; }
+const _scrInboxTh = scrInbox;
+scrInbox = function () {
+  const s = _scrInboxTh.apply(this, arguments); if (!thOn()) return s;
+  return s.replace(/(<div class="mitem[^"]*" data-a="msg" data-v="(\d+)">)/g, (m, open, id) => { const n = G.news.find(x => String(x.id) === id); return open + msgIco(n && typeof msgCat === 'function' ? msgCat(n) : 'imp'); });
+};
+// --- squad: summary cards, rating pills, position chips
+const POS_G_OF = {}; for (const k in POS_LABEL) POS_G_OF[POS_LABEL[k]] = POS_GROUP[k];
+function ovrTier(v) { return v >= 85 ? 'e' : v >= 78 ? 'a' : v >= 70 ? 'b' : v >= 62 ? 'c' : 'd'; }
+function posChip(lbl) { return `<span class="pchip g-${(POS_G_OF[lbl] || 'M').toLowerCase()}">${lbl}</span>`; }
+const _ptTh = playerTable;
+playerTable = function (list, opts) {
+  const s = _ptTh.apply(this, arguments); if (!thOn()) return s;
+  return s.replace(/<td class="mono">(GK|D C|D L|D R|DM|M C|AM C|AM L|AM R|F C)<\/td>/g, (m, l) => `<td>${posChip(l)}</td>`)
+    .replace(/<td class="n"><b>(\d+)<\/b><\/td>/g, (m, v) => `<td class="n"><span class="ovr t-${ovrTier(+v)}">${v}</span></td>`);
+};
+function squadCards() {
+  const sq = squad(G.user).filter(p => !p.loan || p.c === G.user); const xi = (T(G.user).tac.xi || []).map(P).filter(Boolean);
+  const avg = (a, f) => a.length ? a.reduce((x, p) => x + f(p), 0) / a.length : 0;
+  const card = (l, v, sub, cls) => `<div class="sqc"><label>${l}</label><b class="${cls || ''}">${v}</b><span>${sub}</span></div>`;
+  const inj = sq.filter(p => p.inj > 0).length, sus = sq.filter(p => p.sus > 0).length, unh = sq.filter(p => (typeof hap === 'function' ? hap(p) : 65) < 35).length;
+  return `<div class="sqcards">${card('Starting XI', Math.round(avg(xi, p => p.ca)), 'average rating')}${card('Squad', sq.length, `average age ${avg(sq, p => p.age).toFixed(1)}`)}${card('Available', sq.length - inj - sus, `${inj} injured · ${sus} suspended`, inj + sus ? 'amb' : 'grn')}${card('Morale', Math.round(avg(sq, p => p.mor)), unh ? `${unh} unhappy` : 'no one unhappy', unh ? 'amb' : '')}${card('Wage bill', wageStr(wageBill(G.user)), 'per week')}</div>`;
+}
+const _scrSquadTh = scrSquad;
+scrSquad = function () { const s = _scrSquadTh.apply(this, arguments); if (!thOn()) return s; try { const i = s.indexOf('</small></div>'); if (i > 0) return s.slice(0, i + 14) + squadCards() + s.slice(i + 14); } catch (e) { } return s; };
+// --- player profile: a hero card, key facts as tiles, attributes in three groups with a radar, section tabs
+const ATT_GROUPS = { out: [['Technical', ['Crs', 'Dri', 'Fin', 'Hea', 'Lon', 'Mar', 'Pas', 'Tck']], ['Mental', ['Cre', 'Det', 'Fla', 'Pos', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]], gk: [['Goalkeeping', ['Han', 'Ref', 'Aer', 'OvO', 'Kic', 'Pas']], ['Mental', ['Pos', 'Det', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]] };
+const RADAR = { out: [['Defending', ['Tck', 'Mar', 'Pos']], ['Attacking', ['Fin', 'Lon', 'Hea']], ['Technique', ['Pas', 'Dri', 'Crs']], ['Creativity', ['Cre', 'Fla']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea']]], gk: [['Shot stopping', ['Ref', 'OvO']], ['Handling', ['Han']], ['Aerial', ['Aer']], ['Distribution', ['Kic', 'Pas']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea', 'Pos']]] };
+function aTier(v) { return v >= 16 ? 5 : v >= 13 ? 4 : v >= 10 ? 3 : v >= 7 ? 2 : 1; }
+function radarSvg(a, axes) {
+  const R = 70, cx = 100, cy = 92, n = axes.length; const pt = (i, r) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r]; };
+  const vals = axes.map(([, ks]) => ks.reduce((s, k) => s + (a[k] || 0), 0) / ks.length);
+  const ring = (f) => axes.map((_, i) => pt(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="radar" viewBox="-34 0 268 186" role="img" aria-label="Attribute radar">${[.25, .5, .75, 1].map(f => `<polygon points="${ring(f)}" class="rg"/>`).join('')}${axes.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rg"/>`; }).join('')}
+  <polygon points="${vals.map((v, i) => pt(i, R * v / 20).map(q => q.toFixed(1)).join(',')).join(' ')}" class="rv"/>${axes.map(([l], i) => { const [x, y] = pt(i, R + 14); return `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" text-anchor="${x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle'}">${l} ${vals[i].toFixed(0)}</text>`; }).join('')}</svg>`;
+}
+function ringSvg(v) { const r = 30, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, (v - 40) / 55)); return `<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" class="rb"/><circle cx="36" cy="36" r="${r}" class="rf" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`; }
+function playerHero(p) {
+  const a = attrs(p), own = p.c === G.user, club = T(p.c), gk = p.pos === 'GK'; const t = club || {};
+  const fams = Object.entries(FAM[p.pos]).filter(([r, v]) => v >= .85).map(([r]) => ROLE_LABEL[r]).filter(x => x !== POS_LABEL[p.pos]);
+  const tile = (l, v, sub, bar, cls) => `<div class="ptile"><label>${l}</label><b class="${cls || ''}">${v}</b>${bar != null ? `<div class="bar"><i style="width:${Math.max(0, Math.min(100, bar))}%"></i></div>` : ''}${sub ? `<span>${sub}</span>` : ''}</div>`;
+  const groups = ATT_GROUPS[gk ? 'gk' : 'out'];
+  return `<div class="phero" style="--pc1:${esc(t.c1 || '#444')};--pc2:${esc(t.c2 || '#888')}">
+    <div class="pring">${ringSvg(p.ca)}<div><b>${p.ca}</b><span>OVR</span></div></div>
+    <div class="pinfo"><div class="pname">${esc(p.n)}</div><div class="prow">${posChip(POS_LABEL[p.pos])}${fams.slice(0, 3).map(posChip).join('')}<span class="stars">${stars(p.ca)}</span></div>
+      <div class="pmeta">${club ? tLink(p.c, true) : esc(p.c === 'FA' ? 'Free agent' : p.gone || p.c)} · ${p.age} years · ${esc(p.nat)}${p.no ? ` · No. ${p.no}` : ''}</div></div>
+  </div>
+  <div class="ptiles">${tile('Value', money(calcValue(p)), !own && divOf(p.c) ? `asking around ${money(askingPrice(p))}` : '')}${tile('Contract', wageStr(p.wage), `until ${p.con}`)}${tile('Condition', Math.round(p.cond) + '%', '', p.cond, condCls(p.cond))}${tile('Morale', Math.round(p.mor), '', p.mor)}${p.inj > 0 ? tile('Injury', `${Math.ceil(p.inj / 7)} wk`, esc(p.injT), null, 'red') : ''}${p.sus > 0 ? tile('Suspended', p.sus, 'match(es)', null, 'mag') : ''}</div>
+  <h2 class="sect">Attributes</h2>
+  <div class="pattr"><div class="pacols">${groups.map(([g, ks]) => `<div class="pagrp"><h4>${g}</h4>${ks.filter(k => a[k] != null).map(k => `<div class="parow"><span>${ATTR_NAMES[k]}</span><b class="av v${aTier(a[k])}">${a[k]}</b></div>`).join('')}</div>`).join('')}</div>${radarSvg(a, RADAR[gk ? 'gk' : 'out'])}</div>`;
+}
+const _pmTh = playerModal;
+playerModal = function (pid) {
+  _pmTh.apply(this, arguments); if (!thOn() || !UI.modal) return;
+  try {
+    const p = P(pid); if (!p) return; let s = UI.modal;
+    const a0 = s.indexOf('<div class="row" style="gap:18px;align-items:flex-start">'), a1 = s.indexOf('<h2 class="sect">This season</h2>');
+    if (a0 > 0 && a1 > a0) s = s.slice(0, a0) + playerHero(p) + s.slice(a1);
+    let i = 0; const heads = []; s = s.replace(/<h2 class="sect"([^>]*)>([^<]+)</g, (m, at, txt) => { heads.push(txt.trim()); return `<h2 class="sect" id="pj${i++}"${at}>${txt}<`; });
+    if (heads.length > 2) s = s.replace('<div class="mc">', `<div class="mc"><div class="pjump" id="pjtop"><button data-a="pjump" data-v="top">Overview</button>${heads.map((h, k) => `<button data-a="pjump" data-v="${k}">${h}</button>`).join('')}</div>`);
+    UI.modal = s; render();
+  } catch (e) { console.error(e); }
+};
+ACT.pjump = (v) => { const el = document.getElementById(v === 'top' ? 'pjtop' : 'pj' + v); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+
+// ================= Phase 3: phone menu, competitions, transfers, club, pop-ups (Modern only) =================
+// phone: the six groups become a bottom tab bar with icons; a tap opens the group's last-used screen
+const GRP_ICO = { Ghome: 'inbox', Gsquad: 'squad', Gcomp: 'comps', Gclub: 'club', Gworld: 'intl', Gme: 'mgr' };
+const _navHtmlTh3 = navHtml;
+navHtml = function (nav, scr) {
+  const s = _navHtmlTh3(nav, scr); if (!thOn()) return s;
+  return s.replace(/(<button class="ngt [^"]*" data-a="navg" data-v="(G[a-z]+)">)/g, (m, open, g) => open + navIco(GRP_ICO[g] || 'inbox'));
+};
+UI.lastIn = UI.lastIn || {};
+const _navTh3 = ACT.nav;
+ACT.nav = function (v) { try { UI.lastIn[navGroupOf(v)] = v; } catch (e) { } return _navTh3.apply(this, arguments); };
+const _navgTh3 = ACT.navg;
+ACT.navg = function (g) {
+  if (thOn() && window.matchMedia && window.matchMedia('(max-width: 760px)').matches) {
+    const grp = NAV_GROUPS.find(x => x[0] === g); const to = (UI.lastIn && UI.lastIn[g]) || (grp && grp[2][0]);
+    if (to) { ACT.nav(to); UI.navM = g; render(); try { window.scrollTo({ top: 0 }); } catch (e) { } return; }
+  }
+  return _navgTh3.apply(this, arguments);
+};
+// league tables: position as a small pill, coloured by zone
+const _thTbl = tableHtml;
+tableHtml = function () { const s = _thTbl.apply(this, arguments); if (!thOn()) return s; return s.replace(/(<tr class="(?:me)?"><td class="n ?([^"]*)">)(\d+)(<\/td>)/g, (m, open, z, n, close) => `${open}<span class="tpos">${n}</span>${close}`); };
+
+// ================= Phase 4: the match screen (Modern only) =================
+// kit colours as CSS variables so the scoreboard, stat bars and momentum use each side's colour
+const _rmTh = renderMatch;
+renderMatch = function () {
+  const r = _rmTh.apply(this, arguments);
+  try {
+    if (!thOn()) return r; const LM = UI.match; if (!LM || !LM.M) return r; const el = app().querySelector('.start'); if (!el) return r;
+    const kits = LM.vis ? LM.vis.kits : kitFor(LM.M); const col = (k) => (typeof uiCol === 'function' ? uiCol(k.body) : k.body) || '#888';
+    el.classList.add('mstage'); el.style.setProperty('--k0', col(kits[0])); el.style.setProperty('--k1', col(kits[1]));
+  } catch (e) { }
+  return r;
+};
 
 // boot (kept last)
 if (window.claude && window.claude.hot) { try { window.claude.hot.snapshot(() => ({ G, scr: UI.match ? 'inbox' : UI.scr })); } catch (e) { } }
