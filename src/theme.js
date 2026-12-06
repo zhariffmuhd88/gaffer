@@ -98,7 +98,7 @@ scrSquad = function () { const s = _scrSquadTh.apply(this, arguments); if (!thOn
 const ATT_GROUPS = { out: [['Technical', ['Crs', 'Dri', 'Fin', 'Hea', 'Lon', 'Mar', 'Pas', 'Tck']], ['Mental', ['Cre', 'Det', 'Fla', 'Pos', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]], gk: [['Goalkeeping', ['Han', 'Ref', 'Aer', 'OvO', 'Kic', 'Pas']], ['Mental', ['Pos', 'Det', 'Tea']], ['Physical', ['Pac', 'Sta', 'Str']]] };
 const RADAR = { out: [['Defending', ['Tck', 'Mar', 'Pos']], ['Attacking', ['Fin', 'Lon', 'Hea']], ['Technique', ['Pas', 'Dri', 'Crs']], ['Creativity', ['Cre', 'Fla']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea']]], gk: [['Shot stopping', ['Ref', 'OvO']], ['Handling', ['Han']], ['Aerial', ['Aer']], ['Distribution', ['Kic', 'Pas']], ['Physical', ['Pac', 'Sta', 'Str']], ['Mental', ['Det', 'Tea', 'Pos']]] };
 function aTier(v) { return v >= 16 ? 5 : v >= 13 ? 4 : v >= 10 ? 3 : v >= 7 ? 2 : 1; }
-function radarSvg(a, axes) {
+function thRadarSvg(a, axes) {
   const R = 70, cx = 100, cy = 92, n = axes.length; const pt = (i, r) => { const t = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(t) * r, cy + Math.sin(t) * r]; };
   const vals = axes.map(([, ks]) => ks.reduce((s, k) => s + (a[k] || 0), 0) / ks.length);
   const ring = (f) => axes.map((_, i) => pt(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ');
@@ -118,7 +118,7 @@ function playerHero(p) {
   </div>
   <div class="ptiles">${tile('Value', money(calcValue(p)), !own && divOf(p.c) ? `asking around ${money(askingPrice(p))}` : '')}${tile('Contract', wageStr(p.wage), `until ${p.con}`)}${tile('Condition', Math.round(p.cond) + '%', '', p.cond, condCls(p.cond))}${tile('Morale', Math.round(p.mor), '', p.mor)}${p.inj > 0 ? tile('Injury', `${Math.ceil(p.inj / 7)} wk`, esc(p.injT), null, 'red') : ''}${p.sus > 0 ? tile('Suspended', p.sus, 'match(es)', null, 'mag') : ''}</div>
   <h2 class="sect">Attributes</h2>
-  <div class="pattr"><div class="pacols">${groups.map(([g, ks]) => `<div class="pagrp"><h4>${g}</h4>${ks.filter(k => a[k] != null).map(k => `<div class="parow"><span>${ATTR_NAMES[k]}</span><b class="av v${aTier(a[k])}">${a[k]}</b></div>`).join('')}</div>`).join('')}</div>${radarSvg(a, RADAR[gk ? 'gk' : 'out'])}</div>`;
+  <div class="pattr"><div class="pacols">${groups.map(([g, ks]) => `<div class="pagrp"><h4>${g}</h4>${ks.filter(k => a[k] != null).map(k => `<div class="parow"><span>${ATTR_NAMES[k]}</span><b class="av v${aTier(a[k])}">${a[k]}</b></div>`).join('')}</div>`).join('')}</div>${thRadarSvg(a, RADAR[gk ? 'gk' : 'out'])}</div>`;
 }
 const _pmTh = playerModal;
 playerModal = function (pid) {

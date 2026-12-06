@@ -37,12 +37,20 @@ function homeAttendance(tid) {
 function ensureAllStadia() { for (const id of fullTeams()) ensureStadium(id); }
 
 // ---------- drawn stadium (SVG, perspective view from behind the main stand) ----------
+// An evening illustration: the surroundings (plaza, ring road, trees, street lamps), the pitch under the lights,
+// shaded tiers with the crowd in them (by average attendance), gangways, roofs with trusses and a lit front edge,
+// floodlight glow and a glass main-stand facade. Stand sizes, roofs, corners and building work come from the ground.
 function stadiumSvg(tid, opt) {
   const t = T(tid); const m = ensureStadium(tid); if (!m) return '';
   opt = opt || {};
   const c1 = uiCol(t.c1 || '#888'), c2 = t.c2 || '#fff';
   const st = m.st;
   const work = new Set((G.brd && G.brd.proj || []).filter(p => p.tid === tid && p.k === 'exp').map(p => p.si));
+  const uid = 'sv' + (stadiumSvg.n = (stadiumSvg.n || 0) + 1);
+  let seed = 7; for (const ch of String(tid)) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const capT = st.reduce((a, s) => a + (s.cap || 0), 0) || 1; const ha = homeAttendance(tid);
+  const full = clamp(ha ? ha.avg / capT : .82, .3, 1);
   // world in metres: x along the pitch, y towards the far stand, z up
   const PX = 52.5, PY = 34, GAP = 7;
   const dep = (s) => clamp(9 + s.cap / 1000 * 1.05, 9, 34), hgt = (s) => dep(s) * 0.62 + 4;
@@ -52,70 +60,140 @@ function stadiumSvg(tid, opt) {
   const up = [r[1] * d[2] - r[2] * d[1], r[2] * d[0] - r[0] * d[2], r[0] * d[1] - r[1] * d[0]];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const pr = (p) => { const v = [p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]]; const z = dot(v, d); return [dot(v, r) / z, -dot(v, up) / z]; };
-  const shapes = []; // [kind, points3d, attrs]
-  const add = (pts, attrs, kind) => shapes.push([kind || 'poly', pts, attrs]);
-  const shade = (c, k) => mix(c, '#000000', k);
-  // ground and pitch
-  add([[-140, -110, 0], [140, -110, 0], [140, 120, 0], [-140, 120, 0]], 'fill="#161c2c"');
-  add([[-PX - GAP, -PY - GAP, 0], [PX + GAP, -PY - GAP, 0], [PX + GAP, PY + GAP, 0], [-PX - GAP, PY + GAP, 0]], 'fill="#17602f"');
-  for (let i = 0; i < 12; i++) { const x0 = -PX + i * PX * 2 / 12, x1 = x0 + PX * 2 / 12; add([[x0, -PY, 0], [x1, -PY, 0], [x1, PY, 0], [x0, PY, 0]], `fill="${i % 2 ? '#1d7a3e' : '#1a6d37'}"`); }
-  const LN = 'fill="none" stroke="rgba(255,255,255,.75)" stroke-width=".9"';
-  add([[-PX, -PY, 0], [PX, -PY, 0], [PX, PY, 0], [-PX, PY, 0]], LN);
-  add([[0, -PY, 0], [0, PY, 0]], LN, 'line');
-  add(Array.from({ length: 24 }, (_, k) => [9.15 * Math.cos(k / 24 * 6.283), 9.15 * Math.sin(k / 24 * 6.283), 0]), LN);
-  for (const sg of [-1, 1]) { add([[sg * PX, -20.16, 0], [sg * (PX - 16.5), -20.16, 0], [sg * (PX - 16.5), 20.16, 0], [sg * PX, 20.16, 0]], LN, 'line'); add([[sg * PX, -3.66, 0], [sg * (PX + 2), -3.66, 0], [sg * (PX + 2), 3.66, 0], [sg * PX, 3.66, 0]], 'fill="none" stroke="#fff" stroke-width="1.2"', 'line'); }
-  // stands: st[0] main (near, cut away), st[1] far side, st[2] left end, st[3] right end
+  const lerp = (a, b, f) => a.map((v, j) => v + (b[j] - v) * f);
+  const shapes = []; // [kind, points3d, attrs, nofit]
+  const add = (pts, attrs, kind, nofit) => shapes.push([kind || 'poly', pts, attrs, !!nofit]);
+  const ball = (p, rad, attrs, nofit) => shapes.push(['dot', [p, [p[0] + rad, p[1], p[2]]], attrs, nofit !== false]);
+  const shade = (c, k) => mix(c, '#000000', k), tint = (c, k) => mix(c, '#ffffff', k);
+  const defs = []; const gids = {};
+  const grad = (a, b, oa, ob, dir) => { const k = [a, b, oa, ob, dir].join('|'); if (!gids[k]) { const id = uid + 'g' + Object.keys(gids).length; gids[k] = id; const [x2, y2] = dir === 'h' ? [1, 0] : [0, 1]; defs.push(`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}" stop-opacity="${oa == null ? 1 : oa}"/><stop offset="1" stop-color="${b}" stop-opacity="${ob == null ? 1 : ob}"/></linearGradient>`); } return `url(#${gids[k]})`; };
+  defs.push(`<radialGradient id="${uid}pool"><stop offset="0" stop-color="#fffbe6" stop-opacity=".22"/><stop offset=".7" stop-color="#fffbe6" stop-opacity=".05"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>`);
+  defs.push(`<radialGradient id="${uid}glow"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe7a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>`);
+  defs.push(`<radialGradient id="${uid}haze" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".10"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>`);
+  defs.push(`<radialGradient id="${uid}tree" cx=".38" cy=".35"><stop offset="0" stop-color="#3f6b45"/><stop offset=".6" stop-color="#22432b"/><stop offset="1" stop-color="#132a1a"/></radialGradient>`);
+  // the crowd: small heads and shirts in a mix of tones, some in the club's colours
+  const cc = ['#efe6da', '#2a2a30', c1, c2, '#c9a27e', '#5b3a28', tint(c1, .35), '#8a8f9c'];
+  let crowd = ''; for (let i = 0; i < 14; i++) crowd += `<circle cx="${(rnd() * 6).toFixed(2)}" cy="${(rnd() * 4.4).toFixed(2)}" r="${(.42 + rnd() * .2).toFixed(2)}" fill="${cc[Math.floor(rnd() * cc.length)]}"/>`;
+  defs.push(`<pattern id="${uid}crowd" width="6" height="4.4" patternUnits="userSpaceOnUse">${crowd}</pattern>`);
+  defs.push(`<pattern id="${uid}hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#1a1a1a"/><rect width="3.5" height="7" fill="#ffd23f"/></pattern>`);
+
   const XI = PX + GAP, YI = PY + GAP;
   const F = st[1], Lf = st[2], Rt = st[3], N = st[0];
   const dF = dep(F), dL = dep(Lf), dR = dep(Rt), dN = dep(N), hF = hgt(F), hL = hgt(Lf), hR = hgt(Rt), hN = hgt(N);
+  // ---- surroundings: ground, ring road, plaza, trees and lamps behind the stadium
+  add([[-160, -120, 0], [160, -120, 0], [160, 140, 0], [-160, 140, 0]], `fill="${grad('#101a17', '#0d1420')}"`, 'poly', true);
+  const oct = (e) => { const x0 = -XI - dL - e, x1 = XI + dR + e, y0 = -YI - dN - e, y1 = YI + dF + e, k = 14 + e * .3; return [[x0 + k, y0, 0], [x1 - k, y0, 0], [x1, y0 + k, 0], [x1, y1 - k, 0], [x1 - k, y1, 0], [x0 + k, y1, 0], [x0, y1 - k, 0], [x0, y0 + k, 0]]; };
+  add(oct(22), 'fill="#1b2130" stroke="#262d3f" stroke-width="1"', 'poly', true);
+  add(oct(19), 'fill="none" stroke="rgba(255,214,120,.28)" stroke-width=".5" stroke-dasharray="3 3"', 'poly', true);
+  add(oct(15), `fill="${grad('#2c3446', '#232a3a')}" stroke="rgba(255,255,255,.07)" stroke-width=".6"`, 'poly', true);
+  const ring = oct(27), trees = [];
+  for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; const n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 13); for (let k = 0; k < n; k++) { if (rnd() < .22) continue; const p = lerp(a, b, (k + .3 + rnd() * .4) / n); trees.push([p[0] + (rnd() - .5) * 5, p[1] + (rnd() - .5) * 5, 0]); } }
+  const lamps = []; { const lr = oct(19); for (let i = 0; i < lr.length; i++) { const p = lerp(lr[i], lr[(i + 1) % lr.length], .5); lamps.push([p[0], p[1], 5]); } }
+  const farThings = () => { for (const p of trees) if (p[1] > -YI) ball(p, 3.4 + rnd() * 1.6, `fill="url(#${uid}tree)"`); for (const p of lamps) if (p[1] > -YI) ball(p, 2.4, `fill="url(#${uid}glow)"`); };
+  const nearThings = () => { for (const p of trees) if (p[1] <= -YI) ball(p, 3.6 + rnd() * 1.6, `fill="url(#${uid}tree)"`); for (const p of lamps) if (p[1] <= -YI) ball(p, 2.6, `fill="url(#${uid}glow)"`); };
+  farThings();
+  // ---- pitch, surround, lines, goals, the light on the grass
+  add([[-PX - GAP, -PY - GAP, 0], [PX + GAP, -PY - GAP, 0], [PX + GAP, PY + GAP, 0], [-PX - GAP, PY + GAP, 0]], 'fill="#155a2c"');
+  for (let i = 0; i < 12; i++) { const x0 = -PX + i * PX * 2 / 12, x1 = x0 + PX * 2 / 12; add([[x0, -PY, 0], [x1, -PY, 0], [x1, PY, 0], [x0, PY, 0]], `fill="${i % 2 ? '#1f8143' : '#1b7139'}"`); }
+  add([[-PX, -PY, 0], [PX, -PY, 0], [PX, PY, 0], [-PX, PY, 0]], `fill="url(#${uid}pool)"`);
+  add([[-PX - GAP, PY + GAP, 0], [PX + GAP, PY + GAP, 0], [PX + GAP, PY + GAP - 9, 0], [-PX - GAP, PY + GAP - 9, 0]], `fill="${grad('#000', '#000', .38, 0)}"`);
+  const LN = 'fill="none" stroke="rgba(255,255,255,.8)" stroke-width=".8"';
+  add([[-PX, -PY, 0], [PX, -PY, 0], [PX, PY, 0], [-PX, PY, 0]], LN);
+  add([[0, -PY, 0], [0, PY, 0]], LN, 'line');
+  add(Array.from({ length: 32 }, (_, k) => [9.15 * Math.cos(k / 32 * 6.283), 9.15 * Math.sin(k / 32 * 6.283), 0]), LN);
+  for (const sg of [-1, 1]) {
+    add([[sg * PX, -20.16, 0], [sg * (PX - 16.5), -20.16, 0], [sg * (PX - 16.5), 20.16, 0], [sg * PX, 20.16, 0]], LN, 'line');
+    add([[sg * PX, -9.16, 0], [sg * (PX - 5.5), -9.16, 0], [sg * (PX - 5.5), 9.16, 0], [sg * PX, 9.16, 0]], LN, 'line');
+    add(Array.from({ length: 9 }, (_, k) => { const a = -.93 + k / 8 * 1.86; return [sg * (PX - 11 - 9.15 * Math.cos(a)), 9.15 * Math.sin(a), 0]; }).filter(p => Math.abs(p[0]) < PX - 16.4), LN, 'line');
+    add([[sg * PX, -3.66, 0], [sg * (PX + 2), -3.66, 0], [sg * (PX + 2), 3.66, 0], [sg * PX, 3.66, 0]], 'fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.5)" stroke-width=".5"');
+    add([[sg * PX, -3.66, 0], [sg * PX, -3.66, 2.44], [sg * PX, 3.66, 2.44], [sg * PX, 3.66, 0]], 'fill="none" stroke="#fff" stroke-width="1.1"', 'line');
+  }
+  // ---- stands: st[0] main (near, cut away), st[1] far side, st[2] left end, st[3] right end
   const seat = (inA, inB, outB, outA, s, i, col) => {
-    add([inA, inB, outB, outA], `fill="${col || c1}" stroke="rgba(0,0,0,.45)" stroke-width=".6"`);
-    for (let k = 1; k < 7; k++) { const f = k / 7; const a = inA.map((v, j) => v + (outA[j] - v) * f), b = inB.map((v, j) => v + (outB[j] - v) * f); const tier = k === 4 && s.cap > 11000; add([a, b], `stroke="${tier ? c2 : 'rgba(0,0,0,.3)'}" stroke-width="${tier ? 1.5 : .55}" fill="none"`, 'line'); }
-    if (work.has(i)) add([inA, inB, outB, outA], 'fill="url(#hatch)" opacity=".92"');
+    col = col || c1;
+    add([inA, inB, outB, outA], `fill="${grad(shade(col, .42), tint(col, .06))}" stroke="rgba(0,0,0,.5)" stroke-width=".6"`);
+    add([inA, inB, outB, outA], `fill="url(#${uid}crowd)" opacity="${(full * .9).toFixed(2)}"`);
+    for (let k = 1; k < 9; k++) { const f = k / 9; const a = lerp(inA, outA, f), b = lerp(inB, outB, f); const tier = k === 5 && s.cap > 11000; add([a, b], `stroke="${tier ? c2 : 'rgba(0,0,0,.32)'}" stroke-width="${tier ? 1.6 : .45}" fill="none"`, 'line'); if (tier) add([lerp(a, outA, .02), lerp(b, outB, .02)], 'stroke="rgba(0,0,0,.45)" stroke-width="1" fill="none"', 'line'); }
+    const L = Math.hypot(inB[0] - inA[0], inB[1] - inA[1]); const n = Math.max(2, Math.floor(L / 13));
+    for (let k = 1; k < n; k++) { const u = k / n, w = .9 / L; const p = (f, du) => lerp(lerp(inA, inB, u + du), lerp(outA, outB, u + du), f); add([p(.04, -w), p(.04, w), p(.42, w), p(.42, -w)], 'fill="rgba(8,10,16,.55)"'); }
+    add([inA, inB], 'stroke="rgba(255,255,255,.35)" stroke-width=".7" fill="none"', 'line'); // the front wall
+    if (work.has(i)) add([inA, inB, outB, outA], `fill="url(#${uid}hatch)" opacity=".92"`);
   };
-  const roof = (pts) => add(pts, 'fill="rgba(214,224,240,.16)" stroke="rgba(230,238,255,.6)" stroke-width=".8"');
+  // a roof: translucent panels, trusses, a dark back edge and a lit front edge
+  const roof = (pts) => {
+    add(pts, `fill="${grad('#dfe7f5', '#97a3ba')}" fill-opacity=".36" stroke="rgba(230,238,255,.5)" stroke-width=".6"`);
+    const L = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]); const n = Math.max(3, Math.round(L / 9));
+    for (let k = 1; k < n; k++) add([lerp(pts[0], pts[1], k / n), lerp(pts[3], pts[2], k / n)], 'stroke="rgba(255,255,255,.22)" stroke-width=".45" fill="none"', 'line');
+    add([pts[3], pts[2]], 'stroke="rgba(10,14,24,.7)" stroke-width="1.4" fill="none"', 'line');
+    add([pts[0], pts[1]], 'stroke="#ffe7a0" stroke-opacity=".28" stroke-width="4.5" fill="none" stroke-linecap="round"', 'line');
+    add([pts[0], pts[1]], 'stroke="#fffbe8" stroke-width="1.2" fill="none"', 'line');
+  };
   // far side
   seat([-XI, YI, 1], [XI, YI, 1], [XI, YI + dF, hF], [-XI, YI + dF, hF], F, 1);
   roof([[-XI, YI + dF * .4, hF + 5], [XI, YI + dF * .4, hF + 5], [XI, YI + dF + 1, hF + 6], [-XI, YI + dF + 1, hF + 6]]);
   // far corners
   if (m.c) for (const sg of [-1, 1]) {
     const dE = sg < 0 ? dL : dR, hE = sg < 0 ? hL : hR;
-    add([[sg * XI, YI, 1], [sg * XI, YI + dF, hF], [sg * (XI + dE * .75), YI + dF * .75, Math.min(hF, hE)], [sg * (XI + dE), YI, hE]], `fill="${shade(c1, .22)}" stroke="rgba(0,0,0,.45)" stroke-width=".6"`);
-    if (m.bowl) roof([[sg * XI, YI + dF * .4, hF + 5], [sg * XI, YI + dF + 1, hF + 6], [sg * (XI + dE + 1), YI, hE + 6], [sg * (XI + dE * .4), YI, hE + 5]]);
+    const q = [[sg * XI, YI, 1], [sg * XI, YI + dF, hF], [sg * (XI + dE * .75), YI + dF * .75, Math.min(hF, hE)], [sg * (XI + dE), YI, hE]];
+    add(q, `fill="${grad(shade(c1, .5), shade(c1, .18))}" stroke="rgba(0,0,0,.5)" stroke-width=".6"`); add(q, `fill="url(#${uid}crowd)" opacity="${(full * .8).toFixed(2)}"`);
+    if (m.bowl) roof([[sg * XI, YI + dF * .4, hF + 5], [sg * (XI + dE * .4), YI, hE + 5], [sg * (XI + dE + 1), YI, hE + 6], [sg * XI, YI + dF + 1, hF + 6]]);
   }
   // ends
   seat([-XI, -YI, 1], [-XI, YI, 1], [-XI - dL, YI, hL], [-XI - dL, -YI, hL], Lf, 2, shade(c1, .08));
   seat([XI, YI, 1], [XI, -YI, 1], [XI + dR, -YI, hR], [XI + dR, YI, hR], Rt, 3, shade(c1, .08));
   roof([[-XI - dL * .4, -YI, hL + 5], [-XI - dL * .4, YI, hL + 5], [-XI - dL - 1, YI, hL + 6], [-XI - dL - 1, -YI, hL + 6]]);
   roof([[XI + dR * .4, YI, hR + 5], [XI + dR * .4, -YI, hR + 5], [XI + dR + 1, -YI, hR + 6], [XI + dR + 1, YI, hR + 6]]);
-  if (!m.bowl) for (const [x, y, h] of [[-XI - dL - 3, YI + dF + 3, Math.max(hF, hL) + 24], [XI + dR + 3, YI + dF + 3, Math.max(hF, hR) + 24], [-XI - dL - 3, -YI - dN - 3, Math.max(hN, hL) + 24], [XI + dR + 3, -YI - dN - 3, Math.max(hN, hR) + 24]]) { add([[x, y, 0], [x, y, h]], 'stroke="#8f99b3" stroke-width="1.3" fill="none"', 'line'); add([[x - 3, y, h], [x + 3, y, h], [x + 3, y, h + 2.5], [x - 3, y, h + 2.5]], 'fill="#fff6c8"'); }
+  // floodlight pylons (older grounds) or lights along the roof (bowls)
+  if (!m.bowl) for (const [x, y, h] of [[-XI - dL - 3, YI + dF + 3, Math.max(hF, hL) + 24], [XI + dR + 3, YI + dF + 3, Math.max(hF, hR) + 24], [-XI - dL - 3, -YI - dN - 3, Math.max(hN, hL) + 24], [XI + dR + 3, -YI - dN - 3, Math.max(hN, hR) + 24]]) {
+    add([[x, y, 0], [x, y, h]], 'stroke="#8f99b3" stroke-width="1.3" fill="none"', 'line');
+    add([[x - 1.2, y, 0], [x, y, h * .6], [x + 1.2, y, 0]], 'stroke="#6d7690" stroke-width=".5" fill="none"', 'line');
+    add([[x - 3.4, y, h], [x + 3.4, y, h], [x + 3.4, y, h + 3], [x - 3.4, y, h + 3]], 'fill="#fff6c8" stroke="#8f99b3" stroke-width=".4"');
+    ball([x, y, h + 1.5], 11, `fill="url(#${uid}glow)"`);
+  }
   // near corners and main stand, cut away so the pitch stays visible
   const near = [];
   if (m.c) for (const sg of [-1, 1]) { const dE = sg < 0 ? dL : dR, hE = sg < 0 ? hL : hR; near.push([[[sg * XI, -YI, 1], [sg * (XI + dE), -YI, hE], [sg * (XI + dE * .75), -YI - dN * .75, Math.min(hN, hE)], [sg * XI, -YI - dN, hN]], `fill="${shade(c1, .3)}" stroke="rgba(0,0,0,.45)" stroke-width=".6"`]); }
-  for (const [pts, a] of near) add(pts, a + ' opacity=".55"');
+  for (const [pts, a] of near) add(pts, a + ' opacity=".5"');
   const n0 = shapes.length;
   seat([XI, -YI, 1], [-XI, -YI, 1], [-XI, -YI - dN, hN], [XI, -YI - dN, hN], N, 0, shade(c1, .15));
-  for (let k = n0; k < shapes.length; k++) shapes[k][2] += ' opacity=".5"';
-  add([[-XI, -YI - dN, 0], [XI, -YI - dN, 0], [XI, -YI - dN, hN], [-XI, -YI - dN, hN]], 'fill="#1e2333" opacity=".72" stroke="rgba(255,255,255,.25)" stroke-width=".6"');
+  for (let k = n0; k < shapes.length; k++) shapes[k][2] += ' opacity=".45"';
+  // the main stand's glass back, with lit windows and the entrance level
+  const wb = (x, z) => [x, -YI - dN, z];
+  add([wb(-XI, 0), wb(XI, 0), wb(XI, hN), wb(-XI, hN)], `fill="${grad('#2b3552', '#121828')}" opacity=".9" stroke="rgba(255,255,255,.28)" stroke-width=".6"`);
+  const rows = Math.max(2, Math.round(hN / 4.5));
+  for (let k = 1; k < rows; k++) add([wb(-XI, hN * k / rows), wb(XI, hN * k / rows)], 'stroke="rgba(160,180,220,.22)" stroke-width=".5" fill="none"', 'line');
+  for (let x = -XI + 8; x < XI; x += 8) add([wb(x, 0), wb(x, hN)], 'stroke="rgba(160,180,220,.16)" stroke-width=".45" fill="none"', 'line');
+  for (let k = 0; k < rows; k++) for (let x = -XI; x < XI - 8; x += 8) if (rnd() < .42) { const z0 = hN * k / rows + .6, z1 = hN * (k + 1) / rows - .6; add([wb(x + .7, z0), wb(x + 7.3, z0), wb(x + 7.3, z1), wb(x + .7, z1)], `fill="#ffd38a" opacity="${(.25 + rnd() * .4).toFixed(2)}"`); }
+  add([wb(-XI, 0), wb(XI, 0), wb(XI, 3.2), wb(-XI, 3.2)], 'fill="#3d4868" opacity=".9"');
+  for (let x = -XI + 14; x < XI - 6; x += 26) add([wb(x, 0), wb(x + 6, 0), wb(x + 6, 3), wb(x, 3)], 'fill="#ffe3a6" opacity=".75"');
   // building work: crane next to the stand
   for (const i of work) {
     const b = i === 1 ? [18, YI + dF + 8] : i === 2 ? [-XI - dL - 8, 8] : i === 3 ? [XI + dR + 8, -8] : [-18, -YI - dN - 8];
     add([[b[0], b[1], 0], [b[0], b[1], 62]], 'stroke="#ffd23f" stroke-width="1.8" fill="none"', 'line');
     add([[b[0] - 10, b[1], 60], [b[0] + 34, b[1], 60]], 'stroke="#ffd23f" stroke-width="1.8" fill="none"', 'line');
     add([[b[0] + 26, b[1], 60], [b[0] + 26, b[1], 40]], 'stroke="#ffd23f" stroke-width=".8" fill="none"', 'line');
+    ball([b[0], b[1], 62.5], 3, `fill="url(#${uid}glow)"`);
   }
-  // project and fit
-  const P2 = shapes.map(([k, pts, a]) => [k, pts.map(pr), a]);
+  nearThings();
+  // project and fit (the stadium fills the frame; the surroundings run off the edges)
+  const P2 = shapes.map(([k, pts, a, nf]) => [k, pts.map(pr), a, nf]);
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  for (const [, pts] of P2.slice(1)) for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  for (const [, pts, , nf] of P2) if (!nf) for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   const sc = Math.min(360 / (x1 - x0), 222 / (y1 - y0)); const ox = 200 - (x0 + x1) / 2 * sc, oy = 136 - (y0 + y1) / 2 * sc;
   const S = (p) => [(p[0] * sc + ox).toFixed(1), (p[1] * sc + oy).toFixed(1)];
-  let out = '<rect width="400" height="260" fill="#0c1124"/>';
-  for (const [k, pts, a] of P2) { const q = pts.map(S); out += k === 'line' ? `<polyline points="${q.map(x => x.join(',')).join(' ')}" ${a}/>` : `<polygon points="${q.map(x => x.join(',')).join(' ')}" ${a}/>`; }
-  const lab = (txt, p3, dy) => { const q = S(pr(p3)); const w = txt.length * 2.3; let x = +q[0], an = 'middle'; if (x + w > 394) { x = 394; an = 'end'; } else if (x - w < 6) { x = 6; an = 'start'; } return `<text x="${x.toFixed(1)}" y="${(+q[1] + (dy || 0)).toFixed(1)}" text-anchor="${an}" font-size="9" font-family="IBM Plex Sans Condensed, Arial Narrow, sans-serif" fill="rgba(255,255,255,.88)" stroke="#0c1124" stroke-width="2.6" paint-order="stroke">${esc(txt)}</text>`; };
-  if (!opt.small) out += lab(F.n, [0, YI + dF, hF + 6], -6) + lab(Lf.n, [-XI - dL, 0, hL + 6], -6) + lab(Rt.n, [XI + dR, 0, hR + 6], -6) + lab(N.n, [0, -YI - dN, 0], 12);
-  const defs = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#1a1a1a"/><rect width="3.5" height="7" fill="#ffd23f"/></pattern></defs>`;
-  return `<svg viewBox="0 0 400 260" class="stadsvg" role="img" aria-label="Drawn illustration of ${esc(t.stadium)}">${defs}${out}</svg>`;
+  let out = `<rect width="400" height="260" fill="${grad('#0a1226', '#0d1420')}"/>`;
+  for (const [k, pts, a] of P2) {
+    const q = pts.map(S);
+    if (k === 'dot') { const rr = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]); out += `<circle cx="${q[0][0]}" cy="${q[0][1]}" r="${rr.toFixed(1)}" ${a}/>`; }
+    else out += k === 'line' ? `<polyline points="${q.map(x => x.join(',')).join(' ')}" ${a}/>` : `<polygon points="${q.map(x => x.join(',')).join(' ')}" ${a}/>`;
+  }
+  out += `<rect width="400" height="260" fill="url(#${uid}haze)"/>`;
+  const lab = (txt, p3, dy) => {
+    const q = S(pr(p3)); const w = txt.length * 4.4 + 10; let x = +q[0]; x = Math.max(6 + w / 2, Math.min(394 - w / 2, x)); const y = +q[1] + (dy || 0);
+    return `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - 9).toFixed(1)}" width="${w.toFixed(1)}" height="12.5" rx="6.2" fill="rgba(8,12,24,.72)" stroke="rgba(255,255,255,.18)" stroke-width=".6"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="600" font-family="IBM Plex Sans Condensed, Arial Narrow, sans-serif" fill="rgba(255,255,255,.92)">${esc(txt)}</text>`;
+  };
+  if (!opt.small) out += lab(F.n, [0, YI + dF, hF + 6], -6) + lab(Lf.n, [-XI - dL, 0, hL + 6], -6) + lab(Rt.n, [XI + dR, 0, hR + 6], -6) + lab(N.n, [0, -YI - dN, 0], 14);
+  return `<svg viewBox="0 0 400 260" class="stadsvg" role="img" aria-label="Drawn illustration of ${esc(t.stadium)}"><defs>${defs.join('')}</defs>${out}</svg>`;
 }
 
 // ---------- board state ----------

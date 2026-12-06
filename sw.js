@@ -1,5 +1,5 @@
 // GAFFER service worker. Version changes on every build so phones pick up updates.
-const CACHE = 'gaffer-9e37b9b08b';
+const CACHE = 'gaffer-eb12d51a63';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

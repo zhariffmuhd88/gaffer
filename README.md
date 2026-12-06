@@ -117,7 +117,16 @@ High-quality 3D, Phase 1 (rendering and surfaces; on High quality only, Low is u
 - A gradient sky behind the stands matches the weather (clear, cloud, rain, snow or night), with a faint environment light for the physically based materials.
 - A 4096 shadow map is fitted tightly to the pitch, so player shadows are sharper.
 - The translucent roof and its trusses hide while the camera is above them, so a high camera no longer looks through a white veil.
-The planned phases are: 1 rendering and surfaces (done), 2 player models and animation, 3 stadium architecture and a living crowd, and 4 broadcast cameras and effects.
+High-quality 3D, Phase 2 (players; High only, Low keeps the lighter models and the block figures):
+- A smoother, more athletic body (about 3.5x the detail): shaped chest, shoulders, glutes, knees and calves, a jaw line, ears, thumbs and boots with a sole.
+- Kits drawn like fabric at 512 pixels: a crew or V collar, side piping, a hem, the club pattern redrawn sharply, sleeve cuffs, shorts with side stripes and a waistband, socks with bands and a turnover, a fine weave that catches the light, and a small number on the shorts.
+- Each material has its own roughness (fabric, skin, glossy boots, keeper gloves). Hair is smoother, with rounded shapes instead of boxes.
+- Running looks more natural: the hips turn with the forward leg and the shoulders turn the other way.
+- tests/gfx2_browser.py checks all of this on real WebGL and saves close-up shots.
+
+Club > Stadium drawing, redrawn as an evening illustration: a plaza, ring road, trees and street lamps around the ground; the pitch under the lights with penalty arcs and goal frames; shaded tiers filled with the crowd (fuller when average attendance is higher), gangways and a front wall; roofs with trusses and a lit front edge; glowing floodlight pylons; and a glass main-stand facade with lit windows and entrances. Stand sizes, roofs, corners and building work still come from the ground itself. No names or logos are painted on the stadium.
+
+The planned phases are: 1 rendering and surfaces (done), 2 player models and animation (done), 3 stadium architecture and a living crowd, and 4 broadcast cameras and effects.
 
 Cinematic intro, refreshed after Phases 3–16: the 31-second film now uses the human models (block figures on phones), with your club's kit pattern and varied looks. A mascot walks out holding the captain's hand, and broadcast lower-thirds appear (line-ups, a LIVE score bug, the goal). A new trophy-lift scene follows the celebration: a podium, the captain lifting the cup on the beat, the team jumping behind him, and fireworks and confetti. The memories shot shows the squad photo with the trophy when no personal photo is set. Every cut after the title falls on a bar line of the 128 bpm soundtrack, and the goal lands on the second impact. tests/cine_real.py now uses tests/vendor/three.min.js by default and holds the film at each moment for its screenshots (UI.cineAt).
 
