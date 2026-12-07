@@ -883,3 +883,7 @@ html.th-modern .lusvg { border-radius: 10px; }
   html.th-modern .ctrl, html.th-modern .shouts, html.th-modern .rps { padding: 8px; }
 }
 #p2dwrap { position: relative; }  /* keeps the broadcast ticker on the pitch in 2D (it spread across the page before) */
+/* illustrated intro (cine2.js): a softer violet vignette and finer grain suit the flat artwork */
+.intro .cine-2d { position: absolute; inset: 0; display: block; }
+.intro .cine-grade.flat { background: radial-gradient(ellipse at center, rgba(0,0,0,0) 62%, rgba(18,10,40,.38) 100%); }
+.intro .cine-grade.flat i { opacity: .05; }

@@ -316,7 +316,7 @@ scrGame = function () {
   const html = _scrGameC();
   const on = introPref('cine') !== 'off'; let cap = 'Matchday memories'; try { cap = localStorage.getItem('gaffer.photoCap') || cap; } catch (e) { }
   const box = `<div class="box pad" id="cinebox"><h2 class="sect" style="margin-top:0">Cinematic intro</h2>
-    <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" data-cine="tg" ${on ? 'checked' : ''}> Play the 3D cinematic intro (needs an internet connection the first time)</label>
+    <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" data-cine="tg" ${on ? 'checked' : ''}> Play the cinematic intro (an illustrated film of a London matchday)</label>
     <h3 class="h3" style="margin-top:10px">Intro photo</h3>
     <p class="dim" style="font-size:12.5px;margin:0 0 6px">Add one of your own photos to the intro as a "memories" card. It stays in this browser on this device only and is never uploaded or published.</p>
     <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><img id="cinePrev" alt="Your intro photo" style="display:none;max-width:160px;max-height:110px;border:1px solid var(--line);border-radius:4px"><label class="btn" style="cursor:pointer">Choose photo<input type="file" id="cinePhoto" accept="image/*" style="display:none"></label><button class="btn" data-a="cinephotodel" id="cineDel" style="display:none">Remove photo</button></div>

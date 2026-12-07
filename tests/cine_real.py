@@ -1,4 +1,4 @@
-# Cinematic intro: real three.js frames over time, the photo card (with a generated sample photo, never a real one),
+# Cinematic intro (now an illustrated 2D film, cine2.js; three.js is no longer needed): frames over time, the photo card (with a generated sample photo, never a real one),
 # Skip, and the fallback when three.js cannot load. python3 tests/cine_real.py OUT_DIR [THREE_JS]
 import asyncio, pathlib, sys
 from playwright.async_api import async_playwright
@@ -29,7 +29,7 @@ async def main():
         pg = await b.new_page(viewport={'width': 1280, 'height': 800}); pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.route('**/three.min.js', lambda r: r.abort())
         await pg.goto('file://' + str(w.resolve())); await pg.wait_for_timeout(1200)
-        print('fallback: cine skipped to', await pg.evaluate("()=>{const s=document.querySelector('.intro .ic.on');return s?s.className:'none'}"))
+        print('no three.js: the illustrated film still plays', await pg.evaluate("()=>!!document.querySelector('.intro .ic-cine.on .cine-2d')"))
         await pg.click('.intro .ic-skip'); await pg.wait_for_timeout(700)
         print('skip: intro gone', await pg.evaluate("()=>!document.querySelector('.intro')"))
         print('errors', errs[:5]); await b.close()
